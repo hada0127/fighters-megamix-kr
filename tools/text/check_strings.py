@@ -11,7 +11,7 @@ usage: check_strings.py [--root DIR] [--measure]     exit 1 on any error; --meas
                at most `lines` lines; a limit above the original map (`orig`) needs a note starting "LAYOUT:"
   3 glyphs     every character exists in the font of the row's style
 
-strings columns: block_id, map (`chunk:offset` of the map stream, `font` or `exe`), source_text, ko, state,
+strings columns: block_id, map (`chunk:offset` of the map stream, `font`, `exe` or `sel` = SEL_DATA.DAT), source_text, ko, state,
 max_cells, lines, rows (cell rows per line), orig (WxH cells of the original map or font slot),
 zoom (screen dots per cel dot in x), style, note. A line break in source_text/ko is written \\n.
 style: a data/styles family, `menu_hi` (render.py profile) or `keep` (original cels stay, ko = source_text)."""

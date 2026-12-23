@@ -41,15 +41,31 @@ class ExtendTests(unittest.TestCase):
     def test_new_letter_and_strings(self):
         block, exe, chunk = font()
         rows = [{'source_text': 'AB', 'ko': '가'}, {'source_text': 'BA', 'ko': 'A가'}]
-        cells, maps, changes = glyph_font.extend(block, exe, chunk, CONFIG, rows, paint)
+        cells, maps, changes = glyph_font.extend(block, {blocks.EXE: (blocks.EXE_BASE, exe)}, chunk, CONFIG, rows, paint)
         self.assertEqual((len(cells), cells[3]), (4, [7] * 64))                 # both halves are the same cel
         self.assertEqual(maps, {96: struct.pack('>8H', 0, 0, 1, 1, 2, 2, 3, 3)})
-        self.assertEqual(changes, [(0x60, b'AB@@', b'C@@@'), (0x65, b'@BA@', b'@AC@')])
+        self.assertEqual(changes, [(blocks.EXE, 0x60, b'AB@@', b'C@@@'), (blocks.EXE, 0x65, b'@BA@', b'@AC@')])
+
+    def test_strings_of_the_overlay_file(self):
+        block, exe, chunk = font()
+        code = {blocks.EXE: (blocks.EXE_BASE, exe), blocks.SEL: (blocks.SEL_BASE, b'\0' * 8 + b'BA\0')}
+        config = {**CONFIG, 'strings': [[blocks.SEL_BASE + 4, blocks.SEL_BASE + 11]]}
+        changes = glyph_font.extend(block, code, chunk, config, [{'source_text': 'BA', 'ko': '가'}], paint)[2]
+        self.assertEqual(changes, [(blocks.SEL, 8, b'BA', b'C@')])
+
+    def test_size_field_that_runs_over_the_table(self):
+        block, exe, chunk = font()
+        exe = bytearray(exe)
+        struct.pack_into('>I', exe, 0x24, len(chunk) // 32 * 32 + 32)
+        block = blocks.Block('G-1-0', 1, blocks.EXE_BASE + 0x20, bytes(exe), chunk + bytes(52))
+        cells, _, _ = glyph_font.extend(block, {blocks.EXE: (blocks.EXE_BASE, bytes(exe))}, chunk, CONFIG,
+                                        [{'source_text': 'AB', 'ko': '가'}], paint)
+        self.assertEqual((len(cells), block.cels.size), (4, 96))
 
     def test_text_missing_in_the_executable(self):
         block, exe, chunk = font()
         with self.assertRaisesRegex(ValueError, "not found.*'ZZ'"):
-            glyph_font.extend(block, exe, chunk, CONFIG, [{'source_text': 'ZZ', 'ko': 'A'}], paint)
+            glyph_font.extend(block, {blocks.EXE: (blocks.EXE_BASE, exe)}, chunk, CONFIG, [{'source_text': 'ZZ', 'ko': 'A'}], paint)
 
 
 class RedrawTests(unittest.TestCase):
