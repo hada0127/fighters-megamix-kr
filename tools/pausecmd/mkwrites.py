@@ -16,7 +16,17 @@ def lit(addr, old, new, comment):
     off=addr-B
     assert struct.unpack('>I',x[off:off+4])[0]==old, hex(addr)
     return w(off, struct.pack('>I',new), comment)
-out='''# Expected Writes of the pausecmd component (plan P3 5 PoC: move list from the normal pause).
+# The cave's chunk table must agree with the game's own tables: a game list keeps its chunk, a
+# character without a game list (object 0) may only hold -1 or a build-supplied external chunk.
+CHARS, OBJS = 0x06081CA8, 0x0608BED4
+for c in range(32):
+    tbl = struct.unpack_from('>H', code, lab['chunks'] - org + 2 * c)[0]
+    game = struct.unpack_from('>H', x, CHARS + 28 * c + 14 - B)[0]
+    if struct.unpack_from('>I', x, OBJS + 4 * c - B)[0]:
+        assert tbl == game, f'char {c}: chunks table {tbl} != game chunk {game}'
+    else:
+        assert game == 0xFFFF, f'char {c}: no game list object but game chunk {game}'
+out='''# Expected Writes of the pausecmd component (plan C1a: move list of the pausing player).
 # Code: patches/pausecmd/pausecmd.s, assembled and capstone-checked by tools/asm/sh2asm.py.
 # SH-2 address = 0x06004000 + offset. Only the 'pausecmd' cave (0x060369A0, 3048 B) is used.
 # Debug scene records 50/51 are redirected by patches/unlock (not registered again here).
@@ -24,7 +34,7 @@ out='''# Expected Writes of the pausecmd component (plan P3 5 PoC: move list fro
 '''
 assert org==0x060369a0 and len(code)<=3048
 out+=w(org-B, code, f'# Cave code + data, {len(code)} of 3048 bytes.')
-out+='\n'+lit(0x060433E8,0x0602E338,lab['load_hook'],"# Fight init (0x06043344-0x06043370): literal of jsr @r0 at 0x0604336C, delay slot\n# mov.b @r10,r4 (P1 character). load_hook calls the original 0x0602E338, then the game's\n# own move-chunk loader 0x0602EBB8 for that character (training init order 0x0603C5E4-0x0603C600).")
+out+='\n'+lit(0x060433E8,0x0602E338,lab['load_hook'],"# Fight init (0x06043344-0x06043370): literal of jsr @r0 at 0x0604336C, delay slot\n# mov.b @r10,r4 (r4 = P1 character, r6 = P2 character). load_hook calls the original 0x0602E338,\n# then reads the first 33 sectors of both characters' move chunks with the game's 0x0602DF54.")
 out+='\n'+lit(0x06042E24,0x06042E28,lab['pause_hook'],'# Paused frame: literal of jsr @r1 at 0x06042DF2 (delay slot nop) that runs the pause menu\n# handler 0x06042E28. pause_hook takes the pad while the list is open, else jumps to the original.')
-out+='\n'+lit(0x06042E1C,0x06042F8C,lab['close_hook'],'# Unpause: literal of jsr @r1 at 0x06042DD6 that closes the pause window (0x06042F8C).\n# close_hook restores the saved VRAM/map first when the list is still open.')
+out+='\n'+lit(0x06042E10,0x06020144,lab['start_gate'],'# Pause toggle: literal of jsr @r1 at 0x06042DA4 (delay slot mov.l @(4,r8),r4), its only load.\n# start_gate skips the toggle while the list is open or its VRAM is being put back, so START\n# never resumes the fight with borrowed stage characters; it closes the list instead.')
 open('patches/pausecmd/writes.toml','w').write(out)
