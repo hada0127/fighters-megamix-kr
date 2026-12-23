@@ -1,0 +1,16 @@
+screen = "team_setup"
+runtime = "observed"
+states = ["tm/s000600", "tm2/s001600"]
+note = "stage/life page: screenshot tm3/f000440 only"
+blocks = [
+  "G-344-0",
+  "G-344-1938",
+  "G-344-3764",
+  "G-344-8810",
+  "G-344-15110",
+  "G-344-31012",
+  "G-344-120004",
+  "G-344-121088",
+  "G-344-124346",
+  "F-exe-names",
+]

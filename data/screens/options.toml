@@ -1,0 +1,20 @@
+screen = "options"
+runtime = "observed"
+states = ["u_opt/s000400", "u_1popt/s000300", "tmopt/s000300"]
+note = "EXTRA OPTIONS page not reached"
+blocks = [
+  "G-342-76862",
+  "G-342-77958",
+  "G-342-78484",
+  "G-342-74832",
+  "G-342-76464",
+  "G-342-79286",
+  "G-342-79686",
+  "G-342-82364",
+  "G-342-82820",
+  "G-342-84600",
+  "G-342-85850",
+  "G-342-86842",
+  "F-exe-soundtest",
+  "F-exe-bgmnames",
+]

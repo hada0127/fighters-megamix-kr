@@ -1,0 +1,7 @@
+screen = "loading"
+runtime = "observed"
+states = ["u_loading/s000700"]
+note = ""
+blocks = [
+  "G-exe-554712",
+]

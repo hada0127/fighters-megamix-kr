@@ -1,0 +1,11 @@
+screen = "key_config"
+runtime = "observed"
+states = ["u_key/s000300"]
+note = ""
+blocks = [
+  "G-342-87342",
+  "G-342-87672",
+  "G-342-90962",
+  "G-342-95868",
+  "G-342-96698",
+]

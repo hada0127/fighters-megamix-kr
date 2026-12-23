@@ -1,0 +1,9 @@
+screen = "mode_select"
+runtime = "observed"
+states = ["u_base/s001800"]
+note = ""
+blocks = [
+  "G-341-9124",
+  "G-341-16108",
+  "G-341-16844",
+]

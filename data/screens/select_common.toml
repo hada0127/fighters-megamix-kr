@@ -1,0 +1,8 @@
+screen = "select_common"
+runtime = "observed"
+states = ["u_1p/s000700"]
+note = ""
+blocks = [
+  "G-342-34",
+  "G-342-67630",
+]

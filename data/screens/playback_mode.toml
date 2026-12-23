@@ -1,0 +1,8 @@
+screen = "playback_mode"
+runtime = "blocked"
+states = []
+note = "raw chunks 346/350 never loaded; entry to movie playback mode unknown"
+blocks = [
+  "R-raw346",
+  "R-raw350",
+]

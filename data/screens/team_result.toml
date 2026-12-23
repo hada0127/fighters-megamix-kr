@@ -1,0 +1,8 @@
+screen = "team_result"
+runtime = "observed"
+states = ["tmw/c034/s000300"]
+note = ""
+blocks = [
+  "G-344-126084",
+  "G-344-140828",
+]
