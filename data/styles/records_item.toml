@@ -1,0 +1,59 @@
+# Style spec "records_item" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "records_item"
+height = 9
+height_basis = "x"
+xscale = 2
+stroke = [4, 1]
+slant = 0.0
+spacing = 3
+word_gap = 12
+fill_rows = [1, 2, 3, 4, 6, 7, 7, 7, 7]
+outline = 8
+outline_size = [1, 1]
+palettes = [0, 1]
+palette_labels = ["selected", "normal"]
+measured_stroke = [4, 1]
+weight = 1.55
+
+[[block]]
+label = "selected"
+state = "records.state"
+layer = 3
+rect = [150, 80, 444, 96]
+screen = [704, 224]
+palette = 0
+cap_height = 10
+x_height = 9
+baseline = 12
+left = 3
+stroke = [4, 1]
+weight = 1.58
+slant = 0.0
+spacing = 3
+word_gap = 12
+fill_rows = [1, 1, 2, 3, 4, 6, 7, 7, 7, 7]
+outline = 8
+outline_size = [1, 1]
+fill_pixels = 954
+
+[[block]]
+label = "normal"
+state = "records.state"
+layer = 3
+rect = [152, 120, 568, 136]
+screen = [704, 224]
+palette = 1
+cap_height = 10
+x_height = 9
+baseline = 12
+left = 4
+stroke = [4, 1]
+weight = 1.55
+slant = 0.0
+spacing = 3
+word_gap = 12
+fill_rows = [1, 1, 2, 3, 4, 6, 7, 7, 7, 7]
+outline = 8
+outline_size = [1, 1]
+fill_pixels = 1327

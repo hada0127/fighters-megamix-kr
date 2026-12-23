@@ -1,0 +1,58 @@
+# Style spec "options_item" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "options_item"
+height = 10
+height_basis = "cap"
+xscale = 2
+stroke = [2, 1]
+slant = 0.0
+spacing = 6
+word_gap = 16
+fill_rows = [2, 3, 3, 4, 4, 4, 5, 5, 5, 5]
+outline = 6
+outline_size = [2, 1]
+palettes = [2, 1]
+palette_labels = ["selected", "normal"]
+measured_stroke = [2, 1]
+weight = 1.22
+
+[[block]]
+label = "selected"
+state = "options.state"
+layer = 0
+rect = [76, 50, 162, 66]
+screen = [704, 224]
+palette = 2
+cap_height = 10
+x_height = 10
+baseline = 12
+left = 4
+stroke = [2, 1]
+weight = 1.38
+slant = 0.0
+spacing = 6
+fill_rows = [2, 3, 3, 4, 4, 4, 5, 5, 5, 5]
+outline = 6
+outline_size = [2, 1]
+fill_pixels = 216
+
+[[block]]
+label = "normal"
+state = "options.state"
+layer = 0
+rect = [76, 66, 242, 82]
+screen = [704, 224]
+palette = 1
+cap_height = 10
+x_height = 10
+baseline = 12
+left = 4
+stroke = [2, 1]
+weight = 1.22
+slant = 0.0
+spacing = 6
+word_gap = 16
+fill_rows = [2, 3, 3, 4, 4, 4, 5, 5, 5, 5]
+outline = 6
+outline_size = [2, 1]
+fill_pixels = 358

@@ -1,0 +1,59 @@
+# Style spec "mode_item" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "mode_item"
+height = 23
+height_basis = "x"
+xscale = 1
+stroke = [4, 2]
+slant = 0.25
+spacing = 3
+word_gap = 9
+fill_rows = [2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+outline = 8
+outline_size = [1, 1]
+palettes = [2, 3]
+palette_labels = ["selected", "normal"]
+measured_stroke = [4, 1]
+weight = 2.26
+
+[[block]]
+label = "selected"
+state = "mode_select.state"
+layer = 2
+rect = [180, 94, 345, 131]
+screen = [704, 448]
+palette = 2
+cap_height = 31
+x_height = 23
+baseline = 33
+left = 4
+stroke = [4, 1]
+weight = 2.31
+slant = 0.25
+spacing = 1
+word_gap = 8
+fill_rows = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7]
+outline = 8
+outline_size = [1, 1]
+fill_pixels = 1185
+
+[[block]]
+label = "normal"
+state = "mode_select.state"
+layer = 2
+rect = [180, 142, 476, 179]
+screen = [704, 448]
+palette = 3
+cap_height = 31
+x_height = 23
+baseline = 33
+left = 4
+stroke = [4, 1]
+weight = 2.26
+slant = 0.25
+spacing = 3
+word_gap = 9
+fill_rows = [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7]
+outline = 8
+outline_size = [1, 1]
+fill_pixels = 2170

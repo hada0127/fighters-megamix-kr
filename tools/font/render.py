@@ -3,6 +3,7 @@
 
 usage:
   render.py --profile P --text T --fg N [--outline N] [--shadow N] --out BASE
+  render.py --style data/styles/F.toml --text T --out BASE     original-style text (tools/font/styled.py)
 
 writes BASE.cel (deduplicated 4bpp cels, tools/gfx/vdp2.py layout) and BASE.json
 ({profile, cells_w, cells_h, tiles, map}: map rows hold cel indices into BASE.cel).
@@ -139,25 +140,43 @@ def render(text, profile_name, fg, outline=None, shadow=None):
     return to_cells(paint(dots, fg, outline, shadow), profile)
 
 
+def render_with_style(text, path):
+    """(cels, map, {family, baseline}) via tools/font/styled.py (loaded here: it imports this module)."""
+    spec = importlib.util.spec_from_file_location('styled', os.path.join(ROOT, 'tools', 'font', 'styled.py'))
+    styled = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(styled)
+    style = styled.load_style(path)
+    try:
+        cels, cmap, info = styled.render_style(text, style)
+    except styled.RenderError as e:
+        raise RenderError(str(e))
+    return cels, cmap, {'family': style['family'], 'baseline': info['baseline']}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--profile', required=True, choices=sorted(PROFILES))
+    ap.add_argument('--profile', choices=sorted(PROFILES))
+    ap.add_argument('--style', help='style spec (data/styles/<family>.toml); palette indices come from it')
     ap.add_argument('--text', required=True)
-    ap.add_argument('--fg', type=int, required=True)
+    ap.add_argument('--fg', type=int)
     ap.add_argument('--outline', type=int)
     ap.add_argument('--shadow', type=int)
     ap.add_argument('--out', required=True, help='output path without extension')
     a = ap.parse_args()
+    if bool(a.profile) == bool(a.style) or (a.profile and a.fg is None):
+        ap.error('give --profile with --fg, or --style')
     try:
-        cels, cmap = render(a.text, a.profile, a.fg, a.outline, a.shadow)
+        if a.style:
+            cels, cmap, meta = render_with_style(a.text, a.style)
+        else:
+            (cels, cmap), meta = render(a.text, a.profile, a.fg, a.outline, a.shadow), {'profile': a.profile}
     except RenderError as e:
         sys.exit(f'render: {e}')
     with open(a.out + '.cel', 'wb') as f:
         f.write(load_vdp2().encode_cells(cels, 4))
     with open(a.out + '.json', 'w') as f:
-        json.dump({'profile': a.profile, 'cells_w': len(cmap[0]), 'cells_h': len(cmap),
-                   'tiles': len(cels), 'map': cmap}, f)
-    print(f'render: {a.profile} {len(cmap[0])}x{len(cmap)} cells, {len(cels)} tiles')
+        json.dump({**meta, 'cells_w': len(cmap[0]), 'cells_h': len(cmap), 'tiles': len(cels), 'map': cmap}, f)
+    print(f'render: {meta.get("profile") or meta["family"]} {len(cmap[0])}x{len(cmap)} cells, {len(cels)} tiles')
 
 
 if __name__ == '__main__':

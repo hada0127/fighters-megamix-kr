@@ -1,0 +1,36 @@
+# Style spec "heading_italic" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "heading_italic"
+height = 10
+height_basis = "cap"
+xscale = 2
+stroke = [4, 1]
+slant = 0.5
+spacing = 5
+fill_rows = [1, 1, 1, 2, 4, 6, 8, 11, 13, 13]
+outline = 14
+outline_size = [1, 1]
+palettes = [1]
+palette_labels = ["heading"]
+measured_stroke = [4, 1]
+weight = 1.57
+
+[[block]]
+label = "heading"
+state = "char_select.state"
+layer = 3
+rect = [156, 24, 545, 40]
+screen = [704, 224]
+palette = 1
+cap_height = 10
+x_height = 10
+baseline = 12
+left = 4
+stroke = [4, 1]
+weight = 1.57
+slant = 0.5
+spacing = 5
+fill_rows = [1, 1, 1, 2, 4, 6, 8, 11, 13, 13]
+outline = 14
+outline_size = [1, 1]
+fill_pixels = 1217
