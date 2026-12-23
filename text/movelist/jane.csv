@@ -1,0 +1,76 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+jane-000,Clap Knuckle,클랩 너클,72,,,game,draft
+jane-001,Double Clap,더블 클랩,72 72,,,game,draft
+jane-002,Knuckle High Kick,너클 하이 킥,72 73,,,game,draft
+jane-003,Combo Switch Upper,콤보 스위치 어퍼,72 73 72,,,game,draft
+jane-004,Triple Bash,트리플 배시,72 72 72,,,game,draft
+jane-005,Combo Wall Scratch,콤보 월 스크래치,72 72 72,near wall,벽 근처,game,draft
+jane-006,Combo Lock Straight,콤보 록 스트레이트,72 72 64 72,,,game,draft
+jane-007,Double Clap Rush Kick,더블 클랩 러시 킥,72 72 73,,,game,draft
+jane-008,Combo Raid Knee,콤보 레이드 니,72 72 65 73,,,game,draft
+jane-009,Low Spin Combo,로 스핀 콤보,72 72 62 73,,,game,draft
+jane-010,Low Knuckle,로 너클,6a 72,,,game,draft
+jane-011,Low Knuckle Spin,로 너클 스핀,6a 72 73,,,game,draft
+jane-012,Block Straight,블록 스트레이트,64 72,,,game,draft
+jane-013,Toss Upper,토스 어퍼,63 72,,,game,draft
+jane-014,Rising Upper,라이징 어퍼,6b 72,,,game,draft
+jane-015,Body Blow,보디 블로,65 72,,,game,draft
+jane-016,Down Smash,다운 스매시,65 72 72,,,game,draft
+jane-017,Power Smash,파워 스매시,65 65 72,,,game,draft
+jane-018,Two Hand Bash,투 핸드 배시,62 65 72,,,game,draft
+jane-019,Tornado Punch,토네이도 펀치,64 61 62 63 65 72,,,game,draft
+jane-020,Crawl Tornado Punch,크롤 토네이도 펀치,65 62 63 72,,,game,draft
+jane-021,Smart Kick,스마트 킥,73,,,game,draft
+jane-022,Low Spin Kick,로 스핀 킥,6a 73,,,game,draft
+jane-023,Cut Knee,컷 니,65 73,,,game,draft
+jane-024,Middle Spin Kick,미들 스핀 킥,63 73,,,game,draft
+jane-025,Standing High Kick,스탠딩 하이 킥,73,rising from crouch,앉았다 일어서는 중,game,draft
+jane-026,Knee Launcher,니 론처,6a 65 73,,,game,draft
+jane-027,Low Spin Up,로 스핀 업,62 73 71 74 73,,,game,draft
+jane-028,Double Low Spin Kick,더블 로 스핀 킥,62 73 71 74 62 73,,,game,draft
+jane-029,Jump Hammer,점프 해머,6f 72,,,game,draft
+jane-030,Thrust Punch Air,스러스트 펀치 에어,6f 71 72,,,game,draft
+jane-031,Jump Toe,점프 토,6f 71 73,,,game,draft
+jane-032,Front Jump Toe,프런트 점프 토,70 71 73,,,game,draft
+jane-033,Air Rolling Sawbutt,에어 롤링 소벗,6f 73,,,game,draft
+jane-034,Front Air Kick,프런트 에어 킥,6f 65 73,,,game,draft
+jane-035,Back Air Kick,백 에어 킥,6f 64 73,,,game,draft
+jane-036,Air Dive,에어 다이브,6f 62 73,,,game,draft
+jane-037,Flare Toe,플레어 토,6f 73,before landing,착지 직전,game,draft
+jane-038,Flare Kick,플레어 킥,6f 62 73,before landing,착지 직전,game,draft
+jane-039,Jump Hammer,점프 해머,67 71 72,,,game,draft
+jane-040,Rolling Sawbutt,롤링 소벗,67 71 73,,,game,draft
+jane-041,Hopping Kick,호핑 킥,67 73,,,game,draft
+jane-042,Low Cut Kick,로 컷 킥,67 62 73,before landing,착지 직전,game,draft
+jane-043,Clinch Punch,클린치 펀치,72 71 74,close range,근접,game,draft
+jane-044,Double Clinch Punch,더블 클린치 펀치,72 71 74 72,close range,근접,game,draft
+jane-045,Clinch Strike Knee,클린치 스트라이크 니,72 71 74 73,close range,근접,game,draft
+jane-046,Clinch Knee,클린치 니,73 71 74,close range,근접,game,draft
+jane-047,Fling Up Bomber,플링 업 봄버,65 62 72 71 74,close range,근접,game,draft
+jane-048,Brainbuster,브레인버스터,65 64 72 71 74,close range,근접,game,draft
+jane-049,Clinch Knee Grab,클린치 니 그랩,64 61 62 63 65 73 71 74,close range,근접,game,draft
+jane-050,Super Combo Knee Launcher,슈퍼 콤보 니 론처,64 61 62 63 65 73 71 74 62 65 73,close range,근접,game,draft
+jane-051,Wall Scratch,월 스크래치,72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+jane-052,Wall Strike Knee,월 스트라이크 니,73 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+jane-053,Double Knee Wall Strike,더블 니 월 스트라이크,73 71 74 73 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+jane-054,Tag Hand Wall Crush,태그 핸드 월 크러시,72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+jane-055,Breakneck Driver,브레이크넥 드라이버,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+jane-056,Tiger Suplex,타이거 수플렉스,72 71 73 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+jane-057,Knuckle Dive,너클 다이브,67 71 72,opponent down,상대 다운 중,game,draft
+jane-058,Knuckle Butt,너클 벗,62 72,opponent down,상대 다운 중,game,draft
+jane-059,Spit Kick,스핏 킥,62 73,opponent down,상대 다운 중,game,draft
+jane-060,Turn Knuckle,턴 너클,72,opponent behind,상대가 등 뒤,game,draft
+jane-061,Turn Kick,턴 킥,73,opponent behind,상대가 등 뒤,game,draft
+jane-062,Turn Double Knuckle,턴 더블 너클,72 72,opponent behind,상대가 등 뒤,game,draft
+jane-063,Spin Kick Turn,스핀 킥 턴,67 71 73,opponent behind,상대가 등 뒤,game,draft
+jane-064,Low Turn Knuckle,로 턴 너클,62 72,opponent behind,상대가 등 뒤,game,draft
+jane-065,Low Spin Kick Turn,로 스핀 킥 턴,62 73,opponent behind,상대가 등 뒤,game,draft
+jane-066,Running Knuckle,러닝 너클,72,while running,달리는 중,game,draft
+jane-067,Running Tackle,러닝 태클,72 71 74,while running,달리는 중,game,draft
+jane-068,Running Knee,러닝 니,73,while running,달리는 중,game,draft
+jane-069,Sliding Kick,슬라이딩 킥,62 73,while running,달리는 중,game,draft
+jane-070,Hop Spin Kick,홉 스핀 킥,67 71 73,while running,달리는 중,game,draft
+jane-071,Running Jump Kick,러닝 점프 킥,68 71 73,while running,달리는 중,game,draft
+jane-072,Climb Wall,클라임 월,6f 71 72,jump & touch wall,점프로 벽에 닿은 상태,game,draft
+jane-073,Wall Dive,월 다이브,6f 71 72,while climbing wall,벽 오르는 중,game,draft
+jane-074,Nail Hold Drop,네일 홀드 드롭,72 71 74,close range to side,상대 측면 근접,game,draft

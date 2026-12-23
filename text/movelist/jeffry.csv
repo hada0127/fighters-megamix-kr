@@ -1,0 +1,81 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+jeffry-000,Straight Knuckle,스트레이트 너클,72,,,game,draft
+jeffry-001,Low Knuckle,로 너클,6a 72,,,game,draft
+jeffry-002,Upper Kick,어퍼 킥,73,,,game,draft
+jeffry-003,Middle Kick,미들 킥,63 73,,,game,draft
+jeffry-004,Vertical Kick,버티컬 킥,6a 73,,,game,draft
+jeffry-005,Spin Knuckle,스핀 너클,72,opponent behind,상대가 등 뒤,game,draft
+jeffry-006,Back Double Hammer,백 더블 해머,62 72,opponent behind,상대가 등 뒤,game,draft
+jeffry-007,Spin Knuckle,스핀 너클,6a 72,opponent behind,상대가 등 뒤,game,draft
+jeffry-008,Back Kick,백 킥,73,opponent behind,상대가 등 뒤,game,draft
+jeffry-009,Back Heel Kick,백 힐 킥,62 73,opponent behind,상대가 등 뒤,game,draft
+jeffry-010,Stomping,스톰핑,63 73,opponent down,상대 다운 중,game,draft
+jeffry-011,Body Press,보디 프레스,67 72,opponent down,상대 다운 중,game,draft
+jeffry-012,Raiden Drop,라이덴 드롭,6f 72,opponent down,상대 다운 중,game,draft
+jeffry-013,Running Body Press,러닝 보디 프레스,72 71 73,while running,달리는 중,game,draft
+jeffry-014,Running Hip Attack,러닝 힙 어택,73 71 74,while running,달리는 중,game,draft
+jeffry-015,Hammer Down,해머 다운,67 71 72,,,game,draft
+jeffry-016,Heel Drop,힐 드롭,67 71 73,,,game,draft
+jeffry-017,Step Knuckle,스텝 너클,67 72,,,game,draft
+jeffry-018,Jump Kick,점프 킥,67 73,,,game,draft
+jeffry-019,Pushing Kick,푸싱 킥,67 73,before landing,착지 직전,game,draft
+jeffry-020,Killing Bite,킬링 바이트,6f 71 73,,,game,draft
+jeffry-021,Jump Hammer,점프 해머,6f 72,,,game,draft
+jeffry-022,Flying Low Kick,플라잉 로 킥,6f 73,,,game,draft
+jeffry-023,Rising Sun Hammer,라이징 선 해머,6f 65 72,,,game,draft
+jeffry-024,Jumping Foot Stomp,점핑 풋 스톰프,6f 65 73,,,game,draft
+jeffry-025,Rear Kick,리어 킥,6f 64 73,,,game,draft
+jeffry-026,Heel Stomp Jump,힐 스톰프 점프,6f 73,in mid-air,공중,game,draft
+jeffry-027,Knuckle Kick,너클 킥,72 73,,,game,draft
+jeffry-028,Double Knuckle,더블 너클,72 72,,,game,draft
+jeffry-029,One-Two Upper,원투 어퍼,72 72 72,,,game,draft
+jeffry-030,Combo Kenka Hook,콤보 겐카 훅,72 72 64 72,,,game,draft
+jeffry-031,Elbow Butt,엘보 벗,65 72,,,game,draft
+jeffry-032,Elbow Hammer,엘보 해머,65 72 64 72,,,game,draft
+jeffry-033,Dash Elbow,대시 엘보,65 65 72,,,game,draft
+jeffry-034,Elbow Upper,엘보 어퍼,65 65 72 72,,,game,draft
+jeffry-035,Smash Upper,스매시 어퍼,63 72,,,game,draft
+jeffry-036,Double Upper,더블 어퍼,63 72 72,,,game,draft
+jeffry-037,Triple Upper,트리플 어퍼,63 72 72 63 72,,,game,draft
+jeffry-038,Vertical Upper,버티컬 어퍼,6b 72,,,game,draft
+jeffry-039,Elbow Stomp,엘보 스톰프,64 72,,,game,draft
+jeffry-040,Kenka Hook,겐카 훅,64 65 72,,,game,draft
+jeffry-041,Tornado Hammer,토네이도 해머,65 64 72,,,game,draft
+jeffry-042,Kenka Upper,겐카 어퍼,63 63 72,,,game,draft
+jeffry-043,Double Hammer Down,더블 해머 다운,64 63 72,,,game,draft
+jeffry-044,Rising Hammer,라이징 해머,64 63 72 72,,,game,draft
+jeffry-045,Middle Hell Stomp,미들 헬 스톰프,65 72 71 73,,,game,draft
+jeffry-046,Hell Bank Hammer,헬 뱅크 해머,62 72 71 73,,,game,draft
+jeffry-047,Head Attack,헤드 어택,64 65 72 71 73,,,game,draft
+jeffry-048,Stomach Crush,스터먹 크러시,64 63 72 71 73,,,game,draft
+jeffry-049,Lift-Up Throw,리프트업 스로,64 63 72 71 73 62 72 71 74,close range,근접,game,draft
+jeffry-050,Killing Toe Kick,킬링 토 킥,73 73,,,game,draft
+jeffry-051,Killing Toe Kick Hammer,킬링 토 킥 해머,73 73 72,,,game,draft
+jeffry-052,Knee Attack,니 어택,65 73,,,game,draft
+jeffry-053,Kenka Kick,겐카 킥,65 65 73,,,game,draft
+jeffry-054,Knee Push,니 푸시,64 73,,,game,draft
+jeffry-055,Knee Hammer,니 해머,6c 73 72,,,game,draft
+jeffry-056,Heel Attack,힐 어택,64 65 73,,,game,draft
+jeffry-057,Toe Kick,토 킥,62 73,,,game,draft
+jeffry-058,Toe Kick Hammer,토 킥 해머,62 73 72,,,game,draft
+jeffry-059,Toe Kick•Splash Mountain,토 킥•스플래시 마운틴,62 73 62 63 65 72 71 74,close range,근접,game,draft
+jeffry-060,Low Kick,로 킥,63 73 71 74,,,game,draft
+jeffry-061,Ducking Low,더킹 로,62 73 71 74,,,game,draft
+jeffry-062,Back Flip,백 플립,72 71 74,close range,근접,game,draft
+jeffry-063,Coconut Crush,코코넛 크러시,72 71 74,close range to side,상대 측면 근접,game,draft
+jeffry-064,Backbreaker,백브레이커,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+jeffry-065,Backbreaker,백브레이커,72 71 73 71 74,"close behind opp., opponent crouching","상대 등 뒤 근접, 상대 앉은 상태",game,draft
+jeffry-066,Power Slam,파워 슬램,65 72 71 74,close range,근접,game,draft
+jeffry-067,Back Throw,백 스로,61 72 71 74,close range,근접,game,draft
+jeffry-068,Wall Wipe Throw,월 와이프 스로,61 72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+jeffry-069,Body Lift,보디 리프트,64 72 71 74,close range,근접,game,draft
+jeffry-070,Head Butt,헤드 벗,64 65 72 71 74,close range,근접,game,draft
+jeffry-071,Double Head Butt,더블 헤드 벗,64 65 72 71 74 65 72 71 74,close range,근접,game,draft
+jeffry-072,Head Crush,헤드 크러시,64 65 72 71 74 64 72 71 74,close range,근접,game,draft
+jeffry-073,Triple Head Butt,트리플 헤드 벗,64 65 72 71 74 65 72 71 74 65 72 71 74,close range,근접,game,draft
+jeffry-074,Head Crush 2,헤드 크러시 2,64 65 72 71 74 65 72 71 74 64 72 71 74,close range,근접,game,draft
+jeffry-075,Front Backbreaker,프런트 백브레이커,64 65 65 72 71 74,close range,근접,game,draft
+jeffry-076,Splash Mountain,스플래시 마운틴,63 63 72 71 74,close range,근접,game,draft
+jeffry-077,Power Bomb,파워 봄,63 72 71 73 71 74,"close range, opponent crouching","근접, 상대 앉은 상태",game,draft
+jeffry-078,Iron Claw,아이언 클로,62 72 71 73 71 74,"close range, opponent crouching","근접, 상대 앉은 상태",game,draft
+jeffry-079,Machine Gun Knee Lift,머신 건 니 리프트,62 65 72 71 73 71 74,close range,근접,game,draft

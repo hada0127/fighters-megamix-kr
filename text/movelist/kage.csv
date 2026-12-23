@@ -1,0 +1,84 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+kage-000,Danken,단켄,72,,,game,draft
+kage-001,Jizuridan,지즈리단,6a 72,,,game,draft
+kage-002,Tsukikaeshi Geri,쓰키카에시 게리,73,,,game,draft
+kage-003,Nakageri,나카게리,63 73,,,game,draft
+kage-004,Surigeri,스리게리,6a 73,,,game,draft
+kage-005,Uraha,우라하,72,opponent behind,상대가 등 뒤,game,draft
+kage-006,Urarendan,우라렌단,62 72,opponent behind,상대가 등 뒤,game,draft
+kage-007,Gyakugeri,갸쿠게리,73,opponent behind,상대가 등 뒤,game,draft
+kage-008,Hangetsu Geri,한게쓰 게리,6a 73,opponent behind,상대가 등 뒤,game,draft
+kage-009,Hairyuusou,하이류소,67 73,opponent behind,상대가 등 뒤,game,draft
+kage-010,Uratsumu Geri,우라쓰무 게리,68 73,opponent behind,상대가 등 뒤,game,draft
+kage-011,Senpuu Geri,센푸 게리,66 73,opponent behind,상대가 등 뒤,game,draft
+kage-012,Rakujin Kaeri,라쿠진 가에리,64 64 72,,,game,draft
+kage-013,Uratsumuji Geri,우라쓰무지 게리,64 64 73,,,game,draft
+kage-014,Ryuubisen,류비센,64 64 73 71 74,,,game,draft
+kage-015,Hiendan,히엔단,6f 72,opp. down; near,"상대 다운 중, 근거리",game,draft
+kage-016,Asuka,아스카,6f 72,opp. down; mid,"상대 다운 중, 중거리",game,draft
+kage-017,Hishougeki,히쇼게키,6f 72,opp. down; far,"상대 다운 중, 원거리",game,draft
+kage-018,Kakato Otoshi,가카토 오토시,63 73,opponent down,상대 다운 중,game,draft
+kage-019,Shutou,슈토,67 71 72,,,game,draft
+kage-020,Tobi Seiken,도비 세이켄,67 72,,,game,draft
+kage-021,Tobi Maegeri,도비 마에게리,67 71 73,,,game,draft
+kage-022,Tobi Kakato Otoshi,도비 가카토 오토시,67 73,,,game,draft
+kage-023,Jitsumuji,지쓰무지,67 73,before landing,착지 직전,game,draft
+kage-024,Rakuyou,라쿠요,6f 65 72,,,game,draft
+kage-025,Hishougeri,히쇼게리,6f 71 73,,,game,draft
+kage-026,Marutageri,마루타게리,6f 73,,,game,draft
+kage-027,Tobi Kakato Geri,도비 가카토 게리,6f 73,in mid-air,공중,game,draft
+kage-028,Fushin Engetsu Geri,후신 엔게쓰 게리,6f 65 73,,,game,draft
+kage-029,Kaiten Enzui Geri,가이텐 엔즈이 게리,6f 64 73,,,game,draft
+kage-030,Rakuyou Senpuudan,라쿠요 센푸단,70 71 73,from a distance,원거리,game,draft
+kage-031,Resshou,렛쇼,72 72,,,game,draft
+kage-032,Resshou Kyaku,렛쇼 갸쿠,72 72 73,,,game,draft
+kage-033,Sandan Geki,산단 게키,72 72 72,,,game,draft
+kage-034,Sandan Urageri,산단 우라게리,72 72 72 73,,,game,draft
+kage-035,Sandan Fuujin Kyaku,산단 후진 갸쿠,72 72 72 66 73,,,game,draft
+kage-036,Resshou Rasen,렛쇼 라센,72 72 64 72,,,game,draft
+kage-037,Sandan Rasen Urageri,산단 라센 우라게리,72 72 64 72 73,,,game,draft
+kage-038,Hagasane,하가사네,72 73,,,game,draft
+kage-039,Hiji Uchi,히지 우치,65 72,,,game,draft
+kage-040,Gansetsuha,간세쓰하,6b 72,,,game,draft
+kage-041,Sokudan,소쿠단,61 72,,,game,draft
+kage-042,Sokudan Gasane,소쿠단 가사네,61 72 73,,,game,draft
+kage-043,Rasen,라센,64 72,,,game,draft
+kage-044,Rasen Urageri,라센 우라게리,64 72 73,,,game,draft
+kage-045,Fuusenjin,후센진,72 71 73,,,game,draft
+kage-046,Rakusenjin,라쿠센진,65 72 71 73,,,game,draft
+kage-047,Rakusenjin Kaeshi,라쿠센진 가에시,65 72 71 73 72 71 73,,,game,draft
+kage-048,Youin Senjin,요인 센진,63 72 71 73,,,game,draft
+kage-049,Senpuujin,센푸진,62 72 71 73,,,game,draft
+kage-050,Kagetou,가게토,65 62 63 72,,,game,draft
+kage-051,Zenten,젠텐,64 61 62 63 65,,,game,draft
+kage-052,Kouten,고텐,65 63 62 61 64,,,game,draft
+kage-053,Zentenkou,젠텐코,65 63 62 61 64 72,after Zenten/Kouten,젠텐/고텐 후,game,draft
+kage-054,Shinsodan,신소단,64 61 62 63 65 72,after Zenten/Kouten,젠텐/고텐 후,game,draft
+kage-055,Kagetou,가게토,65 62 63 72,after a roll,구르기 후,game,draft
+kage-056,Senpuugeri,센푸게리,66 73,,,game,draft
+kage-057,Jibashiri,지바시리,61 73,,,game,draft
+kage-058,Ryuuei Kyaku,류에이 갸쿠,65 65 73,,,game,draft
+kage-059,Fushin Hiza Geri,후신 히자 게리,6a 65 73,,,game,draft
+kage-060,Engetsu Geri,엔게쓰 게리,68 73 71 74,,,game,draft
+kage-061,Ura Suisha,우라 스이샤,63 73 71 74,,,game,draft
+kage-062,Tsumuji Geri,쓰무지 게리,62 73 71 74,,,game,draft
+kage-063,Genyou,겐요,64 73 71 74,,,game,draft
+kage-064,Suisha Geri,스이샤 게리,66 73 71 74,,,game,draft
+kage-065,Hagaryuu,하가류,65 65 73 71 74,,,game,draft
+kage-066,Rairyuu Hishou Kyaku,라이류 히쇼 갸쿠,65 65 72 71 73 71 74,,,game,draft
+kage-067,Kaiten Jizuri Kyaku,가이텐 지즈리 갸쿠,64 61 62 63 65 73,,,game,draft
+kage-068,Kouten Jizuri Kyaku,고텐 지즈리 갸쿠,65 63 62 61 64 73,,,game,draft
+kage-069,Taitou,다이토,72 71 74,close range,근접,game,draft
+kage-070,Fushin Randangeki,후신 란단게키,68 72 71 74,close range,근접,game,draft
+kage-071,Jungyaku Jizai,준갸쿠 지자이,65 72 71 74,close range,근접,game,draft
+kage-072,Tougasumi,도가스미,63 72 71 74,close range,근접,game,draft
+kage-073,Fugasumi,후가스미,64 62 72 71 74,close range,근접,game,draft
+kage-074,Kage Gasumi,가게 가스미,64 65 72 71 74,close range,근접,game,draft
+kage-075,Kouenraku,고엔라쿠,64 72 71 74,close range,근접,game,draft
+kage-076,Izuna Otoshi,이즈나 오토시,64 72 71 74 67 72 71 74,close range,근접,game,draft
+kage-077,Hauragasumi,하우라가스미,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+kage-078,Kirigasumi,기리가스미,72 71 74,close range to side,상대 측면 근접,game,draft
+kage-079,Yamigasumi,야미가스미,67 72 71 74,opp. close behind,상대가 바로 등 뒤,game,draft
+kage-080,Hauragasumi,하우라가스미,72 71 73 71 74,behind opponent,상대 등 뒤,game,draft
+kage-081,Kotegaeshi,고테가에시,64 72 71 73,vs. high P,상대 상단 P에 대응,game,draft
+kage-082,Jisuberi,지스베리,6a 73,while running,달리는 중,game,draft

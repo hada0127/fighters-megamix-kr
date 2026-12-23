@@ -1,0 +1,80 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+kumachan-000,Bam,뱀,72,,,game,draft
+kumachan-001,Bam-Bam,뱀뱀,72 72,,,game,draft
+kumachan-002,Bam-Bam Boom,뱀뱀 붐,72 72 72,,,game,draft
+kumachan-003,Bing Bam Boom,빙 뱀 붐,72 72 72,near wall,벽 근처,game,draft
+kumachan-004,Salmon Lover (Bamboo Lover),새먼 러버 (뱀부 러버),72 73,,,game,draft
+kumachan-005,Barrel,배럴,72 63 72,,,game,draft
+kumachan-006,Smiley Barrel,스마일리 배럴,72 63 72 72,,,game,draft
+kumachan-007,Happy Barrel,해피 배럴,72 63 72 65 72 71 74,,,game,draft
+kumachan-008,Kumade,구마데,6d 72,,,game,draft
+kumachan-009,Cuteron,큐트론,65 72,,,game,draft
+kumachan-010,Fan An,팬 안,65 72 72,,,game,draft
+kumachan-011,Dotomuse Royal,도토무세 로열,65 72 72 72,,,game,draft
+kumachan-012,President Rhapsody,프레지던트 랩소디,65 72 72 72 72,,,game,draft
+kumachan-013,Canyon Laurel,캐니언 로럴,65 72 72 72 72 72,,,game,draft
+kumachan-014,Six Panzers,식스 팬저스,65 72 72 72 72 72 72,,,game,draft
+kumachan-015,Death Standard,데스 스탠더드,65 72 72 72 72 72 72 72,,,game,draft
+kumachan-016,Ox Attack,옥스 어택,65 65 72,,,game,draft
+kumachan-017,Span Club,스팬 클럽,63 72,,,game,draft
+kumachan-018,Span Span Club,스팬 스팬 클럽,63 72 72,,,game,draft
+kumachan-019,Punch 2001,펀치 2001,64 72,,,game,draft
+kumachan-020,Iyan,이얀,64 65 72,,,game,draft
+kumachan-021,Yan-Yan,얀얀,64 65 72 72,,,game,draft
+kumachan-022,Yan-Yan-Yan,얀얀얀,64 65 72 72 72,,,game,draft
+kumachan-023,Hello Tech,헬로 테크,63 63 72,,,game,draft
+kumachan-024,Head-on,헤드온,6a 72,,,game,draft
+kumachan-025,Kuma Kick,구마 킥,73,,,game,draft
+kumachan-026,Hama-chan,하마찬,63 73,,,game,draft
+kumachan-027,Kick 2001,킥 2001,64 73,,,game,draft
+kumachan-028,Dai-chan,다이찬,62 73,,,game,draft
+kumachan-029,Glass Hansel,글래스 헨젤,62 72 71 73 71 74,,,game,draft
+kumachan-030,Salmon Hunting,새먼 헌팅,62 72 71 73 71 74 72 71 74,,,game,draft
+kumachan-031,Double Hansel,더블 헨젤,62 72 71 73 71 74 62 72,,,game,draft
+kumachan-032,Good Night!,굿 나이트!,67 71 72,,,game,draft
+kumachan-033,Sawbutt•Sapphire,소벗•사파이어,67 71 73,,,game,draft
+kumachan-034,Sawbutt•Diamond,소벗•다이아몬드,68 71 73,,,game,draft
+kumachan-035,Kumachan 33 & 1/3,구마찬 33 & 1/3,67 73,,,game,draft
+kumachan-036,Kumachan 45,구마찬 45,67 62 73,,,game,draft
+kumachan-037,Flying Kuma,플라잉 구마,6f 71 72,,,game,draft
+kumachan-038,Climb and Kick,클라임 앤드 킥,6f 71 73,,,game,draft
+kumachan-039,Front Climb and Kick,프런트 클라임 앤드 킥,70 71 73,,,game,draft
+kumachan-040,Kuma Otoshi,구마 오토시,6f 73,,,game,draft
+kumachan-041,Hachi,하치,6f 62 73,,,game,draft
+kumachan-042,Kuma Play,구마 플레이,6f 65 72,,,game,draft
+kumachan-043,Guru-Guru Q,구루구루 큐,6f 65 73,,,game,draft
+kumachan-044,Kaiten Kuma,가이텐 구마,6f 64 73,,,game,draft
+kumachan-045,Kuma Poko,구마 포코,6f 73,before landing,착지 직전,game,draft
+kumachan-046,Hachan!,하찬!,6f 62 73,before landing,착지 직전,game,draft
+kumachan-047,Yamagoya Throw,야마고야 스로,72 71 74,close range,근접,game,draft
+kumachan-048,Love Parade,러브 퍼레이드,72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+kumachan-049,Kuma Oroshi,구마 오로시,72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+kumachan-050,Kumachan Trick,구마찬 트릭,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+kumachan-051,Kiss the Future,키스 더 퓨처,62 72 71 74,"c. range, opp. crouching, facing wall","근접, 상대 앉은 상태, 벽을 향한 상태",game,draft
+kumachan-052,Wild Animal,와일드 애니멀,62 64 72 71 74,close range,근접,game,draft
+kumachan-053,Bucking Bear,버킹 베어,65 65 72 71 73 71 74,close range,근접,game,draft
+kumachan-054,Bear Hug,베어 허그,65 64 72 71 74,close range,근접,game,draft
+kumachan-055,Killer Kuma Beast,킬러 구마 비스트,65 64 72 71 74 64 64 72 71 74,close range,근접,game,draft
+kumachan-056,Hungry Bear Special,헝그리 베어 스페셜,65 64 72 71 74 64 64 72 71 74 72 71 74,close range,근접,game,draft
+kumachan-057,Way of the Wild,웨이 오브 더 와일드,65 63 62 61 64 72 71 74,close range,근접,game,draft
+kumachan-058,Naughty Bear,노티 베어,65 63 62 61 64 72 71 74 65 64 72 71 74,close range,근접,game,draft
+kumachan-059,Big Beast Attack,빅 비스트 어택,65 63 62 61 64 72 71 74 65 64 72 71 74 65 64 72 71 74,close range,근접,game,draft
+kumachan-060,Wild Thing,와일드 싱,65 63 62 61 64 72 71 74 65 64 72 71 74 65 64 72 71 74 64 62 65 67 64 72 71 74,close range,근접,game,draft
+kumachan-061,Super Washington Treaty,슈퍼 워싱턴 트리티,65 64 72 71 74 65 64 72 71 74 64 62 65 67 64 72 71 74 62 65 64 72,close range →↘↓↙←P+D,근접 →↘↓↙←P+D,game,draft
+kumachan-062,Playing Dead,플레잉 데드,62 64 65 72,"opponent down, near opp. head","상대 다운 중, 머리 쪽",game,draft
+kumachan-063,Earthquake,어스퀘이크,62 73,opponent down,상대 다운 중,game,draft
+kumachan-064,Balloon Fall,벌룬 폴,67 71 72,opponent down,상대 다운 중,game,draft
+kumachan-065,Poochy Punch,푸치 펀치,72,opponent behind,상대가 등 뒤,game,draft
+kumachan-066,Poochy-Poochy Punch,푸치푸치 펀치,72 72,opponent behind,상대가 등 뒤,game,draft
+kumachan-067,Poochy Punch Remix,푸치 펀치 리믹스,62 72,opponent behind,상대가 등 뒤,game,draft
+kumachan-068,Poochy Kick,푸치 킥,73,opponent behind,상대가 등 뒤,game,draft
+kumachan-069,Poochy Acid Kick,푸치 애시드 킥,62 73,opponent behind,상대가 등 뒤,game,draft
+kumachan-070,Poochy Trance Kick,푸치 트랜스 킥,67 71 73,opponent behind,상대가 등 뒤,game,draft
+kumachan-071,Assault Kuma,어솔트 구마,72,while running,달리는 중,game,draft
+kumachan-072,Assault Kuma Tackle,어솔트 구마 태클,72 71 74,while running,달리는 중,game,draft
+kumachan-073,Violent Assault Kuma,바이얼런트 어솔트 구마,73,while running,달리는 중,game,draft
+kumachan-074,Sliding Assault Kuma,슬라이딩 어솔트 구마,62 71 73,while running,달리는 중,game,draft
+kumachan-075,Assault Nobori Kuma,어솔트 노보리 구마,67 73,while running,달리는 중,game,draft
+kumachan-076,Assault Nobori Guerrilla,어솔트 노보리 게릴라,68 71 73,,,game,draft
+kumachan-077,Ultra Violent Kuma,울트라 바이얼런트 구마,72 71 73 71 74,,,game,draft
+kumachan-078,Unbearable Assault,언베어러블 어솔트,64 61 62 63 65 72 71 73 71 74,,,game,draft

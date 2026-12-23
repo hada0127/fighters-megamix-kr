@@ -1,0 +1,73 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+pai-000,Chuuken,주켄,72,,,game,draft
+pai-001,Souchuuken,소추켄,6a 72,,,game,draft
+pai-002,Koushuutai,고슈타이,73,,,game,draft
+pai-003,Senchuutai,센추타이,63 73,,,game,draft
+pai-004,Sensaitai,센사이타이,62 73,,,game,draft
+pai-005,Haihousui,하이호스이,72,opponent behind,상대가 등 뒤,game,draft
+pai-006,Hairen Housui,하이렌 호스이,62 72,opponent behind,상대가 등 뒤,game,draft
+pai-007,Haichuusai,하이추사이,73,opponent behind,상대가 등 뒤,game,draft
+pai-008,Zaka Toutai,자카 도타이,62 73,opponent behind,상대가 등 뒤,game,draft
+pai-009,Honshin,혼신,73,while running,달리는 중,game,draft
+pai-010,Rai'in Shouda,라이인 쇼다,63 72,opponent down,상대 다운 중,game,draft
+pai-011,Enshuu Raigeki,엔슈 라이게키,67 72,opponent down,상대 다운 중,game,draft
+pai-012,Enshuu Kouraigeki,엔슈 고라이게키,6f 72,opponent down,상대 다운 중,game,draft
+pai-013,Toukuu Soushou,도쿠 소쇼,67 71 72,,,game,draft
+pai-014,Hishitai,히시타이,67 71 73,,,game,draft
+pai-015,Sokushuutai,소쿠슈타이,67 73,before landing,착지 직전,game,draft
+pai-016,Hientoukyaku,히엔토캬쿠,6f 71 73,,,game,draft
+pai-017,Hienkaikyaku,히엔카이캬쿠,6f 73,,,game,draft
+pai-018,Rakugeki Souken,라쿠게키 소켄,6f 65 72,,,game,draft
+pai-019,Hienyoushuu,히엔요슈,6f 65 73,,,game,draft
+pai-020,Enhaishuu,엔하이슈,6f 64 73,,,game,draft
+pai-021,Hishou Bujinkyaku,히쇼 부진캬쿠,6f 73,in mid-air,공중,game,draft
+pai-022,Renkentai,렌켄타이,72 73,,,game,draft
+pai-023,Renshou,렌쇼,72 72,,,game,draft
+pai-024,Souken Senpuutai,소켄 센푸타이,72 72 73,,,game,draft
+pai-025,Raigekishou,라이게키쇼,72 72 72,,,game,draft
+pai-026,Renkan Tenshinkyaku,렌칸 덴신캬쿠,72 72 72 73,,,game,draft
+pai-027,Renkan Koutankyaku,렌칸 고탄캬쿠,72 72 72 6d 73,,,game,draft
+pai-028,Renkan Tenshin Soukyaku,렌칸 덴신 소캬쿠,72 72 72 62 73,,,game,draft
+pai-029,Renkan Haitenkyaku,렌칸 하이텐캬쿠,72 72 72 66 73,,,game,draft
+pai-030,Kyuuchuushou,규추쇼,65 72,,,game,draft
+pai-031,Jouho Chuushou,조호 주쇼,64 72,,,game,draft
+pai-032,Soukasui,소카스이,63 72,,,game,draft
+pai-033,Souka Rensui,소카 렌스이,63 72 72,,,game,draft
+pai-034,Souka Rensuishou,소카 렌스이쇼,63 72 72 65 72,,,game,draft
+pai-035,Souka Rensuikyaku,소카 렌스이캬쿠,63 72 72 73,,,game,draft
+pai-036,Rikensui,리켄스이,61 72,,,game,draft
+pai-037,Enshi Soushou,엔시 소쇼,65 65 72,,,game,draft
+pai-038,Hien Dantai,히엔 단타이,65 65 72 73,,,game,draft
+pai-039,Ensei Kosouha,엔세이 고소하,6a 65 72,,,game,draft
+pai-040,Koen Senkyaku,고엔 센캬쿠,73 73,,,game,draft
+pai-041,Renka Sentai,렌카 센타이,62 73 73,,,game,draft
+pai-042,Rensen Soukyaku,렌센 소캬쿠,6a 73 73,,,game,draft
+pai-043,Taitou Risenkyaku,다이토 리센캬쿠,73,rising from crouch,앉았다 일어서는 중,game,draft
+pai-044,Koutankyaku,고탄캬쿠,65 65 73,,,game,draft
+pai-045,Hien Tankyaku,히엔 단캬쿠,68 73,,,game,draft
+pai-046,Hien Rekkyaku,히엔 렛캬쿠,68 73 73,,,game,draft
+pai-047,Haitenkyaku,하이텐캬쿠,66 73,,,game,draft
+pai-048,Rensen Haitenkyaku,렌센 하이텐캬쿠,66 73 65 73,,,game,draft
+pai-049,Senpuuga,센푸가,73 71 74,,,game,draft
+pai-050,Enbu Renkyaku,엔부 렌캬쿠,65 73 71 74,,,game,draft
+pai-051,Enjin Senpuukyaku,엔진 센푸캬쿠,64 73 71 74,,,game,draft
+pai-052,Ensenshuu,엔센슈,6a 73 71 74,,,game,draft
+pai-053,Honshin Soukyaku,혼신 소캬쿠,61 73 71 74,,,game,draft
+pai-054,Tenshin Haitenkyaku,덴신 하이텐캬쿠,68 73 71 74,,,game,draft
+pai-055,Tenshin Soutou,덴신 소토,72 71 74,close range,근접,game,draft
+pai-056,Zenshuu Haitenkyaku,젠슈 하이텐캬쿠,72 71 74 73 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+pai-057,Haishin Choushou,하이신 조쇼,72 71 74,close range to side,상대 측면 근접,game,draft
+pai-058,Shun'en Katou,슌엔 가토,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+pai-059,Raishin Nyuurin,라이신 뉴린,65 72 71 74,close range,근접,game,draft
+pai-060,Hien Honko,히엔 혼코,63 72 71 74,close range,근접,game,draft
+pai-061,Toushin Inshou,도신 인쇼,65 65 72 71 74,close range,근접,game,draft
+pai-062,Tenchi Touraku,덴치 도라쿠,65 64 72 71 74,close range,근접,game,draft
+pai-063,Senpuu Enjin,센푸 엔진,64 65 72 71 74,close range,근접,game,draft
+pai-064,Seien Katou,세이엔 가토,64 62 72 71 74,close range,근접,game,draft
+pai-065,Kuuretsu Tenhou,구레쓰 덴호,6a 65 72 71 74,close range,근접,game,draft
+pai-066,Enpuu Renshou,엔푸 렌쇼,65 72 71 73 71 74,"close range, opponent crouching","근접, 상대 앉은 상태",game,draft
+pai-067,Ensen Hairyuu,엔센 하이류,64 72 71 73,vs. high P,상대 상단 P에 대응,game,draft
+pai-068,Rasen Anshou,라센 안쇼,64 72 71 73,vs. high K,상대 상단 K에 대응,game,draft
+pai-069,Hien Hairyuu,히엔 하이류,61 72 71 73,elbow counter,팔꿈치 공격 반격,game,draft
+pai-070,Shitsuten Toukai,시쓰텐 도카이,61 72 71 73,knee counter,무릎 공격 반격,game,draft
+pai-071,Kakyaku Senten,가캬쿠 센텐,61 72 71 73,vs. mid-body K,상대 중단 K에 대응,game,draft

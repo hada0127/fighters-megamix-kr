@@ -1,0 +1,74 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+raxel-000,Jab,잽,72,,,game,draft
+raxel-001,Light Spin,라이트 스핀,72 72,,,game,draft
+raxel-002,Light Through,라이트 스루,72 72 72,,,game,draft
+raxel-003,Light Through Squash,라이트 스루 스쿼시,72 72 72,near wall,벽 근처,game,draft
+raxel-004,Looks That Kill,룩스 댓 킬,72 72 73,,,game,draft
+raxel-005,Jab High Kick,잽 하이 킥,72 73,,,game,draft
+raxel-006,Sit Jab,싯 잽,6a 72,,,game,draft
+raxel-007,Lightning Upper,라이트닝 어퍼,64 72,,,game,draft
+raxel-008,Elbow Cut,엘보 컷,65 72,,,game,draft
+raxel-009,Knuckle Back Claw,너클 백 클로,65 72 72,,,game,draft
+raxel-010,Light Hand,라이트 핸드,65 72 72 72,,,game,draft
+raxel-011,Knuckle Claw Kick,너클 클로 킥,65 72 73,,,game,draft
+raxel-012,Upper,어퍼,63 72,,,game,draft
+raxel-013,Double Upper,더블 어퍼,63 72 72,,,game,draft
+raxel-014,Guitar Thrust,기타 스러스트,65 65 72,,,game,draft
+raxel-015,Flying V,플라잉 브이,63 63 72,,,game,draft
+raxel-016,Flying Screw,플라잉 스크루,63 63 72 72,,,game,draft
+raxel-017,High Kick,하이 킥,73,,,game,draft
+raxel-018,Back Off Ditch,백 오프 디치,73 73,,,game,draft
+raxel-019,Low Side Kick,로 사이드 킥,6a 73,,,game,draft
+raxel-020,Blockbuster,블록버스터,64 73,,,game,draft
+raxel-021,Standing High Kick,스탠딩 하이 킥,73,rising from crouch,앉았다 일어서는 중,game,draft
+raxel-022,Kick Away,킥 어웨이,65 73,,,game,draft
+raxel-023,Back Off Kick,백 오프 킥,6d 73,,,game,draft
+raxel-024,Middle Kick,미들 킥,63 73,,,game,draft
+raxel-025,Motor Crew,모터 크루,63 73 72,,,game,draft
+raxel-026,Low Spin Combo,로 스핀 콤보,63 73 72 62 73 71 74,,,game,draft
+raxel-027,Death Spin Combo,데스 스핀 콤보,63 73 72 65 73 71 74,,,game,draft
+raxel-028,Sky Screamer,스카이 스크리머,73 71 74,,,game,draft
+raxel-029,Death Spin Kick,데스 스핀 킥,65 73 71 74,,,game,draft
+raxel-030,Death Spin Slash,데스 스핀 슬래시,65 73 71 74 62 63 65 73,,,game,draft
+raxel-031,Death Spin Roller,데스 스핀 롤러,65 73 71 74 62 63 65 73 64 61 62 63 65 73,,,game,draft
+raxel-032,Sliding Kick,슬라이딩 킥,62 73 71 74,,,game,draft
+raxel-033,Jump Hammer,점프 해머,6f 71 72,,,game,draft
+raxel-034,Jump Hammer,점프 해머,6f 72,,,game,draft
+raxel-035,Jump Toe,점프 토,6f 71 73,,,game,draft
+raxel-036,Front Jump Toe,프런트 점프 토,70 71 73,,,game,draft
+raxel-037,Air Rolling Sawbutt,에어 롤링 소벗,6f 73,,,game,draft
+raxel-038,Front Air Kick,프런트 에어 킥,6f 65 73,,,game,draft
+raxel-039,Back Air Kick,백 에어 킥,6f 64 73,,,game,draft
+raxel-040,Flare Kick,플레어 킥,6f 62 73,before landing,착지 직전,game,draft
+raxel-041,Flare Toe,플레어 토,6f 73,before landing,착지 직전,game,draft
+raxel-042,Air Dive,에어 다이브,6f 62 73,,,game,draft
+raxel-043,Hopping Hammer,호핑 해머,67 71 72,,,game,draft
+raxel-044,Somersault Kick,서머솔트 킥,66 73,,,game,draft
+raxel-045,Rolling Sawbutt,롤링 소벗,67 71 73,,,game,draft
+raxel-046,Hopping Kick,호핑 킥,67 73,,,game,draft
+raxel-047,Leg Killer,레그 킬러,67 62 73,before landing,착지 직전,game,draft
+raxel-048,Wall Throw,월 스로,72 71 74,close range,근접,game,draft
+raxel-049,Detroit Lockdown,디트로이트 록다운,67 71 74 62 72 71 74,close range,근접,game,draft
+raxel-050,Death Cannon,데스 캐넌,65 65 72 71 74,close range,근접,game,draft
+raxel-051,Dangerous Noise,데인저러스 노이즈,64 65 72 71 74,close range,근접,game,draft
+raxel-052,Wall Squash,월 스쿼시,72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+raxel-053,Tag Hand Wall Crush,태그 핸드 월 크러시,72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+raxel-054,Death Drop,데스 드롭,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+raxel-055,Flying Task,플라잉 태스크,67 71 72,opponent down,상대 다운 중,game,draft
+raxel-056,Guitar Crush,기타 크러시,62 72,opponent down,상대 다운 중,game,draft
+raxel-057,Gravepost,그레이브포스트,62 62 72,opponent down,상대 다운 중,game,draft
+raxel-058,Spit Kick,스핏 킥,62 73,opponent down,상대 다운 중,game,draft
+raxel-059,Turn Punch,턴 펀치,72,opponent behind,상대가 등 뒤,game,draft
+raxel-060,Turn Punch Jab,턴 펀치 잽,72 72,opponent behind,상대가 등 뒤,game,draft
+raxel-061,Turn Kick,턴 킥,73,opponent behind,상대가 등 뒤,game,draft
+raxel-062,Spin Kick Turn,스핀 킥 턴,67 71 73,opponent behind,상대가 등 뒤,game,draft
+raxel-063,Low Turn Punch,로 턴 펀치,62 72,opponent behind,상대가 등 뒤,game,draft
+raxel-064,Low Spin Kick Turn,로 스핀 킥 턴,62 73,opponent behind,상대가 등 뒤,game,draft
+raxel-065,Running Straight,러닝 스트레이트,72,while running,달리는 중,game,draft
+raxel-066,Running Tackle,러닝 태클,72 71 74,while running,달리는 중,game,draft
+raxel-067,Running Knee,러닝 니,73,while running,달리는 중,game,draft
+raxel-068,Sliding Kick,슬라이딩 킥,62 73,while running,달리는 중,game,draft
+raxel-069,Running Somersault,러닝 서머솔트,66 73,while running,달리는 중,game,draft
+raxel-070,Hop Spin Kick,홉 스핀 킥,67 71 73,while running,달리는 중,game,draft
+raxel-071,Running Jump Kick,러닝 점프 킥,68 71 73,while running,달리는 중,game,draft
+raxel-072,Sliding Leg Scissors,슬라이딩 레그 시저스,72 71 74,close range to side,상대 측면 근접,game,draft

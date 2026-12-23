@@ -1,0 +1,64 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+bahn-000,Genkotsu,겐코쓰,72,,,game,draft
+bahn-001,Zagenkotsu,자겐코쓰,6a 72,,,game,draft
+bahn-002,Hiji Teppou,히지 뎃포,64 72,,,game,draft
+bahn-003,Choushuu Kareito,조슈 가레이토,6d 72,,,game,draft
+bahn-004,Tetsu Hiji,데쓰 히지,65 72,,,game,draft
+bahn-005,Dou Hiji,도 히지,65 65 72,,,game,draft
+bahn-006,Hiji Combo,히지 콤보,65 65 72 65 72,,,game,draft
+bahn-007,Hiji Tetsuzan,히지 데쓰잔,65 65 72 64 65 72 71 73,,,game,draft
+bahn-008,Kenkabi,겐카비,6b 72,,,game,draft
+bahn-009,Dragon Upper,드래곤 어퍼,65 62 63 72,,,game,draft
+bahn-010,Double Dragon Upper,더블 드래곤 어퍼,65 62 63 72 65 62 63 72,,,game,draft
+bahn-011,Konjou Hiji,곤조 히지,64 65 72,,,game,draft
+bahn-012,Jingi Gekitouha,진기 게키토하,61 6b 72,,,game,draft
+bahn-013,Kouhadan,고하단,64 62 61 72,,,game,draft
+bahn-014,Rekkou Hadan,렛코 하단,64 62 61 72 72,,,game,draft
+bahn-015,Rekka Kouhadan,렛카 고하단,64 62 61 72 65 62 63 72,,,game,draft
+bahn-016,Ashige,아시게,73,,,game,draft
+bahn-017,Shita Ashige,시타 아시게,6a 73,,,game,draft
+bahn-018,Yakuza Kick,야쿠자 킥,63 73,,,game,draft
+bahn-019,Sokkou Ashige,솟코 아시게,65 65 73,,,game,draft
+bahn-020,Tetsuzankou,데쓰잔코,64 65 65 72 71 73,,,game,draft
+bahn-021,Chouban,조반,72 71 73 71 74,,,game,draft
+bahn-022,Knuckle Hammer,너클 해머,6f 71 72,,,game,draft
+bahn-023,Chousousen,조소센,6f 71 73,,,game,draft
+bahn-024,Zenbi Sousen,젠비 소센,70 71 73,,,game,draft
+bahn-025,Air Rolling Sawbutt,에어 롤링 소벗,6f 73,,,game,draft
+bahn-026,Air Dive,에어 다이브,6f 62 73,,,game,draft
+bahn-027,Front Air Kick,프런트 에어 킥,6f 65 73,,,game,draft
+bahn-028,Back Air Kick,백 에어 킥,6f 64 73,,,game,draft
+bahn-029,Flare Toe,플레어 토,6f 73,before landing,착지 직전,game,draft
+bahn-030,Flare Kick,플레어 킥,6f 62 73,before landing,착지 직전,game,draft
+bahn-031,Knuckle Hammer,너클 해머,67 71 72,,,game,draft
+bahn-032,Rolling Sawbutt,롤링 소벗,67 71 73,,,game,draft
+bahn-033,Chousousen Kick,조소센 킥,67 73,,,game,draft
+bahn-034,Side Kick,사이드 킥,67 73,before landing,착지 직전,game,draft
+bahn-035,Low Cut Kick,로 컷 킥,67 62 73,before landing,착지 직전,game,draft
+bahn-036,Middle Rolling Sawbutt,미들 롤링 소벗,68 71 73,,,game,draft
+bahn-037,Kabenage,가베나게,72 71 74,close range,근접,game,draft
+bahn-038,Taoshi,다오시,64 72 71 74,close range,근접,game,draft
+bahn-039,Gekichoupan,게키초판,64 65 72 71 73 71 74,close range,근접,game,draft
+bahn-040,Shin Iha,신 이하,61 65 72 71 74,close range,근접,game,draft
+bahn-041,Setsuna Otoshi,세쓰나 오토시,72 71 74 64 64 72 71 74,close range,근접,game,draft
+bahn-042,Oroshigane,오로시가네,72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+bahn-043,Tag Hand Wall Crush,태그 핸드 월 크러시,72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+bahn-044,Kotsuban Wari,고쓰반 와리,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+bahn-045,Tokkou,돗코,67 71 72,opponent down,상대 다운 중,game,draft
+bahn-046,Todome,도도메,62 72,opponent down,상대 다운 중,game,draft
+bahn-047,Indou,인도,62 72 72,opponent down,상대 다운 중,game,draft
+bahn-048,Taiman Kick,다이만 킥,62 73,opponent down,상대 다운 중,game,draft
+bahn-049,Turn Knuckle,턴 너클,72,opponent behind,상대가 등 뒤,game,draft
+bahn-050,Double Turn Knuckle,더블 턴 너클,72 72,opponent behind,상대가 등 뒤,game,draft
+bahn-051,Turn Kick,턴 킥,73,opponent behind,상대가 등 뒤,game,draft
+bahn-052,Spin Kick Turn,스핀 킥 턴,67 71 73,opponent behind,상대가 등 뒤,game,draft
+bahn-053,Low Turn Punch,로 턴 펀치,62 72,opponent behind,상대가 등 뒤,game,draft
+bahn-054,Low Spin Kick Turn,로 스핀 킥 턴,62 73,opponent behind,상대가 등 뒤,game,draft
+bahn-055,Running Straight,러닝 스트레이트,72,while running,달리는 중,game,draft
+bahn-056,Running Tackle,러닝 태클,72 71 74,while running,달리는 중,game,draft
+bahn-057,Running Tetsuzankou,러닝 데쓰잔코,72 71 73,while running,달리는 중,game,draft
+bahn-058,Running Knee,러닝 니,73,while running,달리는 중,game,draft
+bahn-059,Sliding Kick,슬라이딩 킥,62 73,while running,달리는 중,game,draft
+bahn-060,Hop Spin Kick,홉 스핀 킥,67 71 73,while running,달리는 중,game,draft
+bahn-061,Running Jump Kick,러닝 점프 킥,68 71 73,while running,달리는 중,game,draft
+bahn-062,Hiyuu Fuchouchuu,히유 후초추,72 71 74,close range to side,상대 측면 근접,game,draft
