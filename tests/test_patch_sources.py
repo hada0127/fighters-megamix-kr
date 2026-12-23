@@ -1,4 +1,4 @@
-"""writes.toml of the hires and unlock components must carry exactly the bytes of their assembled source (no game data).
+"""writes.toml of the hires, unlock and soundreplay components must carry exactly the bytes of their assembled source (no game data).
 Run: python -m unittest discover -s tests"""
 import os
 import sys
@@ -30,6 +30,10 @@ class PatchSourceTest(unittest.TestCase):
     def test_unlock(self):
         [(start, code)], writes = load('unlock')
         self.assertEqual(writes, [(start, code), (0x060205E8, start.to_bytes(4, 'big'))])
+
+    def test_soundreplay(self):
+        segs, writes = load('soundreplay')
+        self.assertEqual(writes, segs)
 
 
 if __name__ == '__main__':

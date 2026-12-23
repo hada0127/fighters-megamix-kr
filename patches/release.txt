@@ -1,3 +1,4 @@
 unlock
 pausecmd
+soundreplay
 korean
