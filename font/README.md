@@ -1,0 +1,21 @@
+# font/
+
+Bitmap fonts used by `tools/font/render.py` to draw Korean text as VDP2 cels.
+
+| File | Used by profile | sha256 |
+|---|---|---|
+| `Galmuri14.bdf` | `menu_hi`, `movename` | `316afc1e7b48abf3bbd261b572148610a5fcad9da8e96a7c9de7e910af973bf4` |
+| `Galmuri11-Bold.bdf` | `menu_lo` | `a206ee58122d22e71d5691d353933650828b94364d1a427e6380557753195352` |
+| `LICENSE` | — (OFL-1.1 text, `LICENSE.txt` from the release) | `86a3ee9495f942f0243f18c103da9faca27adb88142613edb8bb852e56c892c1` |
+
+## Provenance
+- Font: Galmuri by Lee Minseo (quiple), https://github.com/quiple/galmuri
+- Release: v2.40.4 (published 2026-07-12), `FONT_VERSION "2.404"` in the BDF headers
+- Downloaded 2026-12-23 from https://github.com/quiple/galmuri/releases/download/v2.40.4/Galmuri-v2.40.4.zip
+  (zip sha256 `c8b3d9861a62ae73c8b1178091401cd79994812437ef386413f6dd54856e60e7`)
+- The three files above are copied from the zip unchanged (`LICENSE.txt` renamed to `LICENSE`); the other
+  sizes and formats in the zip are not kept.
+
+## License
+SIL Open Font License 1.1 (see `LICENSE`). Copyright (c) 2019–2025 Lee Minseo. The fonts are bundled
+unmodified with this project's tools; rendered cel bitmaps built from them go into the patch.
