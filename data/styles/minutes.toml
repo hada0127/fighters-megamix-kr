@@ -1,0 +1,38 @@
+# Style spec "minutes" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "minutes"
+height = 18
+height_basis = "cap"
+xscale = 2
+stroke = [4, 2]
+slant = 0.5
+spacing = 3
+word_gap = 9
+fill_rows = [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 7, 7]
+outline = 8
+outline_size = [1, 1]
+palettes = []
+palette_labels = ["3 min."]
+measured_stroke = [3, 1]
+weight = 1.72
+font = "Galmuri14.bdf"
+body = 16
+
+[[block]]
+label = "3 min."
+map = "G-342-62324:62882"
+rect = [0, 0, 96, 24]
+screen = [704, 224]
+cap_height = 18
+x_height = 7
+baseline = 18
+left = 9
+stroke = [3, 1]
+weight = 1.72
+slant = 0.5
+spacing = 3
+word_gap = 9
+fill_rows = [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 7, 7]
+outline = 8
+outline_size = [1, 1]
+fill_pixels = 314

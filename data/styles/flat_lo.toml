@@ -1,0 +1,37 @@
+# Style spec "flat_lo" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "flat_lo"
+height = 6
+height_basis = "cap"
+xscale = 2
+stroke = [3, 1]
+slant = 0.0
+spacing = 3
+fill_rows = [1, 1, 1, 1, 1, 1]
+outline = 3
+outline_size = [1, 1]
+shadow = 0
+palettes = []
+palette_labels = ["PRESS START FOR OPTIONS"]
+measured_stroke = [3, 1]
+weight = 1.62
+font = "Galmuri11.bdf"
+body = 11
+
+[[block]]
+label = "PRESS START FOR OPTIONS"
+map = "G-342-54778:55300"
+rect = [0, 0, 240, 16]
+screen = [704, 224]
+cap_height = 6
+x_height = 6
+baseline = 10
+left = 6
+stroke = [3, 1]
+weight = 1.62
+slant = 0.0
+spacing = 3
+fill_rows = [1, 1, 1, 1, 1, 1]
+outline = 3
+outline_size = [1, 1]
+fill_pixels = 625

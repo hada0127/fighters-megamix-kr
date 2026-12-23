@@ -6,3 +6,21 @@ blocks = [
   "G-340-59114",
   "F-hud-pause",
 ]
+
+[insert]
+erase = "pattern"
+align = "left"
+y = 5
+
+[insert.redraw."G-341-0"]       # "1P PAUSE": letters A U S E (codes 14-1f, two cels each, three codes per letter) -> syllables
+rows = ["F-hud-pause"]
+word = "일시정지"
+first = 40
+cell = [2, 3]
+style = "pause_word"
+y = 1
+exe = [
+  [0x060634C6, "0d14171a1d00", "14171a1d0000"],       # the three rows of the word
+  [0x060634CC, "0e15181b1e00", "15181b1e0000"],
+  [0x060634D2, "0f16191c1f00", "16191c1f0000"],
+]

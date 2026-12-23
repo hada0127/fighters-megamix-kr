@@ -55,6 +55,13 @@ class EraseTests(unittest.TestCase):
             new, removed = insert.erase(image, how)
             self.assertEqual((new, removed), (grid(2, 1, 9), {(5, 3)}))
 
+    def test_pattern_of_the_last_cel(self):
+        image = [[(x + y) % 2 for x in range(24)] for y in range(8)]
+        expected = [row[:] for row in image]
+        image[3][5] = 2
+        new, removed = insert.erase(image, 'pattern')
+        self.assertEqual((new, removed), (expected, {(5, 3)}))
+
     def test_artwork_behind_text(self):
         image, sibling, other = grid(1, 1), grid(1, 1), grid(1, 1)
         image[0][:6] = [9, 9, 1, 1, 1, 0]       # text over: known artwork, never seen artwork, nothing

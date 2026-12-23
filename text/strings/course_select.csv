@@ -1,22 +1,22 @@
 block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
-G-342-67886,342:69932,COURSE A,코스 A,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:69932,NOVICE TRIAL,초급자 도전,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70052,COURSE B,코스 B,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70052,VIRTUA FIGHTER,버추어 파이터,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70178,COURSE C,코스 C,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70178,VIPERS,바이퍼즈,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70296,COURSE D,코스 D,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70296,GIRLS,여성 파이터,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70416,COURSE E,코스 E,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70416,MUSCLE,근육질,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70536,COURSE F,코스 F,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70536,SMART GUYS,스마트 가이,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70664,COURSE G,코스 G,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70664,DIRTY FIGHTERS,반칙 파이터,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70790,COURSE H,코스 H,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70790,BOSSES,보스,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70914,COURSE I,코스 I,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
-G-342-67886,342:70914,SECRETS,숨은 캐릭터,draft,20,1,2,20x4,1,records_item,4행 맵 안에서 2행 + 2행으로 재배치
+G-342-67886,342:69932,COURSE A,코스 A,draft,20,1,2,20x4,1,course_word,"""코스""만 그리고 A-I 장식 글자는 원본 유지"
+G-342-67886,342:69932,NOVICE TRIAL,초급자 도전,draft,20,1,1,20x4,1,tiny_flat,1행 유지. Galmuri7
+G-342-67886,342:70052,COURSE B,코스 B,draft,20,1,2,20x4,1,course_word,"""코스""만 그리고 A-I 장식 글자는 원본 유지"
+G-342-67886,342:70052,VIRTUA FIGHTER,버추어 파이터,draft,20,1,1,20x4,1,tiny_flat,1행 유지. Galmuri7
+G-342-67886,342:70178,COURSE C,코스 C,draft,20,1,2,20x4,1,course_word,"""코스""만 그리고 A-I 장식 글자는 원본 유지"
+G-342-67886,342:70178,VIPERS,바이퍼즈,draft,20,1,1,20x4,1,tiny_flat,1행 유지. Galmuri7
+G-342-67886,342:70296,COURSE D,코스 D,draft,20,1,2,20x4,1,course_word,"""코스""만 그리고 A-I 장식 글자는 원본 유지"
+G-342-67886,342:70296,GIRLS,여성 파이터,draft,20,1,1,20x4,1,tiny_flat,1행 유지. Galmuri7
+G-342-67886,342:70416,COURSE E,코스 E,draft,20,1,2,20x4,1,course_word,"""코스""만 그리고 A-I 장식 글자는 원본 유지"
+G-342-67886,342:70416,MUSCLE,근육질,draft,20,1,1,20x4,1,tiny_flat,1행 유지. Galmuri7
+G-342-67886,342:70536,COURSE F,코스 F,draft,20,1,2,20x4,1,course_word,"""코스""만 그리고 A-I 장식 글자는 원본 유지"
+G-342-67886,342:70536,SMART GUYS,스마트 가이,draft,20,1,1,20x4,1,tiny_flat,1행 유지. Galmuri7
+G-342-67886,342:70664,COURSE G,코스 G,draft,20,1,2,20x4,1,course_word,"""코스""만 그리고 A-I 장식 글자는 원본 유지"
+G-342-67886,342:70664,DIRTY FIGHTERS,반칙 파이터,draft,20,1,1,20x4,1,tiny_flat,1행 유지. Galmuri7
+G-342-67886,342:70790,COURSE H,코스 H,draft,20,1,2,20x4,1,course_word,"""코스""만 그리고 A-I 장식 글자는 원본 유지"
+G-342-67886,342:70790,BOSSES,보스,draft,20,1,1,20x4,1,tiny_flat,1행 유지. Galmuri7
+G-342-67886,342:70914,COURSE I,코스 I,draft,20,1,2,20x4,1,course_word,"""코스""만 그리고 A-I 장식 글자는 원본 유지"
+G-342-67886,342:70914,SECRETS,숨은 캐릭터,draft,20,1,1,20x4,1,tiny_flat,1행 유지. Galmuri7
 G-342-65552,342:65890,?,?,draft,,,,,,keep,
 G-342-65552,342:65972,?,?,draft,,,,,,keep,
 G-342-65552,342:66056,?,?,draft,,,,,,keep,

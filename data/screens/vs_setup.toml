@@ -15,3 +15,16 @@ blocks = [
   "G-342-71366",
   "G-342-71958",
 ]
+
+# Layout of the Korean text (tools/text/insert.py).
+[insert]
+align = "center"
+[insert.block."G-342-2588"]
+erase = "row"
+[insert.block."G-342-71366"]
+align = "left"
+[insert.block."G-342-60446"]
+colours = {"8" = 0}
+[insert.map."342:71266"]
+y = 1
+colours = {"2" = 1, "3" = 2}

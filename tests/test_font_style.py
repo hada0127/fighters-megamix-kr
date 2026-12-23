@@ -178,7 +178,7 @@ class TestSpecs(unittest.TestCase):
             used = {v for c in cels for v in c} - {0}
             extra = {style[k] for k in ('outline', 'shadow') if style.get(k)}
             self.assertTrue(used <= set(style['fill_rows']) | extra, p.name)
-            self.assertTrue(style.get('outline') is None or style['outline'] in used, p.name)
+            self.assertTrue(not style.get('outline') or style['outline'] in used, p.name)
             self.assertEqual(len(cmap), -(-info['lines'] // 8), p.name)
             self.assertGreaterEqual(info['body'], min(style['height'], 11), p.name)
 

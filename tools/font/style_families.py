@@ -5,7 +5,8 @@ usage: style_families.py --states DIR [--files DIR] [--only FAMILY]
 
 --states holds the original-disc savestates (local, never committed; docs/qa/T3b.md lists their source and sha256),
 --files the extracted disc files. STATE rects are VDP2 display dots, MAP rects are map dots; end exclusive, one line
-of original text each. FIXED holds the render values that are chosen, not measured: the Hangul source font and size."""
+of original text each. FIXED holds the render values that are chosen, not measured: the Hangul source font and size.
+Not here: select_name and system_glyph, written by hand for glyph fonts (their glyphs are no text line to measure)."""
 import argparse
 import json
 import os
@@ -45,6 +46,10 @@ MAP_FAMILIES = {
     'title_lo7': ('704x224', 'cap', [15], [('G-342-86842', 87220, (130, 5, 230, 20), 'OPTIONS')]),
     'tiny_flat': ('704x224', 'cap', [], [('G-342-77958', 78322, (0, 0, 80, 8), 'PLAYER 1')]),
     'tiny_grad': ('352x224', 'cap', [], [('G-342-87672', 89958, (0, 0, 160, 8), 'PRESS START WHEN DONE')]),
+    'flat_lo': ('704x224', 'cap', [], [('G-342-54778', 55300, (0, 0, 240, 16), 'PRESS START FOR OPTIONS')]),
+    'course_word': ('704x224', 'cap', [12], [('G-342-67886', 69932, (0, 9, 88, 20), 'COURSE')]),
+    'minutes': ('704x224', 'cap', [], [('G-342-62324', 62882, (0, 0, 96, 24), '3 min.')]),
+    'wins': ('704x224', 'cap', [], [('G-342-71366', 71772, (0, 0, 80, 24), 'WIN')]),
     'key_action': ('352x224', 'cap', [], [('G-342-90962', 95434, (0, 0, 48, 12), 'ESCAPE')]),
     'mode_item_small': ('704x448', 'x', SWOOSH, [('G-341-9124', 15738, (24, 8, 144, 36), 'Records')]),
 }
@@ -62,6 +67,10 @@ FIXED = {
     'tiny_flat': {'font': 'Galmuri7.bdf', 'body': 7, 'xscale': 2, 'stroke': [2, 1], 'shadow': 0},
     'tiny_grad': {'font': 'Galmuri7.bdf', 'body': 7, 'xscale': 1, 'stroke': [1, 1], 'fill_rows': [1, 1, 2, 2, 3, 3, 4], 'shadow': 0,
                   'word_gap': 5},
+    'flat_lo': {**galmuri(11, 3), 'shadow': 0},
+    'course_word': {**galmuri(11, 3), 'fill_rows': [14], 'outline': 15, 'shadow': 10, 'shadow_offset': [1, 1]},
+    'minutes': {'font': 'Galmuri14.bdf', 'body': 16, 'stroke': [4, 2]},
+    'wins': {'font': 'Galmuri14.bdf', 'body': 15, 'stroke': [4, 2]},
     'key_action': {'font': 'Galmuri11-Bold.bdf', 'body': 11, 'xscale': 1, 'stroke': [2, 1]},
 }
 

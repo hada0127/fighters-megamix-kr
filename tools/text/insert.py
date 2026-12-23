@@ -8,8 +8,9 @@ has an [insert] table; each non-`keep` row of text/strings/<screen>.csv with a m
 
   1 erase   the original text is removed from the map image:
               "clear" (default)  every dot becomes 0
+              "pattern"          every dot gets the dot of its place in the last cel (an 8x8 background pattern)
               "row"              every row gets the dot of its first column (header bars)
-              [[x0, y0, x1, y1], ...]  every row of a rectangle gets the dot left of it
+              [[x0, y0, x1, y1], ...]  every row of a rectangle gets the dot left of it (right of it at the map edge)
               {art = N, with = [maps]}  dots of index >= N are artwork behind the text: a covered dot is taken from
                                   the listed maps that show the same artwork, else from the artwork left of it in its row
   2 paint   the Korean line in the row's style; the fill is centred on the original fill (or placed by the options)
@@ -26,7 +27,8 @@ Options of a map = [insert] < [insert.block."<block_id>"] < [insert.map."<chunk>
   x, y     left/centre/right dot by align, first body line; dy moves the default y
   size     [w, h] cells, a new map size
   pitch    lines between two lines of one text (default body + 5)
-  colours  {"<style index>" = map index} when the block's palette order differs from the style's
+  colours  {"<style index>" = map index} when the block's palette order differs from the style's; 0 = not drawn
+  drop     end of the Korean text that stays original artwork and is not painted
 Original fill = dots the erase step changed. Outline dots outside the map are cut; fill dots outside it are an error."""
 import argparse
 import csv
@@ -41,6 +43,7 @@ import tomllib
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 sys.path[:0] = [os.path.join(ROOT, 'tools', 'text'), os.path.join(ROOT, 'tools', 'font')]
 import blocks  # noqa: E402
+import glyph_font  # noqa: E402
 import styled  # noqa: E402
 from blocks import CELL, EXE, archive, vdp2  # noqa: E402
 
@@ -88,6 +91,8 @@ def erase(image, how, siblings=()):
     out = [row[:] for row in image]
     if how == 'clear':
         out = [[0] * w for _ in range(h)]
+    elif how == 'pattern':
+        out = [[image[h - CELL + y % CELL][w - CELL + x % CELL] for x in range(w)] for y in range(h)]
     elif how == 'row':
         out = [[row[0]] * w for row in image]
     elif isinstance(how, dict):
@@ -105,14 +110,14 @@ def erase(image, how, siblings=()):
     else:
         for x0, y0, x1, y1 in how:
             for y in range(y0, y1):
-                out[y][x0:x1] = [image[y][x0 - 1] if x0 else 0] * (x1 - x0)
+                out[y][x0:x1] = [image[y][x0 - 1] if x0 else image[y][x1] if x1 < w else 0] * (x1 - x0)
     return out, {(x, y) for y in range(h) for x in range(w) if out[y][x] != image[y][x]}
 
 
 def place(image, removed, row, opts):
     """Paint one strings row into image (in place). removed: dots of the original text it replaces."""
     where = f"{row['block_id']} {row['map']} {row['source_text']!r}"
-    lines = row['ko'].split('\\n')
+    lines = row['ko'].removesuffix(opts.get('drop', '')).split('\\n')
     parts = [painted(t, row['style'], int(row['zoom'])) for t in lines]
     body = parts[0][2]
     pitch = opts.get('pitch', body + 5)
@@ -126,9 +131,9 @@ def place(image, removed, row, opts):
         width = max(x for x, _ in fill) + 1
         left = round(anchor - {'left': 0, 'center': width / 2, 'right': width}[align])
         for (x, y), v in dots.items():
-            px, py = x + left, y + top + i * pitch
-            if 0 <= py < len(image) and 0 <= px < len(image[0]):
-                image[py][px] = colours.get(v, v)
+            px, py, v = x + left, y + top + i * pitch, colours.get(v, v)
+            if v and 0 <= py < len(image) and 0 <= px < len(image[0]):
+                image[py][px] = v
             elif (x, y) in fill:
                 raise ValueError(f'{where}: {row["ko"]!r} leaves the {len(image[0])}x{len(image)} map at {px},{py}')
 
@@ -343,11 +348,59 @@ def changed_blocks(disc, screens):
     return out
 
 
+def glyph_painter(block_id, config):
+    """paint(syllable, w, h) of glyph_font.py: dot rows of one syllable placed in a w x h cell letter."""
+    def paint(syllable, w, h):
+        image = [[0] * (w * CELL) for _ in range(h * CELL)]
+        place(image, {(0, 0), (w * CELL - 1, h * CELL - 1)},
+              {'block_id': block_id, 'map': 'font', 'source_text': syllable, 'ko': syllable,
+               'style': config['style'], 'zoom': config.get('zoom', 1)}, config)
+        return image
+    return paint
+
+
+def font_jobs(disc, screens, kind):
+    """(block, configuration, strings rows, paint) of every [insert.<kind>."<block_id>"] table."""
+    sources = {r['block_id']: r['source'] for r in read_csv(os.path.join(ROOT, 'text', 'catalog.csv'))}
+    for name, data in screens.items():
+        rows = read_csv(os.path.join(ROOT, 'text', 'strings', name + '.csv'))
+        for block_id, config in data['insert'].get(kind, {}).items():
+            yield (disc.block(block_id, sources[block_id]), config,
+                   [r for r in rows if r['block_id'] in config['rows']], glyph_painter(block_id, config))
+
+
+def extended_fonts(disc, screens):
+    """[(block, cel bytes, maps, string changes)] of the fonts with an [insert.font] table (glyph_font.py)."""
+    out = []
+    for block, config, rows, paint in font_jobs(disc, screens, 'font'):
+        cells, maps, changes = glyph_font.extend(block, disc.exe, disc.chunk(block.chunk), config, rows, paint)
+        out.append((block, vdp2.encode_cells(cells, 4), maps, changes))
+    return out
+
+
+def redrawn_fonts(disc, screens):
+    """[(block, cel bytes, executable changes)] of the raw fonts with an [insert.redraw] table; same size and place."""
+    out = []
+    for block, config, rows, paint in font_jobs(disc, screens, 'redraw'):
+        if block.cels.gzip:
+            raise ValueError(f'{block.id}: redraw needs raw cels')
+        cells, changes = glyph_font.redraw(block, config, rows, paint)
+        out.append((block, vdp2.encode_cells(cells, 4), changes))
+    return out
+
+
 def writes(files, names=(), report=lambda text: None):
     """Every Expected Write of the inserted screens."""
-    disc, work, out = blocks.Disc(files), {}, []
-    for block, images in changed_blocks(disc, load_screens(names)):
-        cels, maps = to_cells(block, images)
+    disc, work, out, screens = blocks.Disc(files), {}, [], load_screens(names)
+    streams = [(b, *to_cells(b, images)) for b, images in changed_blocks(disc, screens)]
+    for block, cels, maps, changes in extended_fonts(disc, screens):
+        streams.append((block, cels, maps))
+        out += [direct_write(EXE, at, old, new) for at, old, new in changes]
+    for block, cels, changes in redrawn_fonts(disc, screens):
+        at = disc.spans[block.chunk][0] + block.cels.offset
+        out.append(direct_write('FMM_DATA.DAT', at, block.cels.raw, cels))
+        out += [direct_write(EXE, at, old, new) for at, old, new in changes]
+    for block, cels, maps in streams:
         report(f'{block.id}: cels {block.size // 32} -> {len(cels) // 32}')
         work.setdefault(block.chunk, []).append((block, cels, maps))
     with open(BUDGET, 'rb') as f:

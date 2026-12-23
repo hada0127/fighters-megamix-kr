@@ -5,7 +5,7 @@ usage: qa_screens.py --scenario JSON [...] --korean CUE --control CUE --out DIR 
 
 Both discs run the scenario with tools/run/runner.py. For every shot frame:
   - in the savestates, every inserted map (tools/text/insert.py) is searched in the 4bpp layers by its cel contents:
-    the old map in the control, the new map in the Korean build;
+    the old map in the control, the new map in the Korean build; so are the letters of an extended glyph font;
   - the dots that differ outside the screen area of those maps must be 0. The Korean build may load a few frames
     earlier or later, so the best control frame within +-N (default 12) counts.
 Prints one line per shot and writes OUT/report.json. Exit 1 when a shot has dots that differ outside the maps, or an
@@ -43,7 +43,17 @@ def inserted_maps(files):
     return out
 
 
-def layer_cells(state, n):
+def glyph_cells(files):
+    """[(name, old cel contents, new cel contents)] of the fonts of letter-by-letter text (blank cels left out)."""
+    out = []
+    disc, screens = blocks.Disc(files), insert.load_screens()
+    for block, cels, *_ in insert.extended_fonts(disc, screens) + insert.redrawn_fonts(disc, screens):
+        old, new = ({bytes(c[i:i + 32]) for i in range(0, len(c) - 31, 32)} - {bytes(32)} for c in (block.cels.raw, cels))
+        out.append((block.id + '/letters', old, new - old))
+    return out
+
+
+def layer_cells(state, n, dx):
     """(cels as [row][column] over the visible scroll area, function from a cell position to a screen rect)."""
     regs, vram = state['regs'], state['vram']
     cfg = vdp2.layer_config(regs, n)
@@ -62,7 +72,7 @@ def layer_cells(state, n):
         grid.append(row)
 
     def rect(cx, cy, cells_w, cells_h):
-        left, top = ((x0 + cx) * CELL - sx) / zx, ((y0 + cy) * CELL - sy) / zy
+        left, top = ((x0 + cx) * CELL - sx) / zx + (dx if zx == 1 else 0), ((y0 + cy) * CELL - sy) / zy
         return [int(left), int(top), int(left + cells_w * CELL / zx) + 1, int(top + cells_h * CELL / zy) + 1]
     return grid, rect
 
@@ -87,16 +97,19 @@ def find(grid, cells):
     return out
 
 
-def located(state, maps, which):
-    """{map name: [screen rects]} of the maps (1 = old, 2 = new cells) on every 4bpp layer."""
+def located(state, maps, fonts, which, dx=0):
+    """{map or font name: [screen rects]} of the maps and letters (1 = old, 2 = new cells) on every 4bpp layer."""
     out = {}
     for n in vdp2.enabled_layers(state['regs']):
-        layer = layer_cells(state, n)
+        layer = layer_cells(state, n, dx)
         if layer:
             grid, rect = layer
             for m in maps:
                 cells = m[which]
                 out.setdefault(m[0], []).extend(rect(x, y, len(cells[0]), len(cells)) for x, y in find(grid, cells))
+            for f in fonts:
+                out.setdefault(f[0], []).extend(rect(x, y, 1, 1) for y, row in enumerate(grid)
+                                                for x, c in enumerate(row) if c in f[which])
     return {k: v for k, v in out.items() if v}
 
 
@@ -119,6 +132,13 @@ def outside(a, b, boxes):
     return diff.histogram()[255], diff.getbbox()
 
 
+def shifted(scenario):
+    """Presses for the control: those from frame control[0] on come control[1] frames later. A fight starts some frames
+    apart in the two builds (other load times), and a paused fight must stop at the same moment."""
+    start, frames = scenario.get('control', (0, 0))
+    return [[a + frames, b + frames, k] if a >= start else [a, b, k] for a, b, k in scenario['presses']]
+
+
 def run(disc, scenario, out):
     cmd = [sys.executable, os.path.join(ROOT, 'tools', 'run', 'runner.py'), '--disc', disc, '--scenario', scenario, '--out', out]
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -132,7 +152,7 @@ def picture(folder, frame):
     return Image.open(os.path.join(folder, name)).convert('RGB')
 
 
-def compare(scenario, korean, control, out, maps, drift):
+def compare(scenario, korean, control, out, maps, fonts, drift):
     """Run both discs; [{frame, maps, missing, outside, drift, bbox}] per shot."""
     with open(scenario) as f:
         sc = json.load(f)
@@ -142,20 +162,27 @@ def compare(scenario, korean, control, out, maps, drift):
     for name, disc, shots in (('kor', korean, frames), ('ctl', control, [n + d for n in frames for d in near])):
         path = os.path.join(out, name + '.json')
         with open(path, 'w') as f:       # a state holds the VDP2 data of the next frame (docs/qa/P2.md)
-            json.dump({**sc, 'end': max(shots) + 1, 'shots': {str(n): None for n in shots},
+            presses = shifted(sc) if name == 'ctl' else sc['presses']
+            json.dump({**sc, 'presses': presses, 'end': max(shots) + 1, 'shots': {str(n): None for n in shots},
                        'states': [n - 1 for n in frames]}, f)
         run(disc, path, os.path.join(out, name))
     for n in frames:
         states = {k: vdp2.load_state(os.path.join(out, k, f's{n - 1:06d}.state')) for k in ('kor', 'ctl')}
-        old, new = located(states['ctl'], maps, 1), located(states['kor'], maps, 2)
         shot = picture(os.path.join(out, 'kor'), n)
         top = (shot.height - vdp2.screen_size(states['kor']['regs'])[1]) // 2       # the picture has a border above
-        left = 8 if shot.height == 480 else 0                                       # measured on the mode select
-        boxes = [(x0 + left, y0 + top, x1 + left, y1 + top) for v in (old, new) for rects in v.values() for x0, y0, x1, y1 in rects]
-        tries = {d: outside(shot, picture(os.path.join(out, 'ctl'), n + d), boxes) for d in near}
-        best = min(near, key=lambda d: (tries[d][0], abs(d)))
+        tries = {}
+        for dx in (0, 8):         # the core shows an unzoomed layer 8 dots further right on some screens (menus, not fights)
+            old, new = located(states['ctl'], maps, fonts, 1, dx), located(states['kor'], maps, fonts, 2, dx)
+            kept = located(states['kor'], [], fonts, 1, dx)                         # old letters (digits) in Korean strings
+            boxes = [(x0, y0 + top, x1, y1 + top) for v in (old, new, kept) for rects in v.values()
+                     for x0, y0, x1, y1 in rects]
+            tries.update({(d, dx): outside(shot, picture(os.path.join(out, 'ctl'), n + d), boxes) for d in near})
+        best = min(tries, key=lambda k: (tries[k][0], abs(k[0]), k[1]))
         rows.append({'frame': n, 'maps': sorted(new), 'missing': missing(old, new),
-                     'outside': tries[best][0], 'bbox': tries[best][1], 'drift': best})
+                     'outside': tries[best][0], 'bbox': tries[best][1], 'drift': best[0]})
+    shown = {name for r in rows for name in r['maps']}      # blinking text: off in one build, on a frame earlier in the other
+    for r in rows:
+        r['missing'] = [name for name in r['missing'] if name not in shown]
     return rows
 
 
@@ -168,10 +195,11 @@ def main():
     ap.add_argument('--files', default=os.path.join(os.environ.get('FMM_WORK', 'work'), 'files'))
     ap.add_argument('--drift', type=int, default=12)
     a = ap.parse_args()
-    maps, bad = inserted_maps(blocks.load_files(a.files)), 0
+    files, bad = blocks.load_files(a.files), 0
+    maps, fonts = inserted_maps(files), glyph_cells(files)
     for scenario in a.scenario:
         name = os.path.splitext(os.path.basename(scenario))[0]
-        rows = compare(scenario, a.korean, a.control, os.path.join(a.out, name), maps, a.drift)
+        rows = compare(scenario, a.korean, a.control, os.path.join(a.out, name), maps, fonts, a.drift)
         with open(os.path.join(a.out, name, 'report.json'), 'w') as f:
             json.dump(rows, f, indent=1)
         for r in rows:
