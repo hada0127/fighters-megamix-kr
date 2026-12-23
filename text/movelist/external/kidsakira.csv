@@ -1,0 +1,63 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+kidsakira-000,Chuusui,추스이,72,,,akira.csv,verified
+kidsakira-001,Housui,호스이,6a 72,,,akira.csv,verified
+kidsakira-002,Shoutai,쇼타이,73,,,akira.csv,verified
+kidsakira-003,Sokutai,소쿠타이,63 73,,,akira.csv,verified
+kidsakira-004,Youzentai,요젠타이,6a 73,,,akira.csv,verified
+kidsakira-005,Kenhaisui,켄하이스이,72,opponent behind,상대가 등 뒤,akira.csv,unverified
+kidsakira-006,Hairakuheki,하이라쿠헤키,62 72,opponent behind,상대가 등 뒤,akira.csv,unverified
+kidsakira-007,Kenhaisui,켄하이스이,6a 72,opponent behind,상대가 등 뒤,akira.csv,unverified
+kidsakira-008,Haitai,하이타이,73,opponent behind,상대가 등 뒤,akira.csv,unverified
+kidsakira-009,Hashitsutai,하시츠타이,62 73,opponent behind,상대가 등 뒤,akira.csv,unverified
+kidsakira-010,Chisentai,치센타이,6a 73,opponent behind,상대가 등 뒤,akira.csv,unverified
+kidsakira-011,Soukahou,소카호,63 72,opponent down,상대 다운 중,akira.csv,unverified
+kidsakira-012,Gekihousui,게키호스이,67 72,opponent down,상대 다운 중,akira.csv,unverified
+kidsakira-013,Rakuho Shasui,라쿠호 샤스이,67 71 72,,,akira.csv,verified
+kidsakira-014,Rakuhosui,라쿠호스이,67 72,,,akira.csv,verified
+kidsakira-015,Choushitai,초시타이,67 73,,,akira.csv,verified
+kidsakira-016,Toukyaku,토캬쿠,6f 71 73,,,akira.csv,verified
+kidsakira-017,Rakugeki Sousui,라쿠게키 소스이,6f 65 72,,,akira.csv,unverified
+kidsakira-018,Hidantai,히단타이,6f 65 73,,,akira.csv,verified
+kidsakira-019,Fuumon Toukai,후몬 토카이,6f 64 73,,,akira.csv,verified
+kidsakira-020,Fujintai,후진타이,6f 73,in mid-air,공중,akira.csv,unverified
+kidsakira-021,Kansuitai,칸스이타이,72 73,,,akira.csv,verified
+kidsakira-022,Hachimon Kaida,하치몬 카이다,72 72,,,akira.csv,verified
+kidsakira-023,Jouho Chouchuu,조호 초추,65 72,,,akira.csv,verified
+kidsakira-024,Rimon Chouchuu,리몬 초추,65 65 72,,,akira.csv,verified
+kidsakira-025,Yakuho Chouchuu,야쿠호 초추,65 65 65 72,,,akira.csv,verified
+kidsakira-026,Jouho Shoushou,조호 쇼쇼,64 65 72,,,akira.csv,verified
+kidsakira-027,Chozan Housui,초잔 호스이,64 65 72 71 73,,,akira.csv,verified
+kidsakira-028,Tenzankou,텐잔코,64 65 72 71 73 71 74,,,akira.csv,verified
+kidsakira-029,Tetsuzankou,테츠잔코,64 65 65 72 71 73,,,akira.csv,verified
+kidsakira-030,Mouko Kouhazan,모코 코하잔,6a 65 72,,,akira.csv,verified
+kidsakira-031,Baho Shoukou,바호 쇼코,6a 65 72 71 73,,,akira.csv,verified
+kidsakira-032,Byakko Soushouda,뱟코 소쇼다,6a 64 65 72,,,akira.csv,unverified
+kidsakira-033,Souka Hasui,소카 하스이,63 72 71 73,,,akira.csv,verified
+kidsakira-034,Youhou,요호,63 63 72,,,akira.csv,verified
+kidsakira-035,Renkantai,렌칸타이,65 65 73 73,,,akira.csv,verified
+kidsakira-036,Ryuusoushiki,류소시키,63 73 71 74,,,akira.csv,verified
+kidsakira-037,Baho Chouchuu,바호 초추,63 73 71 74 65 72,,,akira.csv,unverified
+kidsakira-038,Shuuraha Oukou Kazan,슈라하 오코 카잔,63 73 71 74 65 72 64 65 65 72 71 73,,,akira.csv,unverified
+kidsakira-039,Bonken,본켄,72 71 73 71 74,,,akira.csv,verified
+kidsakira-040,Hageki Unshin Soukohou,하게키 운신 소코호,72 71 73 71 74 64 63 72 71 73 62 64 76 65 72,close range,근접,akira.csv,verified
+kidsakira-041,Doppo Choushitsu,돗포 초시츠,73 71 74 74 77,,,akira.csv,unverified
+kidsakira-042,Kaiko,카이코,65 72 71 74,,,akira.csv,verified
+kidsakira-043,Gekiho Honko,게키호 혼코,62 72 71 74,,,akira.csv,verified
+kidsakira-044,Toushin Soutai,토신 소타이,72 71 74,close range,근접,akira.csv,verified
+kidsakira-045,Kyuuho Chouchuu,큐호 초추,72 71 74,close range to side,상대 측면 근접,akira.csv,unverified
+kidsakira-046,Taisetsukou,타이세츠코,72 71 74,close behind opp.,상대 등 뒤 근접,akira.csv,unverified
+kidsakira-047,Shishi Hougetsu,시시 호게츠,63 72 71 74,close range,근접,akira.csv,verified
+kidsakira-048,Shishi Hougetsu,시시 호게츠,63 72 71 74,"close range, back to wall","근접, 벽을 등진 상태",akira.csv,unverified
+kidsakira-049,Shinpo Riko,신포 리코,61 72 71 74,close range,근접,akira.csv,verified
+kidsakira-050,Daiden Housui,다이덴 호스이,64 65 72 71 74,close range,근접,akira.csv,verified
+kidsakira-051,Shin Iha,신 이하,61 65 72 71 74,close range,근접,akira.csv,verified
+kidsakira-052,Youshi Senrin,요시 센린,64 63 72 71 74,close range,근접,akira.csv,verified
+kidsakira-053,Junho Honko,준호 혼코,64 62 72 71 74,close range,근접,akira.csv,verified
+kidsakira-054,Gaimon Chouchuu,가이몬 초추,64 72 71 73,vs. mid-body P,상대 중단 P에 대응,akira.csv,unverified
+kidsakira-055,Tanyokuchou,탄요쿠초,64 72 71 73,vs. high K,상대 상단 K에 대응,akira.csv,unverified
+kidsakira-056,Gaimon Chouchuu,가이몬 초추,61 72 71 73,elbow counter,팔꿈치 공격 반격,akira.csv,unverified
+kidsakira-057,Jouho Shoukou,조호 쇼코,61 72 71 73,vs. mid-body K,상대 중단 K에 대응,akira.csv,unverified
+kidsakira-058,Senpuu Soudou,센푸 소도,61 72 71 73,knee counter,무릎 공격 반격,akira.csv,unverified
+kidsakira-059,Shoutenkou,쇼텐코,66 72 71 73,somersault counter,서머솔트 반격,akira.csv,unverified
+kidsakira-060,Honshin Tanda,혼신 탄다,62 72 71 73,vs. low P,상대 하단 P에 대응,akira.csv,unverified
+kidsakira-061,Souhakushu,소하쿠슈,62 72 71 73,vs. low K,상대 하단 K에 대응,akira.csv,unverified

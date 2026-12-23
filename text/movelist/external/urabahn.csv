@@ -1,0 +1,42 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+urabahn-000,Genkotsu,겐코츠,72,,,bahn.csv,verified
+urabahn-001,,펀치,65 72,,,gamefaqs 5168,verified
+urabahn-002,Super Straight,슈퍼 스트레이트,6d 72,,,gamefaqs 5167,verified
+urabahn-003,,대시 펀치,65 65 72,,,gamefaqs 5168,verified
+urabahn-004,,대시 연속 펀치,65 65 72 65 72,,,gamefaqs 5168,verified
+urabahn-005,Uppercut,어퍼컷,63 72,,,gamefaqs 5167,verified
+urabahn-006,,펀치,63 63 72,,,gamefaqs 5168,unverified
+urabahn-007,,펀치 킥 연속,63 63 72 73,,,gamefaqs 5168,unverified
+urabahn-008,,펀치 킥 연속,63 63 72 73 73,,,gamefaqs 5168,unverified
+urabahn-009,,펀치,64 65 72,,,gamefaqs 5168,verified
+urabahn-010,,특수 공격,72 71 73,,,gamefaqs 5168,verified
+urabahn-011,,특수 공격,64 65 72 71 73,,,gamefaqs 5168,unverified
+urabahn-012,,펀치,6b 72,,,gamefaqs 5168,verified
+urabahn-013,,펀치,65 62 63 72,,,gamefaqs 5168,verified
+urabahn-014,Zagenkotsu,자겐코츠,62 72,,,bahn.csv,verified
+urabahn-015,,펀치,64 72,,,gamefaqs 5168,verified
+urabahn-016,,킥,73,,,gamefaqs 5168,verified
+urabahn-017,,킥,65 73,,,gamefaqs 5168,verified
+urabahn-018,Sokkou Ashige,솟코 아시게,65 65 73,,,bahn.csv,verified
+urabahn-019,Straight Kick,스트레이트 킥,63 73,,,gamefaqs 5167,verified
+urabahn-020,,앉아 킥,62 73,,,gamefaqs 5168,verified
+urabahn-021,,특수 공격,72 71 73 71 74,,,gamefaqs 5168,verified
+urabahn-022,,특수 공격,62 72 71 73 71 74,,,gamefaqs 5168,verified
+urabahn-023,,특수 공격,62 72 71 73 71 74 64 63 72 71 73,,,gamefaqs 5168,verified
+urabahn-024,,특수 공격,62 72 71 73 71 74 64 63 72 71 73 65 72,,,gamefaqs 5168,verified
+urabahn-025,Kabenage,카베나게,72 71 74,close range,근접,bahn.csv,verified
+urabahn-026,,연속 잡기,72 71 74 65 65 72 71 74,close range,근접,gamefaqs 5168,unverified
+urabahn-027,Shin Iha,신 이하,61 65 72 71 74,close range,근접,bahn.csv,verified
+urabahn-028,,잡기,64 72 71 74,close range,근접,gamefaqs 5168,verified
+urabahn-029,Gekichoupan,게키초판,64 65 72 71 73 71 74,close range,근접,bahn.csv,verified
+urabahn-030,Knuckle Hammer,너클 해머,6f 71 72,,,bahn.csv,verified
+urabahn-031,Chousousen,초소센,6f 71 73,,,bahn.csv,verified
+urabahn-032,Zenbi Sousen,젠비 소센,70 71 73,,,bahn.csv,verified
+urabahn-033,Air Rolling Sawbutt,에어 롤링 소벗,6f 73,,,bahn.csv,verified
+urabahn-034,Front Air Kick,프런트 에어 킥,6f 65 73,,,bahn.csv,verified
+urabahn-035,Back Air Kick,백 에어 킥,6f 64 73,,,bahn.csv,verified
+urabahn-036,Flare Toe,플레어 토,6f 73,before landing,착지 직전,bahn.csv,verified
+urabahn-037,Knuckle Hammer,너클 해머,67 71 72,,,bahn.csv,verified
+urabahn-038,Rolling Sawbutt,롤링 소벗,67 71 73,,,bahn.csv,verified
+urabahn-039,Chousousen Kick,초소센 킥,67 73,,,bahn.csv,verified
+urabahn-040,Middle Rolling Sawbutt,미들 롤링 소벗,68 71 73,,,bahn.csv,verified

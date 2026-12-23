@@ -1,0 +1,49 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+rentahero-000,Justice Jab,저스티스 잽,72,,,tokio.csv,verified
+rentahero-001,,연속 펀치,72 72,,,gamefaqs 5168,verified
+rentahero-002,,연속 펀치,72 72 72,,,gamefaqs 5168,verified
+rentahero-003,,펀치 킥 연속,72 72 72 73,,,gamefaqs 5168,unverified
+rentahero-004,,펀치 킥 연속,72 72 72 62 73,,,gamefaqs 5168,unverified
+rentahero-005,,펀치 킥 연속,72 72 73,,,gamefaqs 5168,verified
+rentahero-006,,펀치 킥 연속,72 73,,,gamefaqs 5168,verified
+rentahero-007,Open Elbow,오픈 엘보,65 72,,,tokio.csv,verified
+rentahero-008,Elbow Blow,엘보 블로,65 72 72,,,tokio.csv,verified
+rentahero-009,Open Arm Blow,오픈 암 블로,65 72 72 72,,,tokio.csv,verified
+rentahero-010,,연속 펀치,65 72 62 65 72,,,gamefaqs 5168,unverified
+rentahero-011,,펀치,63 72,,,gamefaqs 5168,verified
+rentahero-012,,펀치,6b 72,,,gamefaqs 5168,verified
+rentahero-013,Sit Jab,싯 잽,6a 72,,,tokio.csv,verified
+rentahero-014,,펀치,64 72,,,gamefaqs 5168,verified
+rentahero-015,,연속 펀치,64 72 72,,,gamefaqs 5168,verified
+rentahero-016,,발사 공격,62 63 65 72,,,gamefaqs 5168,verified
+rentahero-017,,킥,73,,,gamefaqs 5168,verified
+rentahero-018,Snap Knee,스냅 니,65 73,,,tokio.csv,verified
+rentahero-019,,킥,6d 73,,,gamefaqs 5168,verified
+rentahero-020,Blockbuster,블록버스터,64 73,,,tokio.csv,verified
+rentahero-021,,킥,63 73,,,gamefaqs 5168,verified
+rentahero-022,,연속 킥,63 73 73,,,gamefaqs 5168,verified
+rentahero-023,Low Kick,로 킥,6a 73,,,tokio.csv,verified
+rentahero-024,,점프 뒤 앉아 킥,67 71 74 62 73,,,gamefaqs 5168,verified
+rentahero-025,,점프 킥,66 73,,,gamefaqs 5168,verified
+rentahero-026,,킥,73 71 74,,,gamefaqs 5168,verified
+rentahero-027,,앉아 킥,62 73 71 74,,,gamefaqs 5168,verified
+rentahero-028,Belly Flop,벨리 플롭,65 62 72 71 73 71 74,,,tokio.csv,verified
+rentahero-029,Belly Flop Punch,벨리 플롭 펀치,65 62 72 71 73 71 74 72,,,tokio.csv,verified
+rentahero-030,Wall Throw,월 스로,72 71 74,close range,근접,tokio.csv,verified
+rentahero-031,,잡기,64 72 71 74,close range,근접,gamefaqs 5168,verified
+rentahero-032,Shoulder Throw,숄더 스로,65 64 72 71 74,close range,근접,tokio.csv,verified
+rentahero-033,Grand Axel,그랜드 악셀,65 64 72 71 73 71 74,close range,근접,tokio.csv,verified
+rentahero-034,,다운 공격,62 73,opponent down,상대 다운 중,gamefaqs 5168,verified
+rentahero-035,Thrust Punch Air,스러스트 펀치 에어,6f 71 72,,,tokio.csv,verified
+rentahero-036,Jump Hammer,점프 해머,6f 72,,,tokio.csv,verified
+rentahero-037,Jump Toe,점프 토,6f 71 73,,,tokio.csv,verified
+rentahero-038,Front Jump Toe,프런트 점프 토,70 71 73,,,tokio.csv,verified
+rentahero-039,Air Rolling Sawbutt,에어 롤링 소벗,6f 73,,,tokio.csv,verified
+rentahero-040,Front Air Kick,프런트 에어 킥,6f 65 73,,,tokio.csv,verified
+rentahero-041,Back Air Kick,백 에어 킥,6f 64 73,,,tokio.csv,verified
+rentahero-042,Flare Toe,플레어 토,6f 73,before landing,착지 직전,tokio.csv,verified
+rentahero-043,Jump Hammer,점프 해머,67 71 72,,,tokio.csv,verified
+rentahero-044,Rolling Sawbutt,롤링 소벗,67 71 73,,,tokio.csv,verified
+rentahero-045,Hopping Kick,호핑 킥,67 73,,,tokio.csv,verified
+rentahero-046,Low Cut Kick,로 컷 킥,67 62 73,before landing,착지 직전,tokio.csv,verified
+rentahero-047,Middle Hop Spin Kick,미들 홉 스핀 킥,68 71 73,,,tokio.csv,verified

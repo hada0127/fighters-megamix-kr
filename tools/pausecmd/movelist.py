@@ -12,6 +12,7 @@ import struct
 
 BASE = 0x06004000          # 1ST_READ.DAT load address
 LOAD = 0x00224000          # LWRAM address the move chunk is loaded to (0x0602EBB8)
+TABLE, SECTOR = 0x06081670, 2048   # chunk table of FMM_DATA.DAT: {u16 sectors, u16 start} per chunk
 CHARS = 0x06081CA8         # 32 records x 28 bytes, u16 field 7 = move chunk (0xFFFF = none)
 OBJS = 0x0608BED4          # u32[32] per-character list object (0 = none)
 FLAGS = 0x0608BFD4         # u32[32][2] flag array pointers (two lists, selected by 0x0609FB5C)
@@ -22,12 +23,22 @@ FIGHTERS = ('GRACE', 'BAHN', 'RAXEL', 'TOKIO', 'SANMAN', 'JANE', 'CANDY', 'PICKY
             'LAU', 'WOLF', 'JEFFRY', 'KAGE', 'SARAH', 'JACKY', 'SHUN', 'LION', 'DURAL',
             'KIDS AKIRA', 'KIDS SARAH', 'SIBA', 'RENTAHERO', 'JANET')
 NAME_MAP = 3 * 48 * 2      # one name: 3 rows x 48 cells of u16 tile index
-# Input token guesses; only 72 = P and 6a 73 = "down K" are checked against training screens.
-TOKENS = {0x71: '+', 0x72: 'P', 0x73: 'K', 0x74: 'G', 0x6A: 'd', 0x63: 'b'}
+# Input tokens as the training screen draws them (docs/qa/T2m.md); (x) = hold, else tap (docs/qa/C1b.md).
+TOKENS = {0x61: '↙', 0x62: '↓', 0x63: '↘', 0x64: '←', 0x65: '→', 0x66: '↖', 0x67: '↑', 0x68: '↗', 0x69: '(↙)',
+          0x6A: '(↓)', 0x6B: '(↘)', 0x6C: '(←)', 0x6D: '(→)', 0x6F: '(↑)', 0x70: '(↗)', 0x71: '+', 0x72: 'P',
+          0x73: 'K', 0x74: 'D', 0x76: 'or', 0x77: 'release'}
 
 
 def u32(exe, addr):
     return struct.unpack_from('>I', exe, addr - BASE)[0]
+
+
+def read_chunk(exe, fmm, number):
+    """Chunk bytes from an extracted folder (path) or from FMM_DATA.DAT itself (bytes)."""
+    if isinstance(fmm, bytes):
+        sectors, start = struct.unpack_from('>HH', exe, TABLE + 4 * number - BASE)
+        return fmm[start * SECTOR:(start + sectors) * SECTOR]
+    return (Path(fmm) / f'{number:03d}.chunk').read_bytes()
 
 
 def flag_list(chunk, ptr):
@@ -42,7 +53,7 @@ def character(exe, fmm, c):
     name = FIGHTERS[c]
     if chunk_no == 0xFFFF or obj == 0:
         return {'char': c, 'name': name, 'chunk': None}
-    chunk = (Path(fmm) / f'{chunk_no:03d}.chunk').read_bytes()
+    chunk = read_chunk(exe, fmm, chunk_no)
     rec1, rec2 = u32(exe, obj) - 4, u32(exe, obj + 8) - 4   # descriptor records (set 1 / set 2)
     desc = lambda r: {'maps': u32(exe, r) - LOAD, 'tile_bytes': u32(exe, r + 8),
                       'tiles': u32(exe, r + 16) - LOAD}

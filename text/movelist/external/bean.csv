@@ -1,0 +1,38 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+bean-000,,펀치,72,,,gamefaqs 5168,verified
+bean-001,,연속 펀치,72 72,,,gamefaqs 5168,verified
+bean-002,,연속 펀치,72 72 72,,,gamefaqs 5168,verified
+bean-003,,연속 펀치,72 72 72 72,,,gamefaqs 5168,verified
+bean-004,,펀치,65 72,,,gamefaqs 5168,verified
+bean-005,,연속 펀치,65 72 65 72,,,gamefaqs 5168,verified
+bean-006,,펀치,63 72,,,gamefaqs 5168,verified
+bean-007,,연속 펀치,63 72 72,,,gamefaqs 5168,verified
+bean-008,,대시 펀치,65 65 72,,,gamefaqs 5168,verified
+bean-009,,킥,73,,,gamefaqs 5168,verified
+bean-010,,연속 킥,73 73,,,gamefaqs 5168,verified
+bean-011,,연속 킥,73 73 73,,,gamefaqs 5168,verified
+bean-012,,킥,65 73,,,gamefaqs 5168,verified
+bean-013,,대시 킥,65 65 73,,,gamefaqs 5168,verified
+bean-014,,킥,63 73,,,gamefaqs 5168,verified
+bean-015,,연속 킥,63 73 73,,,gamefaqs 5168,verified
+bean-016,,연속 킥,63 73 73 73,,,gamefaqs 5168,verified
+bean-017,,벽 차기,64 73,back to wall,벽을 등진 상태,gamefaqs 5168,unverified
+bean-018,,킥,73 71 74,,,gamefaqs 5168,verified
+bean-019,,특수 공격,64 72 71 73,,,gamefaqs 5168,verified
+bean-020,,특수 공격,62 72 71 73 71 74,,,gamefaqs 5168,unverified
+bean-021,,순간 이동,62 62 72 71 73 71 74,,,gamefaqs 5168,verified
+bean-022,,앉아 펀치,62 72,,,gamefaqs 5168,verified
+bean-023,,앉아 킥,62 73,,,gamefaqs 5168,verified
+bean-024,,잡기,72 71 74,"close range, only small opponents","근접, 작은 상대만",gamefaqs 5168,verified
+bean-025,,잡기,64 65 64 72 71 74,"close range, only small opponents","근접, 작은 상대만",gamefaqs 5168,verified
+bean-026,,달리기 킥,73,while running,달리는 중,gamefaqs 5168,unverified
+bean-027,,큰 점프 펀치,6f 71 72,,,gamefaqs 5168,verified
+bean-028,,큰 점프 킥,6f 71 73,,,gamefaqs 5168,verified
+bean-029,,큰 점프 킥,6f 73,,,gamefaqs 5168,verified
+bean-030,,큰 점프 펀치,6f 72,,,gamefaqs 5168,verified
+bean-031,,큰 점프 공격,6f 72 71 73,,,gamefaqs 5168,verified
+bean-032,,점프 펀치,67 71 72,,,gamefaqs 5168,verified
+bean-033,,점프 킥,67 71 73,,,gamefaqs 5168,verified
+bean-034,,연속 점프 킥,67 71 73 73,,,gamefaqs 5168,verified
+bean-035,,연속 점프 킥,67 71 73 73 73,,,gamefaqs 5168,verified
+bean-036,,점프 킥,67 73,,,gamefaqs 5168,verified

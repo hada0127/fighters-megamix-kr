@@ -1,0 +1,48 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+janet-000,,펀치,72,,,gamefaqs 5168,verified
+janet-001,,연속 펀치,72 72,,,gamefaqs 5168,verified
+janet-002,,연속 펀치,72 72 72,,,gamefaqs 5168,verified
+janet-003,,연속 펀치,72 72 65 72,,,gamefaqs 5168,verified
+janet-004,,펀치 킥 연속,72 72 72 73,,,gamefaqs 5168,verified
+janet-005,,펀치 킥 연속,72 72 73,,,gamefaqs 5168,verified
+janet-006,,펀치 킥 연속,72 73,,,gamefaqs 5168,verified
+janet-007,,펀치,65 72,,,gamefaqs 5168,verified
+janet-008,,펀치,6d 72,,,gamefaqs 5168,verified
+janet-009,,펀치,64 72,,,gamefaqs 5168,verified
+janet-010,,연속 펀치,64 72 72,,,gamefaqs 5168,verified
+janet-011,,펀치,63 72,,,gamefaqs 5168,verified
+janet-012,,펀치,6b 72,,,gamefaqs 5168,verified
+janet-013,,앉아 펀치,62 72,,,gamefaqs 5168,verified
+janet-014,,앉아 펀치,6a 72,,,gamefaqs 5168,verified
+janet-015,,대시 펀치,65 65 72,,,gamefaqs 5168,verified
+janet-016,,펀치,64 64 72,,,gamefaqs 5168,verified
+janet-017,,킥,73,,,gamefaqs 5168,verified
+janet-018,,연속 킥,73 73,,,gamefaqs 5168,verified
+janet-019,,킥,65 73,,,gamefaqs 5168,verified
+janet-020,,연속 킥,65 73 73,,,gamefaqs 5168,verified
+janet-021,,킥,6d 73,,,gamefaqs 5168,verified
+janet-022,,킥,63 73,,,gamefaqs 5168,verified
+janet-023,,앉아 킥,61 73,,,gamefaqs 5168,verified
+janet-024,,앉아 킥,62 73,,,gamefaqs 5168,verified
+janet-025,,앉아 킥,62 73 71 74,,,gamefaqs 5168,verified
+janet-026,,특수 공격,72 71 73,,,gamefaqs 5168,verified
+janet-027,,특수 공격,72 71 73 72,,,gamefaqs 5168,verified
+janet-028,,특수 공격,65 72 71 73,,,gamefaqs 5168,verified
+janet-029,,특수 공격,64 72 71 73,,,gamefaqs 5168,verified
+janet-030,,특수 공격,63 72 71 73,,,gamefaqs 5168,verified
+janet-031,,특수 공격,62 72 71 73,,,gamefaqs 5168,verified
+janet-032,,발사 공격,64 65 72 71 73,,,gamefaqs 5168,verified
+janet-033,,연속 발사 공격,64 65 72 71 73 64 65 72 71 73,,,gamefaqs 5168,verified
+janet-034,,연속 발사 공격,64 65 72 71 73 64 65 72 71 73 64 65 72 71 73,,,gamefaqs 5168,verified
+janet-035,,점프 펀치,67 71 72,,,gamefaqs 5168,verified
+janet-036,,점프 펀치,67 72,,,gamefaqs 5168,verified
+janet-037,,점프 킥,67 71 73,,,gamefaqs 5168,verified
+janet-038,,점프 킥,67 73,,,gamefaqs 5168,verified
+janet-039,,점프 킥,66 73,,,gamefaqs 5168,verified
+janet-040,,큰 점프 킥,6f 71 73,,,gamefaqs 5168,verified
+janet-041,,큰 점프 킥,6f 73,,,gamefaqs 5168,verified
+janet-042,,큰 점프 킥,6f 64 73,,,gamefaqs 5168,verified
+janet-043,,잡기,72 71 74,close range,근접,gamefaqs 5168,verified
+janet-044,,잡기,63 72 71 74,close range,근접,gamefaqs 5168,verified
+janet-045,,잡기,64 72 71 74,close range,근접,gamefaqs 5168,verified
+janet-046,,잡기,65 63 62 61 64 72 71 74,close range,근접,gamefaqs 5168,verified

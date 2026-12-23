@@ -1,0 +1,40 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+siba-000,Genkotsu,겐코츠,72,,,bahn.csv,verified
+siba-001,,펀치,65 72,,,gamefaqs 5168,verified
+siba-002,,펀치,6d 72,,,gamefaqs 5168,verified
+siba-003,,펀치,63 72,,,gamefaqs 5168,verified
+siba-004,,펀치,6b 72,,,gamefaqs 5168,verified
+siba-005,Zagenkotsu,자겐코츠,62 72,,,bahn.csv,verified
+siba-006,,펀치,64 72,,,gamefaqs 5168,verified
+siba-007,,대시 펀치,65 65 72,,,gamefaqs 5168,verified
+siba-008,,펀치,64 65 72,,,gamefaqs 5168,verified
+siba-009,,킥,73,,,gamefaqs 5168,verified
+siba-010,,킥 펀치 연속,73 72,if the kick hits,킥이 맞았을 때,gamefaqs 5168,verified
+siba-011,,킥,65 73,,,gamefaqs 5168,verified
+siba-012,Sokkou Ashige,솟코 아시게,65 65 73,,,bahn.csv,verified
+siba-013,,킥,63 73,,,gamefaqs 5168,verified
+siba-014,,앉아 킥,62 73,,,gamefaqs 5168,verified
+siba-015,,점프 킥,66 73,,,gamefaqs 5168,verified
+siba-016,,특수 공격,72 71 73,,,gamefaqs 5168,verified
+siba-017,,특수 공격,72 71 73 71 74,,,gamefaqs 5168,verified
+siba-018,,잡기,72 71 74,close range,근접,gamefaqs 5168,verified
+siba-019,Gekichoupan,게키초판,64 65 72 71 73 71 74,close range,근접,bahn.csv,verified
+siba-020,,점프 뒤 펀치,67 71 74 62 72,,,gamefaqs 5168,verified
+siba-021,,점프 뒤 특수 공격,67 71 74 62 72 71 73,,,gamefaqs 5168,verified
+siba-022,,점프 뒤 연속 펀치,67 71 74 62 72 65 65 72,,,gamefaqs 5168,unverified
+siba-023,,점프 뒤 연속 펀치,67 71 74 62 72 64 65 72,,,gamefaqs 5168,unverified
+siba-024,,점프 뒤 연속 펀치,67 71 74 62 72 64 72,,,gamefaqs 5168,unverified
+siba-025,Chousousen Kick,초소센 킥,67 73,,,bahn.csv,verified
+siba-026,,다운 공격,62 72,opponent down,상대 다운 중,gamefaqs 5168,verified
+siba-027,,다운 공격,62 73,opponent down,상대 다운 중,gamefaqs 5168,verified
+siba-028,Knuckle Hammer,너클 해머,6f 71 72,,,bahn.csv,verified
+siba-029,Chousousen,초소센,6f 71 73,,,bahn.csv,verified
+siba-030,Zenbi Sousen,젠비 소센,70 71 73,,,bahn.csv,verified
+siba-031,Air Rolling Sawbutt,에어 롤링 소벗,6f 73,,,bahn.csv,verified
+siba-032,Front Air Kick,프런트 에어 킥,6f 65 73,,,bahn.csv,verified
+siba-033,Back Air Kick,백 에어 킥,6f 64 73,,,bahn.csv,verified
+siba-034,Flare Toe,플레어 토,6f 73,before landing,착지 직전,bahn.csv,verified
+siba-035,Knuckle Hammer,너클 해머,67 71 72,,,bahn.csv,verified
+siba-036,Rolling Sawbutt,롤링 소벗,67 71 73,,,bahn.csv,verified
+siba-037,Middle Rolling Sawbutt,미들 롤링 소벗,68 71 73,,,bahn.csv,verified
+siba-038,Tokkou,톳코,67 71 72,opponent down,상대 다운 중,bahn.csv,verified

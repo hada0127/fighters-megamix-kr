@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Two-pass SH-2 encoder for tools/pausecmd/pausecmd.src -> annotated-hex patches/pausecmd/pausecmd.s.
-The output is re-checked instruction by instruction by tools/asm/sh2asm.py (capstone).
+"""Two-pass SH-2 encoder for tools/pausecmd/pausecmd.src -> annotated hex.
+mkwrites.py calls assemble() at build time; the command line writes the same text to a file for
+reading. mkwrites.py re-checks it instruction by instruction with tools/asm/sh2asm.py (capstone).
 usage: sh2enc.py SRC OUT.s   (prints label addresses)
 Source lines: 'label:', '.org ADDR', '.long VALUE|label', '.word V', '.align4', 'instr ; comment',
-';;' lines are copied to the output header. Label operands: mov.l/mov.w @label,Rn; bt/bf/bra/bsr label.
+Label operands: mov.l/mov.w @label,Rn; bt/bf/bra/bsr label.
 Only the instruction forms pausecmd.src uses are supported."""
 import re, sys, capstone
 md = capstone.Cs(capstone.CS_ARCH_SH, capstone.CS_MODE_SH2 | capstone.CS_MODE_BIG_ENDIAN)
@@ -100,9 +101,7 @@ def assemble(lines):
     return out, labels
 
 if __name__ == '__main__':
-    src = open(sys.argv[1]).read().splitlines()
-    head = [l for l in src if l.startswith(';;')]
-    out, labels = assemble([l for l in src if not l.startswith(';;')])
+    out, labels = assemble(open(sys.argv[1]).read().splitlines())
     with open(sys.argv[2], 'w') as f:
-        f.write('\n'.join(l[1:] for l in head) + '\n' + '\n'.join(out) + '\n')
+        f.write('\n'.join(out) + '\n')
     for k, v in labels.items(): print(f'{k} {v:#010x}')

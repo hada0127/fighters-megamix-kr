@@ -1,40 +1,107 @@
 #!/usr/bin/env python3
-"""Write patches/pausecmd/writes.toml from the sh2asm segment and sh2enc labels.
-usage (from the checkout root): mkwrites.py EXE SEGMENT_HEX LABELS"""
-import hashlib, struct, sys
-x=open(sys.argv[1],'rb').read()
-B=0x06004000
-seg=open(sys.argv[2]).read().split()
-code=bytes.fromhex(seg[1]); org=int(seg[0],16)
-lab={}
-for l in open(sys.argv[3]):
-    k,v=l.split(); lab[k]=int(v,16)
-def w(off, data, comment):
-    exp=hashlib.sha256(x[off:off+len(data)]).hexdigest()
-    return f'{comment}\n[[write]]\nwriter = "pausecmd"\nfile = "1ST_READ.DAT"\noffset = {off:#x}\nexpect_sha256 = "{exp}"  # {x[off:off+min(4,len(data))].hex()}{"..." if len(data)>4 else ""}\ndata = "{data.hex()}"\n'
-def lit(addr, old, new, comment):
-    off=addr-B
-    assert struct.unpack('>I',x[off:off+4])[0]==old, hex(addr)
-    return w(off, struct.pack('>I',new), comment)
-# The cave's chunk table must agree with the game's own tables: a game list keeps its chunk, a
-# character without a game list (object 0) may only hold -1 or a build-supplied external chunk.
-CHARS, OBJS = 0x06081CA8, 0x0608BED4
-for c in range(32):
-    tbl = struct.unpack_from('>H', code, lab['chunks'] - org + 2 * c)[0]
-    game = struct.unpack_from('>H', x, CHARS + 28 * c + 14 - B)[0]
-    if struct.unpack_from('>I', x, OBJS + 4 * c - B)[0]:
-        assert tbl == game, f'char {c}: chunks table {tbl} != game chunk {game}'
-    else:
-        assert game == 0xFFFF, f'char {c}: no game list object but game chunk {game}'
-out='''# Expected Writes of the pausecmd component (plan C1a: move list of the pausing player).
-# Code: patches/pausecmd/pausecmd.s, assembled and capstone-checked by tools/asm/sh2asm.py.
-# SH-2 address = 0x06004000 + offset. Only the 'pausecmd' cave (0x060369A0, 3048 B) is used.
-# Debug scene records 50/51 are redirected by patches/unlock (not registered again here).
+"""Expected Writes of the pausecmd component: cave code, three hooks and the 32 list blocks (docs/qa/C1b.md).
 
-'''
-assert org==0x060369a0 and len(code)<=3048
-out+=w(org-B, code, f'# Cave code + data, {len(code)} of 3048 bytes.')
-out+='\n'+lit(0x060433E8,0x0602E338,lab['load_hook'],"# Fight init (0x06043344-0x06043370): literal of jsr @r0 at 0x0604336C, delay slot\n# mov.b @r10,r4 (r4 = P1 character, r6 = P2 character). load_hook calls the original 0x0602E338,\n# then reads the first 33 sectors of both characters' move chunks with the game's 0x0602DF54.")
-out+='\n'+lit(0x06042E24,0x06042E28,lab['pause_hook'],'# Paused frame: literal of jsr @r1 at 0x06042DF2 (delay slot nop) that runs the pause menu\n# handler 0x06042E28. pause_hook takes the pad while the list is open, else jumps to the original.')
-out+='\n'+lit(0x06042E10,0x06020144,lab['start_gate'],'# Pause toggle: literal of jsr @r1 at 0x06042DA4 (delay slot mov.l @(4,r8),r4), its only load.\n# start_gate skips the toggle while the list is open or its VRAM is being put back, so START\n# never resumes the fight with borrowed stage characters; it closes the list instead.')
-open('patches/pausecmd/writes.toml','w').write(out)
+usage: mkwrites.py [--files DIR]     write patches/pausecmd/writes.toml (git-ignored: it holds rendered text and
+                                     icon data) for a build.py that does not call patches/pausecmd/generate.py
+Blocks go to the unused end of the game's own move chunks: every chunk holds 120 map slots for names (0x120 bytes) and
+for conditions (0x180 bytes) but only as many moves as the character has, and nothing reads the slots behind them."""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / 'tools/pausecmd'), str(ROOT / 'tools/asm')]
+import lists  # noqa: E402
+import movelist  # noqa: E402
+import sh2asm  # noqa: E402
+import sh2enc  # noqa: E402
+
+EXE, ARCHIVE = '1ST_READ.DAT', 'FMM_DATA.DAT'
+CAVE, CAVE_SIZE = 0x060369A0, 3048                  # data/codecave.toml, owner pausecmd
+SLOT_BYTES = 0x8000                                 # LWRAM per fighter (0x00224000 / 0x0022C000)
+MAP_SLOTS, SECTOR = 120, movelist.SECTOR
+HOOKS = ((0x060433E8, 0x0602E338, 'load_hook'), (0x06042E24, 0x06042E28, 'pause_hook'),
+         (0x06042E10, 0x06020144, 'start_gate'))    # (literal address, original target, cave routine)
+
+
+def cave(table):
+    """(cave bytes with the block table filled in, labels)."""
+    source = (ROOT / 'tools/pausecmd/pausecmd.src').read_text().splitlines()
+    listing, labels = sh2enc.assemble(source)
+    [(start, code)] = sh2asm.assemble('\n'.join(listing))
+    at = labels['blocks'] - start
+    if start != CAVE or at + len(table) != len(code) or len(code) > CAVE_SIZE:
+        raise ValueError(f'cave of {len(code)} bytes at {start:#x}, block table at {at:#x}')
+    return code[:at] + table, labels
+
+
+def free_sectors(exe, archive):
+    """[[first sector, sectors]] of whole sectors behind the used map slots, checked to hold only filler."""
+    out = []
+    for c in range(32):
+        m = movelist.character(exe, archive, c)
+        if m['chunk'] is None:
+            continue
+        chunk_start = struct.unpack_from('>H', exe, movelist.TABLE + 4 * m['chunk'] + 2 - movelist.BASE)[0]
+        for part, size in (('conds', 0x180), ('names', 0x120)):
+            lo, hi = (m[part]['maps'] + n * size for n in (m['n'], MAP_SLOTS))
+            if len(set(struct.unpack(f'>{(hi - lo) // 2}H', m['data'][lo:hi]))) != 1:
+                raise ValueError(f"chunk {m['chunk']}: {part} slots behind move {m['n']} are not empty")
+            first, last = -(-lo // SECTOR), hi // SECTOR
+            out.append([chunk_start + first, last - first])
+    return out
+
+
+def place(blocks, free):
+    """[(first sector, sectors)] per block: largest block first, each into the smallest free run that takes it."""
+    free, out = [list(f) for f in free], [None] * len(blocks)
+    for i in sorted(range(len(blocks)), key=lambda i: -len(blocks[i])):
+        need = -(-len(blocks[i]) // SECTOR)
+        run = min((f for f in free if f[1] >= need), key=lambda f: f[1], default=None)
+        if run is None:
+            raise ValueError(f'no free run of {need} sectors for the list of character {i}')
+        out[i] = (run[0], need)
+        run[0] += need
+        run[1] -= need
+    return out
+
+
+def writes(files):
+    """[{writer, file, offset, expect_sha256, data}] from {disc file name: original bytes}."""
+    exe, archive = files[EXE], files[ARCHIVE]
+    blocks = lists.blocks(exe, archive)
+    if max(map(len, blocks)) > SLOT_BYTES:
+        raise ValueError('list block larger than its slot')
+    spots = place(blocks, free_sectors(exe, archive))
+    code, labels = cave(b''.join(struct.pack('>HH', n, first) for first, n in spots))
+    out = [(EXE, CAVE - movelist.BASE, code)]
+    for literal, target, routine in HOOKS:
+        if movelist.u32(exe, literal) != target:
+            raise ValueError(f'hook literal {literal:#x} does not hold {target:#x}')
+        out.append((EXE, literal - movelist.BASE, struct.pack('>I', labels[routine])))
+    out += [(ARCHIVE, first * SECTOR, data) for (first, _), data in zip(spots, blocks)]
+    return [{'writer': 'pausecmd', 'file': file, 'offset': offset, 'data': data,
+             'expect_sha256': hashlib.sha256(files[file][offset:offset + len(data)]).hexdigest()}
+            for file, offset, data in out]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument('--files', default=os.path.join(os.environ.get('FMM_WORK', 'work'), 'files'))
+    a = ap.parse_args()
+    found = writes({name: (Path(a.files) / name).read_bytes() for name in (EXE, ARCHIVE)})
+    out = ROOT / 'patches/pausecmd/writes.toml'
+    out.write_text('# GENERATED by tools/pausecmd/mkwrites.py - do not commit.\n' + ''.join(
+        f'\n[[write]]\nwriter = "{w["writer"]}"\nfile = "{w["file"]}"\noffset = {w["offset"]:#x}\n'
+        f'expect_sha256 = "{w["expect_sha256"]}"\ndata = "{w["data"].hex()}"\n' for w in found))
+    print(f'{len(found)} writes, {sum(len(w["data"]) for w in found)} bytes -> {out.relative_to(ROOT)}')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, KeyError, sh2asm.AsmError) as e:
+        sys.exit(f'mkwrites: {e}')

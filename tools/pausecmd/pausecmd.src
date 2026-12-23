@@ -1,28 +1,27 @@
-;; ; C1a (plan 3.3 C1, structure only): the normal pause shows the move list of the player who paused.
-;; ; Source: tools/pausecmd/pausecmd.src -> tools/pausecmd/sh2enc.py -> this file, checked line by line by
-;; ; tools/asm/sh2asm.py (capstone); tools/pausecmd/mkwrites.py then writes writes.toml.
-;; ; Hooks (literal redirects only, see writes.toml):
-;; ;   0x060433E8: fight init's jsr @r0 at 0x0604336C (r4 = P1 char, r6 = P2 char) -> load_hook
-;; ;   0x06042E24: pause frame's jsr @r1 at 0x06042DF2 (delay slot nop) -> pause_hook
-;; ;   0x06042E10: pause frame's jsr @r1 at 0x06042DA4 (pause toggle 0x06020144) -> start_gate
-;; ; Fight init runs again for every new fighter (team battle: docs/qa/C1a.md), so both lists always
-;; ; belong to the fighters on screen. Each list is the first SLOT bytes (33 sectors) of the character's
-;; ; move chunk (table 'chunks'), read by the game's chunk reader 0x0602DF54 into its slot:
-;; ;   P1 LWRAM 0x00224000, P2 0x00234800 (dead during fights, P3 fill test). Chunk pointers assume
-;; ;   0x00224000, so every pointer is moved by (slot - 0x00224000).
-;; ; Game data (22 characters): object 0x0608BED4[c] -> name descriptor; flags 0x0608BFD4[2c+sel].
-;; ; External data (object 0): the chunk starts with u32 flags, maps, tiles (same meaning and base).
-;; ; Chunk -1 = no data yet: the list opens empty.
-;; ; Drawing: 8 names x 3 rows x 48 cells in columns 20-63 of plane A and 0-3 of plane B, map rows
-;; ; 15-38 of the game's NBG2 shadow 0x060B3000 / 0x060B5000 (rows 14-41 saved, restored at close),
-;; ; copied to VRAM. Every visible cell gets its own VDP2 character, copied from the pool, so pool
-;; ; size does not matter. Those characters (VRAM 0x17000-0x1FFFF, 0xB80-0xFFF) belong to the stage
-;; ; on some stages: while the list is open only NBG2 is shown (BGON buffer 0x060FFCE0), each
-;; ; 144-character row is saved before its first use and put back one row per frame after closing.
-;; ; START closes the list like A (start_gate keeps the pause), so the fight never resumes early.
-;; ; Frame time: a page change only clears the box; then one name per paused frame, so no paused frame
-;; ; overruns (a lost main-loop pass shifts the game's per-frame random number, docs/qa/C1a.md).
-;; ; Scratch: LWRAM 0x00245000 maps (0x1C00), 0x00246C00 characters (0x9000). Palette 5 of NBG2.
+; C1b (plan 3.3 C1): the normal pause shows the command list (name, input, condition) of the player who paused.
+; tools/pausecmd/mkwrites.py assembles this file at build time (sh2enc.py, checked instruction by instruction by
+; tools/asm/sh2asm.py with capstone), fills in the block table and adds the list blocks.
+; Hooks (literal redirects only):
+;   0x060433E8: fight init's jsr @r0 at 0x0604336C (r4 = P1 char, r6 = P2 char) -> load_hook
+;   0x06042E24: pause frame's jsr @r1 at 0x06042DF2 (delay slot nop) -> pause_hook
+;   0x06042E10: pause frame's jsr @r1 at 0x06042DA4 (pause toggle 0x06020144) -> start_gate
+; Fight init runs again for every new fighter, so both lists always belong to the fighters on screen.
+; Each fighter has one list block on the disc (table 'blocks': sectors, first sector in FMM_DATA.DAT), read by
+; the game's chunk reader 0x0602DF54 into LWRAM 0x00224000 (P1) / 0x0022C000 (P2), dead during fights (P3).
+; Block format (built by tools/pausecmd/lists.py):
+;   +0 u16 character  +2 u16 number of 2-plane characters  +4 u16 slices of 144 characters  +6 u16 pool offset
+;   +8 {u16 pages, u16 table offset} x 2: listed moves for 0x0609FB5C = 0 / not 0 (as training's 0x0603C21C)
+;   +16 8 palettes x 4 colours (NBG2 palettes 5-12, entries 1-4)
+;   table: u16 line offset [page][13]; line: u16 blank pattern name, then codes that fill 88 columns:
+;     < 0x1000 = that many empty columns, 0x1000-0x7FFF = 16x16 text glyph, 0x8000- = 24x32 icon (pattern names)
+;   pool: 8x8 characters, first the 2-plane ones (16 bytes: plane 0, plane 1), then 1-plane ones (8 bytes)
+; Drawing: 13 lines of 4 map rows (map rows 2-53) in the game's NBG2 shadow maps 0x060B3000 / 0x060B5000, which
+; the game copies to VRAM every frame; rows 0-55 are saved first and put back. Glyphs go to VDP2 characters
+; 0xB80-0xFFF (VRAM 0x17000-0x1FFFF). On some stages these belong to the stage: while the list is open only
+; NBG2 is shown (BGON buffer 0x060FFCE0) and every slice is saved before use and put back after closing.
+; One slice or 4 lines per frame, so no paused frame overruns (a lost main-loop pass would shift the game's
+; per-frame random number, docs/qa/C1a.md).
+; Scratch: LWRAM 0x00246B00 colours (0x40), 0x00246C00 characters (0x9000), 0x00250000 maps (2 x 0x1C00).
 .org 0x060369A0
 load_hook:                 ; r4 = P1 char, r6 = P2 char (args of 0x0602E338, passed through)
 sts.l pr,@-r15
@@ -31,130 +30,43 @@ mov.l r4,@-r15
 mov.l @L_fightload,r0
 jsr @r0                    ; original fight asset load
 nop
-mov.l @L_vars0,r5
+mov.l @L_vars0,r1
 mov #0,r0
-mov.l r0,@(4,r5)           ; open, top, count, row
-mov.l r0,@(8,r5)           ; saved rows, stage layers to restore
+mov.b r0,@(4,r1)           ; closed
 mov.l @r15+,r4
-add #12,r5                 ; record 0 = P1
-mov.l @L_load,r6
+mov.l @L_slot0,r5
 bsr loadlist
 nop
 mov.l @r15+,r4
-mov.l @L_vars0,r5
-add #28,r5                 ; record 1 = P2
-mov.l @L_slot1,r6
+mov.l @L_slot1,r5
 bsr loadlist
 nop
 lds.l @r15+,pr
 rts
 nop
 
-loadlist:                  ; r4 = char, r5 = record {char, flags, maps, tiles}, r6 = slot
+loadlist:                  ; r4 = char, r5 = slot
 sts.l pr,@-r15
 extu.b r4,r4
-mov.l r4,@r5
-mov.l @L_empty,r0
-mov.l r0,@(4,r5)           ; empty list until data is read
-mov r4,r0
-add r0,r0
-mov.l @L_chunks,r1
-mov.w @(r0,r1),r7          ; list chunk, -1 = none
-cmp/pz r7
-bf ll_ret
-mov.l r4,@-r15
-mov.l r5,@-r15
-mov.l r6,@-r15
-mov r7,r1
-shll2 r1
-mov.l @L_chunktab,r2
-add r2,r1                  ; chunk table entry {u16 sectors, u16 start}
-mov.w @r1,r2
-mov.l r1,@-r15
-mov.l r2,@-r15
-mov #33,r0
-mov.w r0,@r1               ; read only SLOT = 33 sectors
-mov r7,r4
-mov r6,r5
+shll2 r4
+mov.l @L_blocks,r0
+mov.l @(r0,r4),r2          ; {u16 sectors, u16 start} of the character's block
+mov.l @L_chunktab,r1
+mov.l @r1,r3
+mov.l r3,@-r15
+mov.l r2,@r1               ; borrow chunk table entry 0 for this read
+mov #0,r4
 mov.l @L_readchunk,r0
-jsr @r0                    ; 0x0602DF54(chunk, destination)
+jsr @r0                    ; 0x0602DF54(chunk 0, slot)
 nop
-mov.l @r15+,r2
-mov.l @r15+,r1
-mov.w r2,@r1               ; restore the sector count
-mov.l @r15+,r6
-mov.l @r15+,r5
-mov.l @r15+,r4
-mov.l @L_load,r7
-mov r6,r3
-sub r7,r3                  ; pointer shift = slot - 0x00224000
-mov r4,r0
-shll2 r0
-mov.l @L_objtab,r1
-mov.l @(r0,r1),r1          ; game list object, 0 = external data
-tst r1,r1
-bt ll_ext
-mov.l @r1,r1               ; -> name descriptor + 4
-mov.l @(12,r1),r2          ; name tiles
-add #-4,r1
-mov.l @r1,r7               ; name maps - 0x120 (boot adjust 0x0603D688)
-mov #18,r0
-shll2 r0
-shll2 r0
-add r0,r7
-mov r4,r0
-shll2 r0
-shll r0
-mov.l @L_flagtab,r1
-add r0,r1
-mov.l @L_sel,r0
-mov.b @r0,r0
-tst r0,r0
-bt ll_f0
-add #4,r1                  ; same flag-array choice as training's 0x0603C21C
-ll_f0:
-bra ll_set
-mov.l @r1,r1
-ll_ext:
-mov.l @r6,r1
-mov.l @(4,r6),r7
-mov.l @(8,r6),r2
-ll_set:
-add r3,r1
-add r3,r7
-add r3,r2
-mov.l r1,@(4,r5)
-mov.l r7,@(8,r5)
-mov.l r2,@(12,r5)
-ll_ret:
+mov.l @L_chunktab,r1
+mov.l @r15+,r3
+mov.l r3,@r1
 lds.l @r15+,pr
 rts
 nop
-.align4
-L_fightload:
-.long 0x0602E338
-L_readchunk:
-.long 0x0602DF54
-L_chunktab:
-.long 0x06081670
-L_load:
-.long 0x00224000           ; P1 slot = the address the chunk pointers assume
-L_slot1:
-.long 0x00234800           ; P2 slot = P1 slot + 33 sectors
-L_objtab:
-.long 0x0608BED4
-L_flagtab:
-.long 0x0608BFD4
-L_sel:
-.long 0x0609FB5C
-L_chunks:
-.long chunks
-L_empty:
-.long empty
-L_vars0:
-.long vars
 
-pause_hook:                ; called every paused frame instead of 0x06042E28
+pause_hook:                ; called every paused frame instead of the pause menu handler
 mov.l @L_mode,r1
 mov.b @r1,r0
 cmp/eq #5,r0
@@ -173,103 +85,82 @@ bt pad1
 add #24,r1                 ; 2P pad 0x0609492C
 pad1:
 mov.w @r1,r2               ; newly pressed buttons of the pausing player
-mov.l @L_vars1,r3
+mov.l @L_vars0,r3
 mov.b @(4,r3),r0
-tst r0,r0
-bt closed
-sts.l pr,@-r15             ; list open: it owns the pad
-mov.w @W_shut,r1
-tst r1,r2
-bf do_close                ; A or START closes the list (start_gate keeps the game paused)
-mov #0,r4                  ; scroll step
-mov.w @W_up,r1
-tst r1,r2
-bt s_down
-add #-1,r4
-s_down:
-shll r1
-tst r1,r2
-bt s_left
-add #1,r4
-s_left:
-shll r1
-tst r1,r2
-bt s_right
-add #-8,r4
-s_right:
-shll r1
-tst r1,r2
-bt s_sum
-add #8,r4
-s_sum:
-mov.b @(5,r3),r0
-extu.b r0,r6               ; old top
-add r6,r4
-mov.b @(6,r3),r0
-extu.b r0,r0
-add #-8,r0                 ; last top = listed - 8
-cmp/gt r0,r4
-bf s_low
-mov r0,r4
-s_low:
-cmp/pz r4
-bt s_same
-mov #0,r4
-s_same:
-cmp/eq r6,r4
-bt s_row
-mov r4,r0
-mov.b r0,@(5,r3)
-bsr clear                  ; new page: this frame clears, the next 8 frames draw one name each
-nop
-bra done
-nop
-s_row:
-mov.b @(7,r3),r0
-cmp/eq #8,r0
-bt done
-bsr drawrow
-nop
-bra done
-nop
-do_close:
-bsr close
-nop
-done:
-lds.l @r15+,pr
-rts
-nop
-closed:
-mov.w @(10,r3),r0
-tst r0,r0
-bf restoring               ; list just closed: put the stage graphics back first
+cmp/eq #1,r0
+bt is_open
+cmp/eq #2,r0
+bt is_closing
 mov.w @W_trig,r1
 tst r1,r2
 bt orig
-sts.l pr,@-r15
-bsr open
-nop
-lds.l @r15+,pr
-rts
-nop
-restoring:                 ; one slice per frame; the menu waits these few frames
-sts.l pr,@-r15
-bsr restore_step
-nop
-lds.l @r15+,pr
-rts
+bra open                   ; PR untouched: open returns to the pause frame
 nop
 orig:
 mov.l @L_orig,r0
 jmp @r0                    ; original pause menu handler, PR untouched
 nop
+is_closing:
+bra closing
+nop
 
-start_gate:                ; replaces the pause toggle 0x06020144 (r4 = pad flags): while the list is
-mov.l @L_vars1,r1          ; open or the stage graphics are being put back, START does not unpause
-mov.b @(4,r1),r0           ; (it closes the list instead, see pause_hook), so the game never resumes
-mov r0,r2                  ; with the list's VRAM still borrowed
-mov.w @(10,r1),r0
-or r2,r0
+is_open:                   ; r2 = pad, r3 = vars
+sts.l pr,@-r15
+mov.b @(8,r3),r0
+mov r0,r5                  ; slices done
+mov.b @(9,r3),r0
+cmp/gt r5,r0
+bt io_slice                ; glyphs first, the pad is read when they are all there
+mov.w @W_shut,r1
+tst r1,r2
+bf io_close                ; A or START closes the list (start_gate keeps the game paused)
+mov.b @(5,r3),r0
+mov r0,r4                  ; page
+mov.w @W_prev,r1
+tst r1,r2
+bt io_next
+add #-1,r4
+io_next:
+mov.w @W_next,r1
+tst r1,r2
+bt io_range
+add #1,r4
+io_range:
+cmp/pz r4
+bf io_draw                 ; before the first page
+mov.b @(6,r3),r0
+cmp/gt r4,r0
+bf io_draw                 ; after the last page
+mov.b @(5,r3),r0
+cmp/eq r0,r4
+bt io_draw
+mov r4,r0
+mov.b r0,@(5,r3)
+mov #0,r0
+mov.b r0,@(7,r3)           ; draw the 13 lines of the new page
+io_draw:
+bsr drawlines
+nop
+bra io_ret
+nop
+io_slice:
+bsr putslice
+nop
+bra io_ret
+nop
+io_close:
+mov #2,r0
+mov.b r0,@(4,r3)
+bsr blankmaps
+nop
+io_ret:
+lds.l @r15+,pr
+rts
+nop
+
+start_gate:                ; stands in for 0x06020144 (START toggles the pause, args kept): while the list is
+mov.l @L_vars0,r1          ; open or the stage graphics are being put back, START does not unpause (it closes
+mov.b @(4,r1),r0           ; the list instead, see is_open), so the game never resumes with borrowed VRAM
 tst r0,r0
 bf gate_shut
 mov.l @L_toggle,r0
@@ -278,13 +169,30 @@ nop
 gate_shut:
 rts
 nop
+
 W_trig:
 .word 0x0100               ; libretro A (Saturn B): open the list
 W_shut:
 .word 0x0900               ; A or START: close it
-W_up:
-.word 0x1000               ; then down 0x2000, left 0x4000, right 0x8000
+W_prev:
+.word 0x5000               ; up, left
+W_next:
+.word 0xA000               ; down, right
 .align4
+L_fightload:
+.long 0x0602E338
+L_readchunk:
+.long 0x0602DF54
+L_chunktab:
+.long 0x06081670
+L_slot0:
+.long 0x00224000
+L_slot1:
+.long 0x0022C000
+L_blocks:
+.long blocks
+L_vars0:
+.long vars
 L_mode:
 .long 0x060E1002           ; 1 arcade, 2 survival, 3 VS, 4 team, 5 training
 L_pauser:
@@ -295,123 +203,320 @@ L_orig:
 .long 0x06042E28
 L_toggle:
 .long 0x06020144
-L_vars1:
-.long vars
 
-open:                      ; r5 = player (0/1), r3 = vars
-sts.l pr,@-r15
-mov r5,r1
-shll2 r1
-shll2 r1
-add #12,r1
-add r3,r1                  ; that player's record
+open:                      ; r3 = vars, r5 = player who paused
 mov.l @L_chars,r2
 add r5,r2
 mov.b @r2,r0               ; fighter on screen now
-extu.b r0,r0
-mov.l @r1,r2
-cmp/eq r0,r2
-bf open_ret                ; record is for another fighter: stay in the menu
+extu.b r0,r2
+mov.l @L_slotA,r1
+tst r5,r5
+bt op_block
+mov.l @L_slotB,r1
+op_block:
+mov.w @r1,r0
+cmp/eq r2,r0
+bf op_ret                  ; block of another fighter: stay in the menu
 mov.l r1,@r3
-mov.l @(4,r1),r1           ; flags
-mov #0,r2
-cnt_loop:
-mov.b @r1+,r0
-cmp/eq #-1,r0
-bt cnt_end
+mov.w @(4,r1),r0
+mov.b r0,@(9,r3)           ; slices to upload
+mov r1,r2
+add #8,r2
+mov.l @L_sel,r4
+mov.b @r4,r0
 tst r0,r0
-bt cnt_loop
-bra cnt_loop
-add #1,r2
-cnt_end:
-mov r2,r0
-mov.b r0,@(6,r3)           ; listed moves
+bt op_set
+add #4,r2                  ; same flag-list choice as training's 0x0603C21C
+op_set:
+mov.w @r2,r0
+mov.b r0,@(6,r3)           ; pages
+mov.w @(2,r2),r0
+add r1,r0
+mov.l r0,@(12,r3)          ; line offset table
 mov #0,r0
-mov.b r0,@(5,r3)           ; top
+mov.b r0,@(5,r3)           ; page
+mov.b r0,@(7,r3)           ; next line
+mov.b r0,@(8,r3)           ; slices done
 mov #1,r0
 mov.b r0,@(4,r3)           ; open
 mov.l @L_bgon,r1
 mov.w @r1,r0
-mov.w r0,@(10,r3)          ; stage layers to restore at close
+mov.w r0,@(10,r3)          ; layers to restore at close
 and #4,r0
 mov.w r0,@r1               ; NBG2 only: the list may borrow stage characters
-mov.l @L_mapA,r4           ; save pause box map rows of both planes
-mov.l @L_bk_maps,r5
+op_ret:
+rts
+nop
+
+closing:                   ; list just closed (all blank): put the stage graphics back, one slice per frame
+sts.l pr,@-r15
+mov.b @(8,r3),r0
+add #-1,r0
+mov.b r0,@(8,r3)
+mov r0,r5
+bsr sliceaddr
+nop
+mov r4,r1                  ; VRAM <- backup
+mov r5,r4
+mov r1,r5
+mov.w @W_slice,r6
+bsr copy4
+nop
+mov.b @(8,r3),r0
+tst r0,r0
+bf cl_ret
+mov.l @L_bkpal,r4
+mov.l @L_cram,r5
+mov #0,r6
+mov #24,r7
+bsr copypal
+nop
+mov.l @L_bkmapA,r4
+mov.l @L_mapA,r5
+bsr copymap
+nop
+mov.l @L_bkmapB,r4
+mov.l @L_mapB,r5
+bsr copymap
+nop
+mov.w @(10,r3),r0
+mov.l @L_bgon,r1
+mov.w r0,@r1
+mov #0,r0
+mov.b r0,@(4,r3)           ; closed
+cl_ret:
+lds.l @r15+,pr
+rts
+nop
+
+copymap:                   ; rows 0-55 of one map from r4 to r5
 mov.w @W_maprows,r6
-bsr copy2
+bra copy4                  ; returns to the caller
+nop
+
+blankmaps:                 ; rows 0-55 of both NBG2 maps = empty panel
+mov.l @L_blank,r0
+mov.l @L_mapA,r1
+mov.l @L_mapB,r2
+mov.w @W_maprows,r4
+bm_loop:
+mov.l r0,@r1
+mov.l r0,@r2
+add #4,r1
+add #4,r2
+add #-4,r4
+cmp/pl r4
+bt bm_loop
+rts
+nop
+
+sliceaddr:                 ; r5 = slice -> r4 = VRAM address, r5 = backup address
+mov r5,r1
+shll2 r1
+shll r1
+add r5,r1                  ; slice x 9
+shll8 r1
+shll r1                    ; slice x 0x1200
+mov.l @L_vtiles,r4
+add r1,r4
+mov.l @L_bkchars,r5
+add r1,r5
+rts
+nop
+
+putslice:                  ; r3 = vars, r5 = slice: save 144 characters, then expand 144 list characters
+sts.l pr,@-r15
+mov.l r8,@-r15
+mov.l r9,@-r15
+mov.l r10,@-r15
+mov.l r3,@-r15
+mov r5,r8
+mov r5,r0
+add #1,r0
+mov.b r0,@(8,r3)
+tst r5,r5
+bf ps_save
+mov.l @L_cram,r4           ; first slice: colours and the empty panel
+mov.l @L_bkpal,r5
+mov #24,r6
+mov #0,r7
+bsr copypal
+nop
+mov.l @r3,r4
+add #16,r4
+mov.l @L_cram,r5
+mov #0,r6
+mov #24,r7
+bsr copypal
+nop
+mov.l @L_mapA,r4
+mov.l @L_bkmapA,r5
+bsr copymap
 nop
 mov.l @L_mapB,r4
-mov.w @W_maprows,r6
-bsr copy2
+mov.l @L_bkmapB,r5
+bsr copymap
 nop
-bsr clear
+bsr blankmaps
 nop
-open_ret:
+ps_save:
+mov r8,r5
+bsr sliceaddr
+nop
+mov.l r4,@-r15
+mov.w @W_slice,r6
+bsr copy4
+nop
+mov.l @r15+,r5             ; output
+mov.l @r15,r3
+mov.l @r3,r1               ; block
+mov.w @(2,r1),r0
+mov r0,r10                 ; 2-plane characters
+mov.w @(6,r1),r0
+add r0,r1                  ; pool
+mov r8,r2
+shll2 r2
+shll r2
+add r8,r2
+shll2 r2
+shll2 r2                   ; first character of the slice = slice x 144
+sub r2,r10                 ; 2-plane characters left from here on
+mov r2,r4
+cmp/pz r10
+bt ps_all2
+add r10,r4                 ; all 2-plane characters are behind
+ps_all2:
+add r2,r4
+shll2 r4
+shll r4
+add r1,r4                  ; source = pool + 8 x (first + 2-plane ones before first)
+mov.l @L_spread,r7
+mov.w @W_1111,r8
+mov.w @W_144,r9
+ps_char:
+mov #8,r6                  ; rows
+ps_row:
+mov.b @r4+,r1              ; plane 0
+extu.b r1,r1
+mov #0,r2
+cmp/pl r10
+bf ps_plane
+mov.b @(7,r4),r0           ; plane 1
+extu.b r0,r2
+ps_plane:
+mov r1,r0
+shlr2 r0
+shlr r0
+and #0x1E,r0
+mov.w @(r0,r7),r3
+mov r2,r0
+shlr2 r0
+shlr r0
+and #0x1E,r0
+mov.w @(r0,r7),r0
+add r0,r0
+add r0,r3
+add r8,r3                  ; dot = 1 + plane 0 + 2 x plane 1 (0 would be transparent)
+mov.w r3,@r5
+add #2,r5
+mov r1,r0
+and #15,r0
+add r0,r0
+mov.w @(r0,r7),r3
+mov r2,r0
+and #15,r0
+add r0,r0
+mov.w @(r0,r7),r0
+add r0,r0
+add r0,r3
+add r8,r3
+mov.w r3,@r5
+add #2,r5
+dt r6
+bf ps_row
+cmp/pl r10
+bf ps_next
+add #8,r4                  ; behind plane 1
+ps_next:
+add #-1,r10
+dt r9
+bf ps_char
+mov.l @r15+,r3
+mov.l @r15+,r10
+mov.l @r15+,r9
+mov.l @r15+,r8
 lds.l @r15+,pr
 rts
 nop
 
-close:
-sts.l pr,@-r15
-mov.l @L_bk_maps,r4
-mov.l @L_mapA,r5
-mov.w @W_maprows,r6
-bsr copy2
-nop
-mov.l @L_mapB,r5
-mov.w @W_maprows,r6
-bsr copy2
-nop
-mov.l @L_mapA,r4
-mov.w @W_maprows,r6
-bsr syncrows
-nop
-mov.l @L_vars,r1
-mov #0,r0
-mov.b r0,@(4,r1)
-lds.l @r15+,pr
-rts
-nop
-
-clear:                     ; empty the pause box (rows 14-41, columns 19-67), show it, restart at name 0
-sts.l pr,@-r15
-mov.l @L_mapA,r1
-mov #28,r2
-clrrow:
-mov r1,r3
-add #38,r3                 ; plane A columns 19-63
-mov #45,r4
-mov #0,r0
-clra:
-mov.w r0,@r3
-dt r4
-bf/s clra
-add #2,r3
-mov.w @W_planeB,r5
-mov r1,r3
-add r5,r3
-mov.w r0,@r3               ; plane B columns 0-3 (screen 64-67)
-add #2,r3
-mov.w r0,@r3
-add #2,r3
-mov.w r0,@r3
-add #2,r3
-mov.w r0,@r3
-mov.w @W_128,r5
-add r5,r1
+copypal:                   ; 8 x 4 colours from r4 to r5; r6 / r7 = bytes to skip after 4 colours
+mov #8,r1
+cp_pal:
+mov #4,r2
+cp_col:
+mov.w @r4+,r0
+mov.w r0,@r5
+add #2,r5
 dt r2
-bf clrrow
-mov.l @L_vars,r1
-mov.b r0,@(7,r1)           ; next name row = 0
-mov.l @L_mapA,r4
-mov.w @W_maprows,r6
-bsr syncrows
-nop
-lds.l @r15+,pr
+bf cp_col
+add r6,r4
+add r7,r5
+dt r1
+bf cp_pal
 rts
 nop
 
-drawrow:                   ; draw name row 'row' (0-7) of the page: one per frame keeps the frame time
+copy4:                     ; r6 bytes from r4 to r5
+mov.l @r4+,r0
+mov.l r0,@r5
+add #-4,r6
+cmp/pl r6
+bt/s copy4
+add #4,r5
+rts
+nop
+
+W_slice:
+.word 0x1200               ; 144 characters x 32 bytes
+W_maprows:
+.word 0x1C00               ; 56 map rows x 128 bytes
+W_1111:
+.word 0x1111
+W_144:
+.word 144
+.align4
+L_chars:
+.long 0x060E103C           ; P1 char, then P2 char
+L_slotA:
+.long 0x00224000
+L_slotB:
+.long 0x0022C000
+L_sel:
+.long 0x0609FB5C
+L_bgon:
+.long 0x060FFCE0           ; BGON in the game's VDP2 register buffer (copied to VDP2 every frame)
+L_bkpal:
+.long 0x00246B00
+L_cram:
+.long 0x25F004A2           ; colour RAM: NBG2 palette 5, entry 1
+L_mapA:
+.long 0x060B3000           ; NBG2 plane A shadow map
+L_mapB:
+.long 0x060B5000
+L_bkmapA:
+.long 0x00250000
+L_bkmapB:
+.long 0x00251C00
+L_blank:
+.long 0x5B805B80           ; two empty panel cells: palette 5, character 0xB80
+L_vtiles:
+.long 0x25E17000           ; characters 0xB80-0xFFF
+L_bkchars:
+.long 0x00246C00
+L_spread:
+.long spread
+
+drawlines:                 ; r3 = vars: the next 4 lines of the page
 sts.l pr,@-r15
 mov.l r8,@-r15
 mov.l r9,@-r15
@@ -419,72 +524,91 @@ mov.l r10,@-r15
 mov.l r11,@-r15
 mov.l r12,@-r15
 mov.l r13,@-r15
-mov.l @L_vars,r1
-mov.b @(7,r1),r0
-extu.b r0,r11              ; row
+mov.l r14,@-r15
+mov #4,r14
+mov.w @W_128,r13           ; one map row
+mov.w @W_back,r12          ; up 3 rows, right 1 column
+dl_line:
+mov.b @(7,r3),r0
+cmp/eq #13,r0
+bt dl_ret                  ; page complete
+mov r0,r9
 add #1,r0
-mov.b r0,@(7,r1)
-mov.b @(5,r1),r0
-extu.b r0,r10
-add r11,r10                ; listed moves to skip = top + row
-mov.l @r1,r2               ; record
-mov.l @(4,r2),r8           ; flags (0xFF-terminated)
-mov.l @(8,r2),r9           ; name map of move 0
-mov.l @(12,r2),r13         ; tile pool
-mov r11,r0
-add r0,r0
-add r11,r0
-shll8 r0
-shlr r0                    ; row x 0x180 (3 map rows)
-mov.l @L_row15,r12
-add r0,r12
-shll2 r0
+mov.b r0,@(7,r3)
+mov.b @(5,r3),r0
 mov r0,r1
-shll r0
-add r1,r0                  ; row x 0x1200 (144 characters)
-mov.l @L_vtiles,r5
-add r0,r5
-nextk:
-mov.b @r8+,r0
-cmp/eq #-1,r0
-bt row_end
-tst r0,r0
-bt skipname                ; flag 0: not listed
-tst r10,r10
-bt drawit
-bra skipname
-add #-1,r10
-drawit:
-mov.l @L_vars,r1
-mov.b @(8,r1),r0
-cmp/eq r11,r0
-bf dr_put                  ; slice already saved this time
-add #1,r0
-mov.b r0,@(8,r1)
-mov.l r5,@-r15
-mov r5,r4
-mov.l @L_bkdelta,r5
-add r4,r5                  ; save this row's 144 characters
-mov.w @W_slice,r6
-bsr copy4
-nop
-mov.l @r15+,r5
-dr_put:
-bsr putname
-nop
-mov.w @W_rowsync,r0
-mov r12,r4
-sub r0,r4                  ; start of the name's first map row
-mov.w @W_384,r6
-bsr syncrows
-nop
-bra row_end
-nop
-skipname:
-mov.w @W_120,r0
-bra nextk
+shll2 r1
+mov r1,r2
+add r2,r2
+add r2,r1
+add r0,r1                  ; page x 13
+add r9,r1
+add r1,r1
+mov.l @(12,r3),r0
+mov.w @(r0,r1),r8          ; line offset
+mov.l @r3,r0
+add r0,r8
+shll8 r9
+shll r9                    ; line x 4 map rows
+mov.l @L_line0,r0
 add r0,r9
-row_end:
+mov.w @r8+,r10             ; blank pattern name; the next character is the ruled one
+mov #88,r11
+dl_code:
+mov.w @r8+,r0
+cmp/pz r0
+bf dl_icon
+mov r10,r4
+add #1,r4
+mov r10,r5
+mov r10,r6
+mov r10,r7
+mov #16,r1
+shll8 r1
+cmp/ge r1,r0
+bt dl_text
+mov r0,r2                  ; empty columns
+dl_gap:
+bsr putcol
+nop
+dt r2
+bf dl_gap
+bra dl_end
+nop
+dl_text:
+mov r0,r5
+mov r0,r6
+add #1,r6
+bsr putcol
+nop
+add #2,r5
+add #2,r6
+bsr putcol
+nop
+bra dl_end
+nop
+dl_icon:
+mov r0,r4
+mov #3,r2
+dl_icol:
+mov r4,r5
+add #1,r5
+mov r4,r6
+add #2,r6
+mov r4,r7
+add #3,r7
+bsr putcol
+nop
+add #4,r4
+dt r2
+bf dl_icol
+dl_end:
+cmp/pl r11
+bt dl_code
+dt r14
+bf dl_line
+dl_ret:
+mov.l @r15+,r14
 mov.l @r15+,r13
 mov.l @r15+,r12
 mov.l @r15+,r11
@@ -495,206 +619,88 @@ lds.l @r15+,pr
 rts
 nop
 
-restore_step:              ; put back the last saved slice; with none left, show the stage layers again
-sts.l pr,@-r15
-mov.l @L_vars,r3
-mov.b @(8,r3),r0
-extu.b r0,r0
-tst r0,r0
-bt rs_layers
-add #-1,r0
-mov.b r0,@(8,r3)
-mov r0,r1
-shll2 r1
-shll r1
-add r0,r1
-shll8 r1
-shll r1                    ; slice x 0x1200
-mov.l @L_vtiles,r5
-add r1,r5
-mov.l @L_bkdelta,r4
-add r5,r4
-mov.w @W_slice,r6
-bsr copy4
-nop
-bra rs_ret
-nop
-rs_layers:
-mov.w @(10,r3),r0
-mov.l @L_bgon,r1
-mov.w r0,@r1
-mov #0,r0
-mov.w r0,@(10,r3)
-rs_ret:
-lds.l @r15+,pr
+putcol:                    ; r4-r7 = pattern names of 4 rows at map address r9; steps to the next column
+mov.w r4,@r9
+add r13,r9
+mov.w r5,@r9
+add r13,r9
+mov.w r6,@r9
+add r13,r9
+mov.w r7,@r9
+add r12,r9
+add #-1,r11
+mov r11,r0
+cmp/eq #24,r0
+bf pc_ret
+mov.w @W_wrap,r0           ; column 64 = plane B column 0
+add r0,r9
+pc_ret:
 rts
 nop
 
-putname:                   ; r9 = 3x48 name map, r12 = map cell (+3 rows), r5 = VRAM (+32/cell), r13 = pool
-sts.l pr,@-r15
-mov r9,r1
-mov #3,r2
-pn_row:
-mov r12,r7
-mov #48,r3
-pn_col:
-mov #4,r0
-cmp/eq r0,r3
-bf pn_cell
-mov.w @W_wrap,r0
-add r0,r7                  ; column 64 = plane B column 0
-pn_cell:
-mov r5,r0
-shlr2 r0
-shlr2 r0
-shlr r0                    ; low 16 bits = VDP2 character of this cell
-mov.w @W_pal,r4
-or r4,r0
-mov.w r0,@r7
-add #2,r7
-mov.w @r1+,r4
-shll2 r4
-shll2 r4
-shll r4
-add r13,r4
-mov #32,r6
-bsr copy2                  ; pool tile -> this cell's character
-nop
-dt r3
-bf pn_col
-mov.w @W_128,r0
-add r0,r12
-dt r2
-bf pn_row
-lds.l @r15+,pr
-rts
-nop
-
-syncrows:                  ; r4 = plane A shadow address, r6 = bytes: copy those rows of both planes to VRAM
-sts.l pr,@-r15
-mov.l r4,@-r15
-mov.l r6,@-r15
-mov.l @L_vdelta,r5
-add r4,r5
-bsr copy2
-nop
-mov.l @r15+,r6
-mov.l @r15+,r4
-mov.w @W_planeB,r0
-add r0,r4
-mov.l @L_vdelta,r5
-add r4,r5
-bsr copy2
-nop
-lds.l @r15+,pr
-rts
-nop
-
-copy4:                     ; r4 src, r5 dst (both advanced), r6 bytes (multiple of 4, > 0)
-mov.l @r4+,r0
-mov.l r0,@r5
-add #-4,r6
-cmp/pl r6
-bt/s copy4
-add #4,r5
-rts
-nop
-
-copy2:                     ; r4 src, r5 dst (both advanced), r6 bytes (even, > 0); half the pools are 2-aligned
-mov.w @r4+,r0
-mov.w r0,@r5
-add #-2,r6
-cmp/pl r6
-bt/s copy2
-add #2,r5
-rts
-nop
-
-W_120:
-.word 0x0120               ; one name map: 3 rows x 48 u16
-W_384:
-.word 0x0180               ; 3 map rows
-W_rowsync:
-.word 0x01A8               ; 3 map rows + 20 columns back to column 0
-W_maprows:
-.word 0x0E00               ; 28 map rows x 128 bytes
 W_128:
-.word 0x0080
-W_planeB:
-.word 0x2000               ; plane B shadow - plane A shadow
+.word 0x80
+W_back:
+.word 0xFE82
 W_wrap:
-.word 0x1F80               ; plane A column 64 -> plane B column 0
-W_pal:
-.word 0x5000               ; palette 5
-W_slice:
-.word 0x1200               ; one name row: 144 characters
+.word 0x1F80
 .align4
-L_chars:
-.long 0x060E103C           ; P1 char, then P2 char
-L_vtiles:
-.long 0x25E17000
-L_mapA:
-.long 0x060B3700           ; NBG2 shadow plane A row 14
-L_mapB:
-.long 0x060B5700
-L_bk_maps:
-.long 0x00245000           ; plane A rows, then plane B rows (0x1C00)
-L_row15:
-.long 0x060B37A8           ; row 15, column 20
-L_bgon:
-.long 0x060FFCE0           ; BGON in the game's VDP2 register buffer (copied to VDP2 every frame)
-L_bkdelta:
-.long 0xDA42FC00           ; backup 0x00246C00 - VRAM 0x25E17000
-L_vdelta:
-.long 0x1FD8D000           ; VRAM 0x25E40000 - shadow 0x060B3000 (same for plane B)
-L_vars:
-.long vars
+L_line0:
+.long 0x060B3100           ; map row 2
+spread:                    ; nibble -> 4 dots of 4 bits
+.word 0x0000
+.word 0x0001
+.word 0x0010
+.word 0x0011
+.word 0x0100
+.word 0x0101
+.word 0x0110
+.word 0x0111
+.word 0x1000
+.word 0x1001
+.word 0x1010
+.word 0x1011
+.word 0x1100
+.word 0x1101
+.word 0x1110
+.word 0x1111
 vars:
-.long 0                    ; record of the open list
-.word 0x0000               ; byte open, byte top
-.word 0x0008               ; byte listed count, byte next name row (8 = page done)
-.word 0x0000               ; byte character rows saved, pad
-.word 0x0000               ; BGON to restore, 0 = none
-.long 0xFFFFFFFF           ; record 0 (P1): char, flags, maps, tiles
+.long 0                    ; block of the open list
+.word 0                    ; byte 0 closed / 1 open / 2 closing, byte page
+.word 0                    ; byte pages, byte next line (13 = page done)
+.word 0                    ; byte slices done, byte slices
+.word 0                    ; BGON to restore
+.long 0                    ; line offset table
+blocks:                    ; {u16 sectors, u16 start} per character, filled in by the build
 .long 0
 .long 0
 .long 0
-.long 0xFFFFFFFF           ; record 1 (P2)
 .long 0
 .long 0
 .long 0
-empty:
-.word 0xFFFF               ; empty flag list
-chunks:                    ; move-list chunk per character, -1 = none (external data goes here)
-.word 9                    ; 0 GRACE
-.word 19                   ; 1 BAHN
-.word 29                   ; 2 RAXEL
-.word 39                   ; 3 TOKIO
-.word 49                   ; 4 SANMAN
-.word 59                   ; 5 JANE
-.word 71                   ; 6 CANDY
-.word 81                   ; 7 PICKY
-.word 89                   ; 8 MAHLER
-.word 0xFFFF               ; 9 DEKU (external)
-.word 108                  ; 10 KUMACHAN
-.word 0xFFFF               ; 11 BEAN (external)
-.word 0xFFFF               ; 12 BARK (external)
-.word 0xFFFF               ; 13 URABAHN (external)
-.word 0xFFFF               ; 14 HORNET (external)
-.word 146                  ; 15 B.M.
-.word 154                  ; 16 AKIRA
-.word 162                  ; 17 PAI
-.word 170                  ; 18 LAU
-.word 178                  ; 19 WOLF
-.word 186                  ; 20 JEFFRY
-.word 194                  ; 21 KAGE
-.word 202                  ; 22 SARAH
-.word 210                  ; 23 JACKY
-.word 218                  ; 24 SHUN
-.word 226                  ; 25 LION
-.word 234                  ; 26 DURAL
-.word 0xFFFF               ; 27 KIDS AKIRA (external)
-.word 0xFFFF               ; 28 KIDS SARAH (external)
-.word 0xFFFF               ; 29 SIBA (external)
-.word 0xFFFF               ; 30 RENTAHERO (external)
-.word 0xFFFF               ; 31 JANET (external)
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0
+.long 0

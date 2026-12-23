@@ -1,0 +1,35 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+bark-000,,펀치,72,,,gamefaqs 5168,verified
+bark-001,,연속 펀치,72 72,,,gamefaqs 5168,verified
+bark-002,,연속 펀치,72 72 62 72,,,gamefaqs 5168,verified
+bark-003,,펀치,65 72,,,gamefaqs 5168,verified
+bark-004,,연속 펀치,65 72 72,,,gamefaqs 5168,verified
+bark-005,,연속 펀치,65 72 72 72,,,gamefaqs 5168,verified
+bark-006,,펀치,63 72,,,gamefaqs 5168,verified
+bark-007,,앉아 펀치,62 72,,,gamefaqs 5168,verified
+bark-008,,연속 앉아 펀치,62 72 72,,,gamefaqs 5168,verified
+bark-009,,펀치,64 72,,,gamefaqs 5168,verified
+bark-010,,펀치,64 65 72,,,gamefaqs 5168,verified
+bark-011,,연속 펀치,64 65 72 72,,,gamefaqs 5168,verified
+bark-012,,펀치,62 63 65 72,,,gamefaqs 5168,verified
+bark-013,,연속 펀치,62 63 65 72 72,,,gamefaqs 5168,verified
+bark-014,,킥,73,,,gamefaqs 5168,verified
+bark-015,,앉아 킥,62 73,,,gamefaqs 5168,verified
+bark-016,,특수 공격,72 71 73,,,gamefaqs 5168,verified
+bark-017,,특수 공격,65 72 71 73,,,gamefaqs 5168,verified
+bark-018,,특수 공격,64 72 71 73,,,gamefaqs 5168,verified
+bark-019,,특수 공격,72 71 73 71 74,,,gamefaqs 5168,verified
+bark-020,,잡기,72 71 74,"close range, only small opponents","근접, 작은 상대만",gamefaqs 5168,verified
+bark-021,,잡기,63 63 72 71 74,"close range, only small opponents","근접, 작은 상대만",gamefaqs 5168,verified
+bark-022,,잡기,64 61 62 63 65 72 71 74,"close range, only small opponents","근접, 작은 상대만",gamefaqs 5168,verified
+bark-023,,잡기,64 65 64 72 71 74,"close range, only small opponents","근접, 작은 상대만",gamefaqs 5168,verified
+bark-024,,잡기,62 62 72 71 74,"close range, only small opponents","근접, 작은 상대만",gamefaqs 5168,verified
+bark-025,,달리기 킥,73,while running,달리는 중,gamefaqs 5168,unverified
+bark-026,,점프 펀치,67 71 72,,,gamefaqs 5168,verified
+bark-027,,점프 킥,67 71 73,,,gamefaqs 5168,verified
+bark-028,,점프 킥,67 73,,,gamefaqs 5168,verified
+bark-029,,큰 점프 킥,6f 71 73,,,gamefaqs 5168,verified
+bark-030,,큰 점프 펀치,6f 71 72,,,gamefaqs 5168,verified
+bark-031,,큰 점프 킥,6f 73,,,gamefaqs 5168,verified
+bark-032,,큰 점프 펀치,6f 72,,,gamefaqs 5168,verified
+bark-033,,내려오며 펀치,6f 72,while descending,내려오는 중,gamefaqs 5168,unverified
