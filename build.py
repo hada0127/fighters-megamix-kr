@@ -9,7 +9,10 @@ Every change is an Expected Write {writer, file, offset, expect_sha256, data}. T
 checked against the unmodified source first, then applied once. Overlapping writes, an expectation
 mismatch or any final difference outside the registered ranges fail the build with no output.
 FMM:<chunk>:<stream offset> writes edit a decompressed gzip member; tools/fmm/archive.py
-re-packs it and its file changes are registered as derived writes of writer "fmm"."""
+re-packs it and its file changes are registered as derived writes of writer "fmm". Such a write may
+add `move = true` to relocate the stream even when it fits its slot (exercises the pointer path).
+build.json lists every re-packed stream under cold_boot_required: the inflate work area is
+unresolved (data/fmm_limits.toml), so each one needs a cold-boot check of the product disc."""
 import argparse
 import hashlib
 import json
@@ -120,8 +123,9 @@ def apply_fmm(writes, files):
             if w['file'] == name:
                 raw[w['offset']:w['offset'] + len(w['data'])] = w['data']
         _, chunk, offset = name.split(':')
+        move = any(w.get('move') for w in writes if w['file'] == name)
         new_exe, new_arc, _ = archive.replace(new_exe, new_arc, int(chunk), int(offset, 0), bytes(raw),
-                                              rows, LIMITS)
+                                              rows, LIMITS, move)
     new = {'1ST_READ.DAT': new_exe, 'FMM_DATA.DAT': new_arc}
     derived = [('fmm', name, s, e) for name in new for s, e in diff_spans(files[name], new[name])]
     return new, derived
@@ -172,7 +176,8 @@ def build(rom, work, out, components, patches_dir=os.path.join(ROOT, 'patches'))
         entries = listing(f)
         files = {name: read_user(f, l, (size + USR - 1) // USR)[:size]
                  for name, l, size, isdir, _ in entries if not isdir}
-    new, ranges = plan_and_apply(load_writes(patches_dir, components), files)
+    writes = load_writes(patches_dir, components)
+    new, ranges = plan_and_apply(writes, files)
     files_dir = os.path.join(work, 'build', 'files')
     os.makedirs(files_dir, exist_ok=True)
     for name, data in files.items():
@@ -207,6 +212,7 @@ def build(rom, work, out, components, patches_dir=os.path.join(ROOT, 'patches'))
         'components': list(components),
         'writes': [{'writer': w, 'file': f, 'offset': s, 'size': e - s} for w, f, s, e in sorted(ranges, key=lambda r: (r[1], r[2]))],
         'track_ranges': tr,
+        'cold_boot_required': sorted({w['file'] for w in writes if w['file'].startswith('FMM:')}),
     }
     with open(os.path.join(disc, 'build.json'), 'w') as f:
         json.dump(manifest, f, indent=1)
@@ -225,6 +231,8 @@ def main():
         d for d in os.listdir(patches) if os.path.isfile(os.path.join(patches, d, 'writes.toml')))
     m = build(a.rom, a.work, a.out, comps)
     print(f"components {m['components']} writes {len(m['writes'])} sha256 {m['result_sha256']}")
+    if m['cold_boot_required']:
+        print(f"note: cold-boot check required for {' '.join(m['cold_boot_required'])}")
 
 
 if __name__ == '__main__':

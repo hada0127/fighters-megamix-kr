@@ -73,5 +73,38 @@ class BuildTests(unittest.TestCase):
             build.POINTERS = saved
 
 
+    def test_fmm_move_flag_relocates_stream(self):
+        import struct
+        import tempfile
+        raw = b'menu' * 100
+        packed = build.archive.gzip_bytes(raw)
+        exe = bytearray(build.archive.TABLE + build.archive.COUNT * 4)
+        struct.pack_into('>HH', exe, build.archive.TABLE + 4 * 342, 1, 0)
+        for i in range(343, build.archive.COUNT):
+            struct.pack_into('>HH', exe, build.archive.TABLE + 4 * i, 0, 1)
+        struct.pack_into('>I', exe, 0x100, 0x05C63000 + 64)
+        arc = bytearray(2048)
+        arc[64:64 + len(packed)] = packed
+        files = {'1ST_READ.DAT': bytes(exe), 'FMM_DATA.DAT': bytes(arc)}
+        saved = build.POINTERS
+        with tempfile.NamedTemporaryFile('w', suffix='.csv', delete=False) as f:
+            f.write('chunk,stream_offset,ptr_file,ptr_offset,ptr_kind,status\n'
+                    '342,64,1ST_READ.DAT,0x100,abs_vdp1,confirmed\n')
+        build.POINTERS = f.name
+        try:
+            w = write('FMM:342:64', 0, raw[:4], raw)
+            new, _ = build.plan_and_apply([w], files)
+            self.assertEqual(new['1ST_READ.DAT'], files['1ST_READ.DAT'])  # fits its slot: in place
+            new, ranges = build.plan_and_apply([dict(w, move=True)], files)
+            off = struct.unpack_from('>I', new['1ST_READ.DAT'], 0x100)[0] - 0x05C63000
+            self.assertNotEqual(off, 64)
+            self.assertEqual(off % 2, 0)
+            self.assertTrue(all(0x100 <= a < b <= 0x104 for _, f, a, b in ranges if f == '1ST_READ.DAT'))
+            self.assertEqual(list(build.archive.streams(new['FMM_DATA.DAT']))[0][::2], (off, raw))
+        finally:
+            build.POINTERS = saved
+            Path(f.name).unlink()
+
+
 if __name__ == '__main__':
     unittest.main()

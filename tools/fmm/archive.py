@@ -22,6 +22,15 @@ SECTOR = 2048
 TABLE = 0x7D670
 COUNT = 396
 POINTER_BASE = 0x200000
+# Pointer kinds of data/fmm_pointers.csv (docs/qa/A1.md):
+#   abs_lwram / abs_vdp1 / chunk_rel: u32 = base + stream offset, stream may move;
+#   chunk_table: offset-0 stream found by the chunk table only, never moves;
+#   stage_seq_u16: start = sum of earlier stage-header u16 sizes, resize shifts the rest.
+POINTER_BASES = {'abs_lwram': POINTER_BASE, 'abs_vdp1': 0x05C63000, 'chunk_rel': 0}
+POINTER_KINDS = (*POINTER_BASES, 'chunk_table', 'stage_seq_u16')
+STAGE_HEADER = 0x060821E0 - 0x06004000  # 1ST_READ.DAT offset of the 56-byte header table
+STAGE_FIRST, STAGE_LAST = 275, 339       # stage s uses chunk 275 + 2s
+STAGE_ORDER = (13, 16, 10, 15, 18, 12, 14, 17, 11, 25, 21, 19, 26)  # u16 indices, walk order
 
 
 def chunks(exe, archive, count=COUNT, table=TABLE):
@@ -74,44 +83,144 @@ def pointer_rows(path):
 
 
 def pointer_for(rows, chunk, offset):
+    """Return (ptr_kind, ptr_file, ptr_offset) of the confirmed record for one stream."""
     matches = [r for r in rows if int(r['chunk']) == chunk and
                int(r['stream_offset'], 0) == offset]
     if len(matches) != 1 or matches[0]['status'] != 'confirmed':
         raise ValueError(f'pointer unresolved for {chunk}:{offset}')
     row = matches[0]
-    if row['ptr_kind'] not in ('abs_lwram', 'chunk_rel'):
+    if row['ptr_kind'] not in POINTER_KINDS:
         raise ValueError(f'unsupported pointer kind for {chunk}:{offset}')
     target = row['ptr_file']
     if target not in ('1ST_READ.DAT', 'FMM_DATA.DAT'):
         raise ValueError('unsupported pointer file: ' + target)
-    base = POINTER_BASE if row['ptr_kind'] == 'abs_lwram' else 0
-    return target, int(row['ptr_offset'], 0), base
+    return row['ptr_kind'], target, int(row['ptr_offset'], 0)
 
 
-def check_limits(path, chunk, old_compressed, new_compressed, old_raw, new_raw):
-    """A growth needs an explicitly confirmed consumer and all three budgets."""
-    if new_compressed <= old_compressed and new_raw <= old_raw:
-        return
+def consumers(path, chunk):
+    """Consumer entries of the limits file that list the chunk; None without a file."""
     if not path:
-        raise ValueError('consumer limits missing for growing stream')
+        return None
     with open(path, 'rb') as f:
         data = tomllib.load(f)
-    matches = [r for r in data.get('consumer', []) if chunk in r.get('chunks', [])]
-    if not matches or any(r.get('status') != 'confirmed' for r in matches):
+    return [r for r in data.get('consumer', []) if chunk in r.get('chunks', [])]
+
+
+def check_limits(entries, chunk, chunk_len, old_compressed, new_compressed, old_raw, new_raw):
+    """Growth needs confirmed consumers. Compressed bytes are bounded per chunk read
+    (max_compressed); decompressed growth is refused while any consumer of the chunk
+    is unresolved or gives 0 for max_decompressed/max_upload."""
+    if new_compressed <= old_compressed and new_raw <= old_raw:
+        return
+    if entries is None:
+        raise ValueError('consumer limits missing for growing stream')
+    confirmed = [r for r in entries if r.get('status') == 'confirmed']
+    if not confirmed:
         raise ValueError(f'consumer limit unresolved for chunk {chunk}')
-    for r in matches:
-        for key, size in (('max_compressed', new_compressed),
-                          ('max_decompressed', new_raw), ('max_upload', new_raw)):
-            if not isinstance(r.get(key), int) or size > r[key]:
-                raise ValueError(f'{key} exceeded for chunk {chunk}')
+    if new_compressed > old_compressed:
+        if not any(r.get('max_compressed') for r in confirmed):
+            raise ValueError(f'consumer limit unresolved for chunk {chunk}')
+        for r in entries:
+            if r.get('max_compressed') and chunk_len > r['max_compressed']:
+                raise ValueError(f'max_compressed exceeded for chunk {chunk}')
+    if new_raw > old_raw:
+        for r in entries:
+            if r.get('status') != 'confirmed':
+                raise ValueError(f"decompressed growth forbidden for chunk {chunk}: "
+                                 f"consumer {r.get('name')} unresolved")
+        for r in entries:
+            for key in ('max_decompressed', 'max_upload'):
+                if not isinstance(r.get(key), int) or new_raw > r[key]:
+                    raise ValueError(f'{key} exceeded for chunk {chunk}')
+
+
+def stream_align(entries):
+    """Required start alignment of a moved stream (2 when no limits file is given)."""
+    if entries is None:
+        return 2
+    return max((r.get('stream_align', 1) for r in entries), default=2)
+
+
+def relocate(exe_out, out, lo, original, chunk_id, offset, old_size, packed,
+             kind, ptr_file, ptr_offset, align):
+    """Move a stream reached through an absolute or chunk-relative u32 pointer."""
+    tail = len(original.rstrip(b'\0'))
+    aligned_tail = -(-tail // align) * align
+    if offset % align:
+        raise ValueError(f'stream {chunk_id}:{offset} breaks stream_align {align}')
+    if aligned_tail + len(packed) <= len(original):
+        new_offset = aligned_tail
+    elif len(packed) + align <= old_size:
+        # Sliding inside the existing slot still exercises the pointer path
+        # and does not disturb adjacent raw data or gzip members.
+        new_offset = offset + align
+    else:
+        raise ValueError(f'chunk {chunk_id} has no room for relocation')
+    target = exe_out if ptr_file == '1ST_READ.DAT' else out
+    # The pointer value is base + chunk offset; the CSV ptr_offset for
+    # FMM_DATA.DAT is an absolute archive file offset.
+    base = POINTER_BASES[kind]
+    if ptr_offset < 0 or ptr_offset + 4 > len(target):
+        raise ValueError('pointer offset outside file')
+    if struct.unpack_from('>I', target, ptr_offset)[0] != base + offset:
+        raise ValueError('pointer expected value mismatch')
+    if ptr_file == 'FMM_DATA.DAT' and any(
+        ptr_offset < lo + start + size and ptr_offset + 4 > lo + start
+        for start, size in ((offset, old_size), (new_offset, len(packed)))
+    ):
+        raise ValueError('pointer overlaps gzip member')
+    out[lo + offset:lo + offset + old_size] = b'\0' * old_size
+    out[lo + new_offset:lo + new_offset + len(packed)] = packed
+    struct.pack_into('>I', target, ptr_offset, base + new_offset)
+    return new_offset
+
+
+def grow_chunk_table(out, lo, original, chunk_id, offset, old_size, packed):
+    """An offset-0 stream has no pointer: it can only grow into zero bytes that
+    end the chunk."""
+    end = offset + len(packed)
+    if end > len(original) or any(original[offset + old_size:]):
+        raise ValueError(f'chunk {chunk_id} has no room for chunk_table stream {offset}')
+    out[lo + offset:lo + end] = packed
+    return offset
+
+
+def resize_stage(exe_out, out, lo, original, chunk_id, offset, old_size, packed, ptr_offset):
+    """Rewrite a stage stream's u16 size field and shift the rest of the walk.
+
+    The walker 0x0602F65C advances by the header fields in STAGE_ORDER, so a
+    stream starts at the sum of the fields before it (docs/qa/A1.md). Bytes past
+    the last field are not walked and absorb the size change."""
+    if not STAGE_FIRST <= chunk_id <= STAGE_LAST or (chunk_id - STAGE_FIRST) % 2:
+        raise ValueError(f'chunk {chunk_id} is not a stage chunk')
+    header = STAGE_HEADER + 56 * ((chunk_id - STAGE_FIRST) // 2)
+    fields = [struct.unpack_from('>H', exe_out, header + 2 * i)[0] for i in STAGE_ORDER]
+    index = (ptr_offset - header) // 2
+    if (ptr_offset - header) % 2 or index not in STAGE_ORDER:
+        raise ValueError(f'stage field {ptr_offset:#x} is not walked for chunk {chunk_id}')
+    k = STAGE_ORDER.index(index)
+    if sum(fields[:k]) != offset or fields[k] != old_size:
+        raise ValueError('pointer expected value mismatch')
+    if len(packed) > 0xFFFF:
+        raise ValueError(f'stage size field exceeded for {chunk_id}:{offset}')
+    end = sum(fields)
+    walked = original[:offset] + packed + original[offset + old_size:end]
+    if len(walked) > len(original):
+        raise ValueError(f'chunk {chunk_id} has no room for stage stream {offset}')
+    out[lo:lo + len(walked)] = walked
+    if len(walked) < end:
+        out[lo + len(walked):lo + end] = b'\0' * (end - len(walked))
+    struct.pack_into('>H', exe_out, ptr_offset, len(packed))
+    return offset
 
 
 def replace(exe, archive, chunk_id, offset, raw, rows=(), limits=None,
             force_move=False, count=COUNT, table=TABLE):
     """Replace one member within its existing chunk; return (exe, archive, new offset).
 
-    Relocation uses zero-filled tail space and updates only a confirmed pointer.
-    Chunk/file expansion belongs to the later G1 task.
+    A stream that fits its slot is written in place. Otherwise (or with
+    force_move) its confirmed pointer record decides how it moves; see
+    POINTER_KINDS. Chunk/file expansion belongs to the later G1 task.
     """
     spans = chunks(exe, archive, count, table)
     if not 0 <= chunk_id < len(spans):
@@ -123,43 +232,27 @@ def replace(exe, archive, chunk_id, offset, raw, rows=(), limits=None,
         raise ValueError(f'no gzip member at {chunk_id}:{offset}')
     old_size, old_raw = members[offset]
     packed = gzip_bytes(raw)
-    check_limits(limits, chunk_id, old_size, len(packed), len(old_raw), len(raw))
-    move = force_move or len(packed) > old_size
+    entries = consumers(limits, chunk_id)
+    check_limits(entries, chunk_id, hi - lo, old_size, len(packed), len(old_raw), len(raw))
     out = bytearray(archive)
     exe_out = bytearray(exe)
-    if not move:
+    if not force_move and len(packed) <= old_size:
         out[lo + offset:lo + offset + len(packed)] = packed
         out[lo + offset + len(packed):lo + offset + old_size] = b'\0' * (old_size - len(packed))
         return bytes(exe_out), bytes(out), offset
-    ptr_file, ptr_offset, ptr_base = pointer_for(rows, chunk_id, offset)
-    tail = len(original.rstrip(b'\0'))
-    # The loader's stream access requires the original address parity.
-    aligned_tail = tail + ((offset - tail) & 1)
-    if aligned_tail + len(packed) <= len(original):
-        new_offset = aligned_tail
-    elif len(packed) + 2 <= old_size:
-        # Sliding inside the existing slot still exercises the pointer path
-        # and does not disturb adjacent raw data or gzip members.
-        new_offset = offset + 2
+    kind, ptr_file, ptr_offset = pointer_for(rows, chunk_id, offset)
+    if kind == 'chunk_table':
+        if force_move:
+            raise ValueError(f'chunk_table stream {chunk_id}:{offset} cannot move')
+        new_offset = grow_chunk_table(out, lo, original, chunk_id, offset, old_size, packed)
+    elif kind == 'stage_seq_u16':
+        if ptr_file != '1ST_READ.DAT':
+            raise ValueError('unsupported pointer file: ' + ptr_file)
+        new_offset = resize_stage(exe_out, out, lo, original, chunk_id, offset, old_size,
+                                  packed, ptr_offset)
     else:
-        raise ValueError(f'chunk {chunk_id} has no room for relocation')
-    target = exe_out if ptr_file == '1ST_READ.DAT' else out
-    # The pointer value is chunk-relative in both known locations; the CSV
-    # ptr_offset for FMM_DATA.DAT is an absolute archive file offset.
-    expected = offset
-    if ptr_offset < 0 or ptr_offset + 4 > len(target):
-        raise ValueError('pointer offset outside file')
-    old_ptr = struct.unpack_from('>I', target, ptr_offset)[0]
-    if old_ptr != ptr_base + expected:
-        raise ValueError('pointer expected value mismatch')
-    if ptr_file == 'FMM_DATA.DAT' and any(
-        ptr_offset < lo + start + size and ptr_offset + 4 > lo + start
-        for start, size in ((offset, old_size), (new_offset, len(packed)))
-    ):
-        raise ValueError('pointer overlaps gzip member')
-    out[lo + offset:lo + offset + old_size] = b'\0' * old_size
-    out[lo + new_offset:lo + new_offset + len(packed)] = packed
-    struct.pack_into('>I', target, ptr_offset, ptr_base + new_offset)
+        new_offset = relocate(exe_out, out, lo, original, chunk_id, offset, old_size, packed,
+                              kind, ptr_file, ptr_offset, stream_align(entries))
     return bytes(exe_out), bytes(out), new_offset
 
 
