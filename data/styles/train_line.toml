@@ -1,0 +1,14 @@
+# Style spec "train_line", written by hand: the lines and DAMAGE above the training fight (347:4298, 704x448).
+# Row gradient 1..7 and outline 8 are read from the original letters; their shade 9 is left out.
+family = "train_line"
+height = 14
+xscale = 1
+stroke = [2, 1]
+slant = 0.0
+spacing = 1
+word_gap = 8
+fill_rows = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]
+outline = 8
+outline_size = [1, 1]
+font = "Galmuri14.bdf"
+body = 14

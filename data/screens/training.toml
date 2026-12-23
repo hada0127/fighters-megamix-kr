@@ -9,3 +9,37 @@ blocks = [
   "G-347-17278",
   "G-347-23344",
 ]
+
+# Layout of the Korean text (tools/text/insert.py).
+[insert]
+align = "center"
+
+[insert.map."347:14602"]
+y = 1
+
+[insert.map."347:14766"]
+y = 1
+
+[insert.map."347:14954"]        # DAMAGE: fill 11, outline 14
+y = 1
+colours = {"1" = 11, "2" = 11, "3" = 11, "4" = 11, "5" = 11, "6" = 11, "7" = 11, "8" = 14}
+
+[insert.map."347:16770"]        # EXIT button: fill 7, outline 9 on 8
+erase = [[29, 12, 116, 36]]
+colours = {"1" = 7, "2" = 9}
+
+[insert.map."347:16990"]        # small OK (success) ball
+erase = [[8, 7, 31, 8], [6, 8, 31, 9], [5, 9, 31, 16], [6, 16, 31, 17], [8, 17, 31, 18]]
+x = 20
+y = 7
+
+[insert.map."347:17024"]        # large OK (success) ball
+erase = [[15, 13, 63, 35]]
+x = 40
+y = 13
+
+[insert.block."G-347-23344"]
+align = "left"
+x = 25
+y = 4
+pitch = 24
