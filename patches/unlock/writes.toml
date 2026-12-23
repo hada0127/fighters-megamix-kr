@@ -1,0 +1,14 @@
+# Expected Writes of the unlock component (plan D10, first step: default save data).
+# file   = file name inside Track 01, or FMM:<chunk>:<stream offset> (offset into the decompressed stream)
+# offset = byte offset in that file
+# expect_sha256 = sha256 of the original bytes [offset, offset + len(data))
+# data   = new bytes, hex
+
+# BUP_DATA.DAT is the default save image (file offset = address - 0x0609FA00).
+# +0xA8 = character unlock mask 0x0609FAA8, original 07FF85FF (22 characters) -> all 32.
+[[write]]
+writer = "unlock"
+file = "BUP_DATA.DAT"
+offset = 0xA8
+expect_sha256 = "644e8e35d9b4d26e187864570d3d89df63137046709907c5ba71bd921d486c55"  # 07FF85FF
+data = "FFFFFFFF"

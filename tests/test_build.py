@@ -1,0 +1,77 @@
+"""build.py Expected Write checks on synthetic data (no game data).
+Run: python -m unittest discover -s tests"""
+import hashlib
+import importlib.util
+from pathlib import Path
+import unittest
+
+spec = importlib.util.spec_from_file_location('build', Path(__file__).parents[1] / 'build.py')
+build = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(build)
+
+
+def write(file, offset, data, src, writer='t'):
+    return {'writer': writer, 'file': file, 'offset': offset, 'data': data,
+            'expect_sha256': hashlib.sha256(src[offset:offset + len(data)]).hexdigest()}
+
+
+class BuildTests(unittest.TestCase):
+    def setUp(self):
+        self.files = {'A.DAT': bytes(range(256)) * 20, 'B.DAT': b'\x11' * 100}
+
+    def test_empty_plan_changes_nothing(self):
+        self.assertEqual(build.plan_and_apply([], self.files), ({}, []))
+
+    def test_apply_registered_write(self):
+        new, ranges = build.plan_and_apply([write('A.DAT', 0xA8, b'\xff' * 4, self.files['A.DAT'])], self.files)
+        self.assertEqual(new['A.DAT'][0xA8:0xAC], b'\xff' * 4)
+        self.assertEqual(ranges, [('t', 'A.DAT', 0xA8, 0xAC)])
+
+    def test_overlap_fails(self):
+        a = self.files['A.DAT']
+        with self.assertRaisesRegex(ValueError, 'overlap'):
+            build.plan_and_apply([write('A.DAT', 10, b'xx', a, 'w1'), write('A.DAT', 11, b'yy', a, 'w2')], self.files)
+
+    def test_adjacent_writes_pass(self):
+        a = self.files['A.DAT']
+        new, _ = build.plan_and_apply([write('A.DAT', 10, b'xx', a), write('A.DAT', 12, b'yy', a)], self.files)
+        self.assertEqual(new['A.DAT'][10:14], b'xxyy')
+
+    def test_expectation_mismatch_fails(self):
+        w = write('A.DAT', 10, b'xx', self.files['A.DAT'])
+        w['expect_sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'expectation mismatch'):
+            build.plan_and_apply([w], self.files)
+
+    def test_out_of_file_write_fails(self):
+        w = write('B.DAT', 99, b'xx', self.files['B.DAT'] + b'\0')
+        with self.assertRaisesRegex(ValueError, 'outside source'):
+            build.plan_and_apply([w], self.files)
+
+    def test_unregistered_diff_detected(self):
+        old = self.files['A.DAT']
+        new = bytearray(old)
+        new[10:12] = b'xx'
+        new[500] ^= 1
+        self.assertIsNone(build.unregistered(old, bytes(new[:500]) + old[500:], [(10, 12)]))
+        self.assertEqual(build.unregistered(old, bytes(new), [(10, 12)]), 500)
+
+    def test_track_ranges_split_at_sector_boundary(self):
+        entries = [('A.DAT', 20, 5120, False, None)]
+        tr = build.track_ranges(entries, [('t', 'A.DAT', 2046, 2050)])
+        self.assertEqual(tr, [[20 * 2352 + 16 + 2046, 20 * 2352 + 16 + 2048],
+                              [21 * 2352 + 16, 21 * 2352 + 18]])
+
+    def test_fmm_write_without_pointer_data_fails(self):
+        saved = build.POINTERS
+        build.POINTERS = '/nonexistent/fmm_pointers.csv'
+        try:
+            w = {'writer': 't', 'file': 'FMM:341:9124', 'offset': 0, 'data': b'x', 'expect_sha256': ''}
+            with self.assertRaisesRegex(ValueError, 'FMM change requested but .*missing'):
+                build.plan_and_apply([w], self.files)
+        finally:
+            build.POINTERS = saved
+
+
+if __name__ == '__main__':
+    unittest.main()

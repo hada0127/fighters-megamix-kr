@@ -16,3 +16,27 @@ Fighters Megamix (USA, Sega Saturn) 한글화·개조 프로젝트.
 
 ## 지원 입력
 `docs/INPUT.md` 참고 (Redump 기준 Fighters Megamix (USA), 트랙 42개 BIN/CUE).
+
+## 빌드 (개발자)
+필요: Python 3.11+, `xdelta3`(패치 단계). 원본 디스크 폴더는 `rom/Fighters Megamix (USA)/` 또는 `--rom`/`FMM_ROM`.
+
+```sh
+python3 tools/disc/verify_source.py                 # 원본 43파일 sha256 확인
+python3 build.py                                     # patches/*/writes.toml 전부 → out/disc/ (Track 01 + cue + 오디오 링크, build.json)
+python3 build.py --components                        # 변경 0 빌드 (결과 = 원본)
+python3 tools/patch/make_patch.py                    # out/patch/fighters-megamix-kr.xdelta + .json, literal 구간 검사
+python3 -m unittest discover -s tests                # 합성 데이터 단위 테스트
+```
+
+- 모든 변경은 `patches/<구성요소>/writes.toml` 의 Expected Write(`writer, file, offset, expect_sha256, data`)로만 넣는다. 원본 대조 불일치·쓰기 겹침·등록 안 된 변경이 있으면 빌드가 실패하고 산출물을 남기지 않는다.
+- `FMM:<chunk>:<stream offset>` 쓰기(압축 스트림 내용 교체)는 `data/fmm_pointers.csv`·`data/fmm_limits.toml` 이 있어야 한다. 없으면 빌드가 실패한다.
+- `make_patch.py` 는 패치에 실린 literal(ADD/RUN)이 등록된 쓰기 범위와 그 섹터의 EDC/ECC 밖에 있으면 실패한다(원본 바이트가 패치에 실리지 않게).
+
+## 패치 적용 (사용자)
+필요: Python 3, `xdelta3`, Redump 기준 원본 디스크(`docs/INPUT.md`). Release 에서 `fighters-megamix-kr.xdelta`, `fighters-megamix-kr.json`, `apply_patch.py` 를 같은 폴더에 받는다.
+
+```sh
+python3 apply_patch.py --rom <"Fighters Megamix (USA)" 폴더를 담은 폴더> --patch fighters-megamix-kr.xdelta --out <결과 폴더>
+```
+
+적용 전에 원본 Track 01 sha256 을, 적용 후에 결과 sha256 을 확인한다. 하나라도 다르면 실패하고 결과를 남기지 않는다. 결과 폴더의 `Fighters Megamix (USA).cue` 를 RetroArch Beetle Saturn 으로 연다.
