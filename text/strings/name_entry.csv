@@ -1,6 +1,7 @@
 block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
 G-349-0,349:3328,ENTER YOUR NAME,이름을 입력하세요,draft,41,1,3,41x3,1,enter_name,
 G-349-3612,font,A-Z . _,A-Z . _,draft,,,,,,keep,입력한 이니셜(큰 글자). 영문 유지
+G-349-3612,349:13628,END,끝,draft,4,1,4,4x4,1,enter_name,입력한 이니셜 뒤의 작은 END
 G-349-14686,font,A-Z . _,A-Z . _,draft,,,,,,keep,입력 글자판. 영문 유지
 G-349-14686,font,BS,BS,draft,,,,,,keep,글자판의 한 칸 지우기 표시. 영문 글자판과 함께 원본 유지
 G-349-18144,349:18432,END,끝,draft,3,1,3,3x3,1,end_mark,

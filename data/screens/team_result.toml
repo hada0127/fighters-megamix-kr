@@ -12,7 +12,7 @@ blocks = [
 align = "center"
 
 [insert.block."G-344-126084"]
-tables = {"140210" = 120}       # the digits before WINS: 10 of 4x3 cells
+tables = {"140210" = [120, 4]}       # the digits before WINS: 10 of 4x3 cells
 colours = {"1" = 2, "2" = 2, "3" = 2, "4" = 2, "5" = 2, "6" = 2, "7" = 3, "8" = 11}      # 1P TEAM: fill 2, outline 3, shadow 11
 
 [insert.map."344:137060"]

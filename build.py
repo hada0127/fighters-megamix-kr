@@ -7,7 +7,8 @@ usage: build.py [--rom DIR] [--work DIR] [--out DIR] [--components NAME ...]
 
 Every change is an Expected Write {writer, file, offset, expect_sha256, data}. The whole set is
 checked against the unmodified source first, then applied once. Overlapping writes, an expectation
-mismatch or any final difference outside the registered ranges fail the build with no output.
+mismatch, a write into a protected range of data/codecave.toml or any final difference outside the
+registered ranges fail the build with no output.
 FMM:<chunk>:<stream offset> writes edit a decompressed gzip member; tools/fmm/archive.py
 re-packs it and its file changes are registered as derived writes of writer "fmm". Such a write may
 add `move = true` to relocate the stream even when it fits its slot (exercises the pointer path).
@@ -32,6 +33,7 @@ from rebuild import rebuild  # noqa: E402
 
 POINTERS = os.path.join(ROOT, 'data', 'fmm_pointers.csv')
 LIMITS = os.path.join(ROOT, 'data', 'fmm_limits.toml')
+CAVES = os.path.join(ROOT, 'data', 'codecave.toml')
 
 
 def sha256(data):
@@ -81,6 +83,15 @@ def check_overlaps(ranges):
                              f'{writer} {start:#x}-{end:#x}')
         if not prev or end > prev[2]:
             last[file] = (writer, start, end)
+
+
+def check_protected(ranges, protected):
+    """Fail when a range [(writer, file, start, end)] touches one of [{file, offset, size}] (data/codecave.toml)."""
+    for writer, file, start, end in ranges:
+        for p in protected:
+            if file == p['file'] and start < p['offset'] + p['size'] and end > p['offset']:
+                raise ValueError(f"{writer}: write at {file}+{start:#x}-{end:#x} into the protected range "
+                                 f"{p['offset']:#x}-{p['offset'] + p['size']:#x}")
 
 
 def diff_spans(old, new):
@@ -153,6 +164,8 @@ def plan_and_apply(writes, files):
     new, derived = apply_fmm(fmm, files)
     ranges = derived + [(w['writer'], w['file'], w['offset'], w['offset'] + len(w['data'])) for w in direct]
     check_overlaps(ranges)
+    with open(CAVES, 'rb') as f:
+        check_protected(ranges, tomllib.load(f)['protected'])
     for w in direct:
         buf = bytearray(new.get(w['file'], files[w['file']]))
         buf[w['offset']:w['offset'] + len(w['data'])] = w['data']

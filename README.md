@@ -31,7 +31,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 - 모든 변경은 `patches/<구성요소>/writes.toml` 의 Expected Write(`writer, file, offset, expect_sha256, data`)로만 넣는다. 원본 대조 불일치·쓰기 겹침·등록 안 된 변경이 있으면 빌드가 실패하고 산출물을 남기지 않는다.
 - `FMM:<chunk>:<stream offset>` 쓰기(압축 스트림 내용 교체)는 `data/fmm_pointers.csv`·`data/fmm_limits.toml` 이 있어야 한다. 없으면 빌드가 실패한다.
-- `make_patch.py` 는 패치에 실린 literal(ADD/RUN)이 등록된 쓰기 범위와 그 섹터의 EDC/ECC 밖에 있으면 실패한다(원본 바이트가 패치에 실리지 않게).
+- `make_patch.py` 는 자체 VCDIFF 인코더(`tools/patch/vcdiff.py`, 표준 `xdelta3` 로 적용)로 안 바뀐 바이트와 원본 어딘가에 있는 8바이트 이상 문자열을 모두 COPY 로 적는다. 완성된 패치를 `xdelta3` 로 다시 읽어, literal(ADD/RUN)이 등록된 쓰기 범위·그 섹터의 EDC/ECC 밖에 있거나 원본에 있는 8바이트 문자열을 담고 있으면 실패한다.
 
 ## 패치 적용 (사용자)
 필요: Python 3, `xdelta3`, Redump 기준 원본 디스크(`docs/INPUT.md`). Release 에서 `fighters-megamix-kr.xdelta`, `fighters-megamix-kr.json`, `apply_patch.py` 를 같은 폴더에 받는다.

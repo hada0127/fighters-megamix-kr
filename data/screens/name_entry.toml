@@ -9,7 +9,7 @@ blocks = [
   "G-349-18144",
 ]
 
-# Layout of the Korean text (tools/text/insert.py). The letter board and the entered initials stay English.
+# Layout of the Korean text (tools/text/insert.py). The letters of the board and of the entered name stay English.
 [insert]
 align = "center"
 
@@ -17,3 +17,10 @@ align = "center"
 y = 1
 
 [insert.map."349:18432"]        # END: gradient 1..9, outline 9
+
+[insert.block."G-349-3612"]
+tables = {"13628" = [512, 4]}   # big italic letters behind the entered name: 32 of 4x4 cells
+
+[insert.map."349:13628"]        # glyph 30: END, shown when the name is complete
+boxes = [[0, 960, 32, 992]]
+colours = {"2" = 3, "3" = 4, "4" = 5, "5" = 6, "6" = 7, "7" = 8, "8" = 9, "9" = 2}     # this font: fill 3..9, outline 2

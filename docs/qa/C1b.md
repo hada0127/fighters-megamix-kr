@@ -1,5 +1,8 @@
 # C1b — pause command list in Korean, with inputs (2026-12-23)
 
+> **Changed (2026-12-24, D1):** the code no longer sits at `0x060369A0`. A resident part of 200 bytes is at `0x060063D0`,
+> the rest is loaded with the lists into LWRAM `0x00234000`; see `docs/qa/D1.md`.
+
 Any fight: START, then A opens the list of the player who paused. LEFT/RIGHT (or UP/DOWN) turn pages, START or A closes.
 Every move shows Korean name, input icons and condition on an opaque dark panel with a header (character, page) and a
 one-line key guide; 11 lines per page.

@@ -1,31 +1,41 @@
-# Code caves for SH-2 patches (owner: task A2; see docs/qa/A2.md for evidence).
+# Places in 1ST_READ.DAT for SH-2 patches, and places no patch may touch (docs/qa/D1.md).
 # offset = file offset in 1ST_READ.DAT; SH-2 address = 0x06004000 + offset.
-# Feature tasks write only inside their own owner's ranges. Need more room -> ask the main session.
+# Feature tasks write only inside their own owner's ranges.
 #
-# All three ranges are inside the debug-menu code block 0x0603675E-0x06037588
-# ("BACKUP DEBUG / BOOK KEEP / HYPER MODE / ALL CLEAR CHARACTERS" menu). The only references
-# into that block from outside the debug menu are scene-table records 50/51
-# (0x060209BC -> 0x0603675E, 0x060209CC -> 0x0603685C). Entering that debug scene after the
-# patch would run patch code, not the menu: a feature task that wants it unreachable must
-# point those records elsewhere through its own Expected Write.
+# The caves lie in 0x0600638E-0x06006650 (706 bytes): a free-camera debug function that nothing in the game refers to.
+# Proof (docs/qa/D1.md): no pointer or branch into it from any file of the disc, and no fetch, read or write of it in
+# any mode on the instrumented core. The code that needs more room is loaded from the disc into LWRAM (tools/pausecmd).
 
 [[cave]]
 file = "1ST_READ.DAT"
-offset = 0x32760        # 0x06036760
-size = 0x40             # 64 B
+offset = 0x2390         # 0x06006390
+size = 0x40
 owner = "unlock"
-evidence = "docs/qa/A2.md#caves"
 
 [[cave]]
 file = "1ST_READ.DAT"
-offset = 0x327A0        # 0x060367A0
-size = 0x200            # 512 B
-owner = "hires"
-evidence = "docs/qa/A2.md#caves"
-
-[[cave]]
-file = "1ST_READ.DAT"
-offset = 0x329A0        # 0x060369A0
-size = 0xBE8            # 3048 B, ends at 0x06037588 (next scene's code)
+offset = 0x23D0         # 0x060063D0
+size = 0x140
 owner = "pausecmd"
-evidence = "docs/qa/A2.md#caves"
+
+[[cave]]
+file = "1ST_READ.DAT"
+offset = 0x2510         # 0x06006510
+size = 0x140
+owner = "hires"
+
+# build.py fails when a write touches one of these.
+[[protected]]
+file = "1ST_READ.DAT"
+offset = 0x3275E        # 0x0603675E-0x060371BC: code of the EXTRA OPTIONS menu and its pages (scenes 50 and 51)
+size = 0xA5E
+
+[[protected]]
+file = "1ST_READ.DAT"
+offset = 0x331CA        # 0x060371CA-0x06037588: the rest of it, behind the strings HOURS and TIMES
+size = 0x3BE
+
+[[protected]]
+file = "1ST_READ.DAT"
+offset = 0x1C9BC        # 0x060209BC-0x060209DC: records 50 and 51 of the scene table
+size = 0x20

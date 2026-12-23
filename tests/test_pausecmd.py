@@ -91,12 +91,14 @@ class Csv(unittest.TestCase):
 
 
 class Writes(unittest.TestCase):
-    def test_cave_fits_and_ends_with_the_table(self):
+    def test_code_fits_and_holds_the_tables(self):
         table = bytes(range(128))
-        code, labels = mkwrites.cave(table)
-        self.assertLessEqual(len(code), mkwrites.CAVE_SIZE)
-        self.assertEqual(code[-128:], table)
-        self.assertTrue({name for _, _, name in mkwrites.HOOKS} <= set(labels))
+        resident, body, labels = mkwrites.code(table, b'\x00\x01\x23\x45')
+        self.assertLessEqual(len(resident), mkwrites.CAVE_SIZE)
+        self.assertLessEqual(len(body), mkwrites.SECTOR)
+        self.assertEqual(body[-128:], table)
+        self.assertEqual(resident[labels['L_bodyblock'] - mkwrites.CAVE:][:4], b'\x00\x01\x23\x45')
+        self.assertTrue(all(mkwrites.CAVE <= labels[name] < mkwrites.CAVE + len(resident) for _, _, name in mkwrites.HOOKS))
 
     def test_place_never_overlaps(self):
         blocks = [bytes(n * 2048 - 5) for n in (3, 1, 2, 2)]

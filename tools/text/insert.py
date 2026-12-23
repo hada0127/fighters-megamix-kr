@@ -35,7 +35,8 @@ Options of a map = [insert] < [insert.block."<block_id>"] < [insert.map."<chunk>
            game places by their width)
   pitch    lines between two lines of one text (default body + 5)
   colours  {"<style index>" = map index} when the block's palette order differs from the style's; 0 = not drawn
-  tables   (of a block) {"<offset>" = entries} glyph tables of the game that use the same cels; they are kept
+  tables   (of a block) {"<offset>" = [entries, glyph width]} glyph tables of the game that use the same cels, taken as
+           a map with the glyphs below each other; they are kept unless a strings row names them
   drop     part of the Korean text that stays original artwork and is not painted
 Original fill = dots the erase step changed; the whole map when it held no text (a new text is placed by x and y).
 Outline dots outside the map are cut; fill dots outside it are an error."""
@@ -358,8 +359,8 @@ def changed_blocks(disc, screens):
                 sizes = data['insert'].get('block', {}).get(block_id, {}).get('tables', {})
                 if {str(o) for o in block.tables} != sizes.keys():
                     raise ValueError(f'{block_id}: glyph tables {sorted(block.tables)} are not the listed `tables`')
-                for offset, entries in sizes.items():
-                    block.add_table(disc.chunk(block.chunk), int(offset), entries)
+                for offset, (entries, width) in sizes.items():
+                    block.add_table(disc.chunk(block.chunk), int(offset), entries, width)
                 out.append((block, compose(block, rows, data['insert'])))
     return out
 

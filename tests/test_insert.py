@@ -122,7 +122,7 @@ class StoreTests(unittest.TestCase):
         block, _, chunk, o = fake_block(gz=False)
         table = struct.pack('>3H', 2, 0, 1)
         block.tables = {len(chunk): 0x18}
-        block.add_table(chunk + table, len(chunk), 3)
+        block.add_table(chunk + table, len(chunk), 3, 1)
         image = grid(4, 2, 3)
         cels, maps = insert.to_cells(block, {o[1]: (image, True), len(chunk): (block.image(len(chunk)), False)})
         cells = vdp2.decode_cells(cels, 4)
