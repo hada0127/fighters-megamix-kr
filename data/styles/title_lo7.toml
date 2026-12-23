@@ -1,0 +1,39 @@
+# Style spec "title_lo7" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "title_lo7"
+height = 1
+height_basis = "cap"
+xscale = 2
+stroke = [4, 1]
+slant = 0.0
+spacing = 2
+word_gap = 14
+fill_rows = [7]
+outline = 0
+outline_size = [2, 2]
+shadow = 0
+palettes = []
+palette_labels = ["OPTIONS"]
+measured_stroke = [1, 1]
+weight = 0.5
+font = "Galmuri14.bdf"
+body = 14
+
+[[block]]
+label = "OPTIONS"
+map = "G-342-86842:87220"
+rect = [130, 5, 230, 20]
+screen = [704, 224]
+cap_height = 1
+x_height = 1
+baseline = 2
+left = 8
+stroke = [1, 1]
+weight = 0.5
+slant = 0.0
+spacing = 2
+word_gap = 14
+fill_rows = [4]
+outline = 7
+outline_size = [2, 2]
+fill_pixels = 32

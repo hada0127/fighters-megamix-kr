@@ -18,3 +18,26 @@ blocks = [
   "F-exe-soundtest",
   "F-exe-bgmnames",
 ]
+
+# Layout of the Korean text (tools/text/insert.py).
+[insert]
+align = "left"
+[insert.block."G-342-76862"]
+align = "center"
+[insert.block."G-342-78484"]
+align = "center"
+[insert.block."G-342-79686"]
+align = "center"
+erase = "row"
+[insert.block."G-342-86842"]
+align = "center"
+x = 176
+erase = [[100, 5, 250, 20]]
+[insert.map."342:78322"]
+y = 1
+[insert.map."342:78376"]
+y = 1
+colours = {"2" = 5, "3" = 6}
+[insert.map."342:76348"]
+y = 1
+colours = {"2" = 8, "3" = 9}

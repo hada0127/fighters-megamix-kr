@@ -18,9 +18,15 @@ has an [insert] table; each non-`keep` row of text/strings/<screen>.csv with a m
             and the pointers and the size word of the descriptor follow; cels added to a VRAM bank of a
               screen must fit the free gap in patches/korean/vram_budget.toml
 
-[insert.map."<chunk>:<offset>"] options: erase, align (left|center|right, default center), x (left/centre/right dot by
-align), y (first body line), size ([w, h] cells, a new map size), pitch (lines between two lines of one text).
-[insert.map."<chunk>:<offset>".text."<source_text>"] overrides them for one text of a map that holds several.
+Options of a map = [insert] < [insert.block."<block_id>"] < [insert.map."<chunk>:<offset>"] <
+[insert.map."<chunk>:<offset>".text."<source_text>"] (one text of a map that holds several), later ones win:
+  erase    above
+  boxes    [[x0, y0, x1, y1], ...] places of the text in the map; it is erased (rows as above) and painted in each
+  align    left | center (default) | right, of the original fill
+  x, y     left/centre/right dot by align, first body line; dy moves the default y
+  size     [w, h] cells, a new map size
+  pitch    lines between two lines of one text (default body + 5)
+  colours  {"<style index>" = map index} when the block's palette order differs from the style's
 Original fill = dots the erase step changed. Outline dots outside the map are cut; fill dots outside it are an error."""
 import argparse
 import csv
@@ -114,14 +120,15 @@ def place(image, removed, row, opts):
     y0, y1 = min(y for _, y in removed), max(y for _, y in removed)
     align = opts.get('align', 'center')
     anchor = opts.get('x', {'left': x0, 'center': (x0 + x1 + 1) / 2, 'right': x1 + 1}[align])
-    top = opts.get('y', round((y0 + y1 + 1 - body - pitch * (len(lines) - 1)) / 2))
+    top = opts.get('y', round((y0 + y1 + 1 - body - pitch * (len(lines) - 1)) / 2) + opts.get('dy', 0))
+    colours = {int(k): v for k, v in opts.get('colours', {}).items()}
     for i, (dots, fill, _) in enumerate(parts):
         width = max(x for x, _ in fill) + 1
         left = round(anchor - {'left': 0, 'center': width / 2, 'right': width}[align])
         for (x, y), v in dots.items():
             px, py = x + left, y + top + i * pitch
             if 0 <= py < len(image) and 0 <= px < len(image[0]):
-                image[py][px] = v
+                image[py][px] = colours.get(v, v)
             elif (x, y) in fill:
                 raise ValueError(f'{where}: {row["ko"]!r} leaves the {len(image[0])}x{len(image)} map at {px},{py}')
 
@@ -133,8 +140,15 @@ def resized(image, size):
     return out + [[0] * w for _ in range(h - len(out))]
 
 
-def compose(block, rows, options):
-    """{map offset: (image, changed)} of every map of the block with its Korean rows painted."""
+def map_options(insert, block, offset):
+    """(options of a map, function from a source text to the options of that text)."""
+    own = insert.get('map', {}).get(f'{block.chunk}:{offset}', {})
+    opts = {**insert, **insert.get('block', {}).get(block.id, {}), **own}
+    return opts, lambda text: {**opts, **own.get('text', {}).get(text, {})}
+
+
+def compose(block, rows, insert):
+    """{map offset: (image, changed)} of every map of the block with its Korean rows painted (insert: [insert] table)."""
     by_map, out = {}, {}
     for row in rows:
         if row['style'] != 'keep' and row['ko'] != row['source_text']:
@@ -147,25 +161,19 @@ def compose(block, rows, options):
         if offset not in by_map:
             out[offset] = image, False
             continue
-        opts = options.get(f'{block.chunk}:{offset}', {})
-        how = opts.get('erase', 'clear')
+        opts, of_text = map_options(insert, block, offset)
+        boxes = [b for row in by_map[offset] for b in of_text(row['source_text']).get('boxes', [])]
+        how = boxes or opts.get('erase', 'clear')
         siblings = [block.image(o) for o in how['with']] if isinstance(how, dict) else ()
         new, removed = erase(image, how, siblings)
         if 'size' in opts:
             new = resized(new, opts['size'])
         for row in by_map[offset]:
-            own = {**opts, **opts.get('text', {}).get(row['source_text'], {})}
-            place(new, own_dots(removed, own), row, own)
+            own = of_text(row['source_text'])
+            for x0, y0, x1, y1 in own.get('boxes', [[0, 0, len(image[0]), len(image)]]):
+                place(new, {(x, y) for x, y in removed if x0 <= x < x1 and y0 <= y < y1}, row, own)
         out[offset] = new, True
     return out
-
-
-def own_dots(removed, opts):
-    """The removed dots inside the text's own `box` (all without one)."""
-    if 'box' not in opts:
-        return removed
-    x0, y0, x1, y1 = opts['box']
-    return {(x, y) for x, y in removed if x0 <= x < x1 and y0 <= y < y1}
 
 
 def to_cells(block, images):
@@ -331,7 +339,7 @@ def changed_blocks(disc, screens):
         for block_id, rows in by_block.items():
             if any(r['ko'] != r['source_text'] for r in rows):
                 block = disc.block(block_id, sources[block_id])
-                out.append((block, compose(block, rows, data['insert'].get('map', {}))))
+                out.append((block, compose(block, rows, data['insert'])))
     return out
 
 

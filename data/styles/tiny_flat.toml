@@ -1,0 +1,37 @@
+# Style spec "tiny_flat" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "tiny_flat"
+height = 5
+height_basis = "cap"
+xscale = 2
+stroke = [2, 1]
+slant = 0.0
+spacing = 3
+fill_rows = [2, 2, 2, 2, 2]
+outline = 3
+outline_size = [1, 1]
+shadow = 0
+palettes = []
+palette_labels = ["PLAYER 1"]
+measured_stroke = [3, 1]
+weight = 1.57
+font = "Galmuri7.bdf"
+body = 7
+
+[[block]]
+label = "PLAYER 1"
+map = "G-342-77958:78322"
+rect = [0, 0, 80, 8]
+screen = [704, 224]
+cap_height = 5
+x_height = 5
+baseline = 6
+left = 0
+stroke = [3, 1]
+weight = 1.57
+slant = 0.0
+spacing = 3
+fill_rows = [2, 2, 2, 2, 2]
+outline = 3
+outline_size = [1, 1]
+fill_pixels = 180

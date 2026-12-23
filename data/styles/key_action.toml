@@ -1,0 +1,36 @@
+# Style spec "key_action" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "key_action"
+height = 10
+height_basis = "cap"
+xscale = 1
+stroke = [2, 1]
+slant = 0.0
+spacing = 1
+fill_rows = [15, 15, 15, 15, 15, 15, 15, 15, 15, 15]
+outline = 2
+outline_size = [1, 1]
+palettes = []
+palette_labels = ["ESCAPE"]
+measured_stroke = [2, 2]
+weight = 1.78
+font = "Galmuri11-Bold.bdf"
+body = 11
+
+[[block]]
+label = "ESCAPE"
+map = "G-342-90962:95434"
+rect = [0, 0, 48, 12]
+screen = [352, 224]
+cap_height = 10
+x_height = 10
+baseline = 10
+left = 5
+stroke = [2, 2]
+weight = 1.78
+slant = 0.0
+spacing = 1
+fill_rows = [15, 15, 15, 15, 15, 15, 15, 15, 15, 15]
+outline = 2
+outline_size = [1, 1]
+fill_pixels = 246

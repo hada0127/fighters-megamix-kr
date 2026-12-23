@@ -41,6 +41,11 @@ def galmuri(rows, stem):
 
 # families measured on a map of a catalog block: (screen, height basis, background, [(block, map, rect, label)])
 MAP_FAMILIES = {
+    'title_lo': ('704x224', 'cap', [9], [('G-342-79686', 82238, (160, 5, 300, 20), 'OPTIONS')]),
+    'title_lo7': ('704x224', 'cap', [15], [('G-342-86842', 87220, (130, 5, 230, 20), 'OPTIONS')]),
+    'tiny_flat': ('704x224', 'cap', [], [('G-342-77958', 78322, (0, 0, 80, 8), 'PLAYER 1')]),
+    'tiny_grad': ('352x224', 'cap', [], [('G-342-87672', 89958, (0, 0, 160, 8), 'PRESS START WHEN DONE')]),
+    'key_action': ('352x224', 'cap', [], [('G-342-90962', 95434, (0, 0, 48, 12), 'ESCAPE')]),
     'mode_item_small': ('704x448', 'x', SWOOSH, [('G-341-9124', 15738, (24, 8, 144, 36), 'Records')]),
 }
 
@@ -50,6 +55,14 @@ FIXED = {
     'mode_item_small': {'font': 'Galmuri14.bdf', 'body': 24, 'stroke': [4, 2]},
     'records_item': {**galmuri(11, 3), 'spacing': 2, 'word_gap': 10}, 'heading_box': galmuri(11, 3), 'heading_italic': galmuri(11, 4),
     'options_item': galmuri(11, 2),
+    # flat letters: the horizontal antialiasing of the original (its other fill indices) is not copied
+    'title_lo': {'font': 'Galmuri14.bdf', 'body': 14, 'stroke': [4, 1], 'fill_rows': [2], 'outline': 0, 'shadow': 0},
+    'title_lo7': {'font': 'Galmuri14.bdf', 'body': 14, 'stroke': [4, 1], 'fill_rows': [7], 'outline': 0, 'shadow': 0},
+    # one-row maps: 7 dots is the only Hangul height that fits; the outline above and below is cut
+    'tiny_flat': {'font': 'Galmuri7.bdf', 'body': 7, 'xscale': 2, 'stroke': [2, 1], 'shadow': 0},
+    'tiny_grad': {'font': 'Galmuri7.bdf', 'body': 7, 'xscale': 1, 'stroke': [1, 1], 'fill_rows': [1, 1, 2, 2, 3, 3, 4], 'shadow': 0,
+                  'word_gap': 5},
+    'key_action': {'font': 'Galmuri11-Bold.bdf', 'body': 11, 'xscale': 1, 'stroke': [2, 1]},
 }
 
 
