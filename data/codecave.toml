@@ -27,8 +27,13 @@ owner = "hires"
 # build.py fails when a write touches one of these.
 [[protected]]
 file = "1ST_READ.DAT"
-offset = 0x3275E        # 0x0603675E-0x06037588: code of the EXTRA OPTIONS menu and its pages (scenes 50 and 51)
-size = 0xE2A
+offset = 0x3275E        # 0x0603675E-0x060371BC: code of the EXTRA OPTIONS menu and its pages (scenes 50 and 51)
+size = 0xA5E
+
+[[protected]]
+file = "1ST_READ.DAT"
+offset = 0x331CA        # 0x060371CA-0x06037588: the rest of it, behind the strings HOURS and TIMES
+size = 0x3BE
 
 [[protected]]
 file = "1ST_READ.DAT"

@@ -1,7 +1,7 @@
 screen = "options"
 runtime = "observed"
 states = ["u_opt/s000400", "u_1popt/s000300", "tmopt/s000300"]
-note = "EXTRA OPTIONS page not reached"
+note = ""
 blocks = [
   "G-342-76862",
   "G-342-77958",
@@ -17,6 +17,7 @@ blocks = [
   "G-342-86842",
   "F-exe-soundtest",
   "F-exe-bgmnames",
+  "F-exe-extra",
 ]
 
 # Layout of the Korean text (tools/text/insert.py).
@@ -42,13 +43,14 @@ colours = {"2" = 5, "3" = 6}
 y = 1
 colours = {"2" = 8, "3" = 9}
 
-# Sound test and stage names, drawn letter by letter with 1x2 cells per character (2x horizontal zoom).
+# Sound test, stage names and the EXTRA OPTIONS menu with its pages, drawn letter by letter with 1x2 cells per character (2x horizontal zoom).
 [insert.font."G-342-85850"]
 glyphs = 64
 cell = [1, 2]
 base = 0x20
-rows = ["F-exe-soundtest", "F-exe-bgmnames"]
-strings = [[0x06035570, 0x06035577], [0x0603D8F8, 0x0603DCF0], [0x06045A60, 0x06045C64]]
+rows = ["F-exe-soundtest", "F-exe-bgmnames", "F-exe-extra"]
+strings = [[0x06035570, 0x06035577], [0x0603D8F8, 0x0603DCF0], [0x06045A60, 0x06045C64],
+           [0x06036238, 0x0603675E], [0x060371BC, 0x060371CA]]
 style = "system_glyph"
 zoom = 2
 align = "left"
