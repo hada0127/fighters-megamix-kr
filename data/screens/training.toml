@@ -1,0 +1,11 @@
+screen = "training"
+runtime = "partial"
+states = ["u_train/s001400", "u_tmoves/s000600"]
+note = "damage scale and hidden-character message not shown"
+blocks = [
+  "G-347-2232",
+  "G-347-98",
+  "G-347-4298",
+  "G-347-17278",
+  "G-347-23344",
+]

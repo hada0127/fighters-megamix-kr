@@ -1,0 +1,7 @@
+screen = "extra_options"
+runtime = "blocked"
+states = []
+note = "menu not shown on unlock build"
+blocks = [
+  "F-exe-extra",
+]

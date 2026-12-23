@@ -1,0 +1,10 @@
+screen = "name_entry"
+runtime = "observed"
+states = ["nm/s001200"]
+note = ""
+blocks = [
+  "G-349-0",
+  "G-349-3612",
+  "G-349-14686",
+  "G-349-18144",
+]

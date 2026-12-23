@@ -1,0 +1,7 @@
+screen = "boot"
+runtime = "observed"
+states = ["lose/*"]
+note = ""
+blocks = [
+  "X-sega-logo",
+]

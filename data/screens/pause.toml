@@ -1,0 +1,8 @@
+screen = "pause"
+runtime = "observed"
+states = ["u_pause/s000200"]
+note = ""
+blocks = [
+  "G-340-59114",
+  "F-hud-pause",
+]

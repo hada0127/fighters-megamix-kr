@@ -1,0 +1,10 @@
+screen = "course_select"
+runtime = "observed"
+states = ["u_course/s000500"]
+note = ""
+blocks = [
+  "G-342-65552",
+  "G-342-66174",
+  "G-342-67346",
+  "G-342-67886",
+]

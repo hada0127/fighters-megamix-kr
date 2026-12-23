@@ -1,0 +1,9 @@
+screen = "fight"
+runtime = "observed"
+states = ["aw/*"]
+note = ""
+blocks = [
+  "X-stage-art",
+  "X-voice-calls",
+  "N-raw348",
+]

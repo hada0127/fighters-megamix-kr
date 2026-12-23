@@ -1,0 +1,12 @@
+screen = "survival_result"
+runtime = "observed"
+states = ["svl/s004000"]
+note = ""
+blocks = [
+  "G-340-107596",
+  "G-340-108310",
+  "G-340-107038",
+  "G-340-105592",
+  "G-340-106256",
+  "F-records-rows",
+]

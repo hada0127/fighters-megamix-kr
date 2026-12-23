@@ -1,0 +1,7 @@
+screen = "attract"
+runtime = "observed"
+states = ["idle/*"]
+note = ""
+blocks = [
+  "X-fmv-intro",
+]

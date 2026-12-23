@@ -1,0 +1,8 @@
+screen = "continue"
+runtime = "observed"
+states = ["lose3/s000720"]
+note = ""
+blocks = [
+  "G-340-22552",
+  "G-340-28046",
+]

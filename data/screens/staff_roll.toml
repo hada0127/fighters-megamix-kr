@@ -1,0 +1,17 @@
+screen = "staff_roll"
+runtime = "partial"
+states = ["end2/s000450", "end2/s000520"]
+note = "only first page seen; after f750 the run froze (autowin pokes earlier in this save chain); pages 2-11 static only"
+blocks = [
+  "G-351-0",
+  "G-351-972",
+  "G-351-3688",
+  "G-351-11904",
+  "G-351-13968",
+  "G-351-17748",
+  "G-351-20384",
+  "G-351-24276",
+  "G-351-27560",
+  "G-351-31336",
+  "G-351-34212",
+]

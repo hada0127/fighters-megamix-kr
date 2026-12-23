@@ -1,0 +1,10 @@
+screen = "title"
+runtime = "observed"
+states = ["base/s001200", "(original", "disc)"]
+note = "attract FMV after idle: idle/f001400-f005000"
+blocks = [
+  "G-341-52780",
+  "G-341-17720",
+  "G-341-54002",
+  "G-341-55336",
+]

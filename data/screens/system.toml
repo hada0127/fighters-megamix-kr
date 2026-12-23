@@ -1,0 +1,10 @@
+screen = "system"
+runtime = "observed"
+states = ["u_base/s001800"]
+note = "controller-unsupported message not triggered"
+blocks = [
+  "G-341-0",
+  "G-341-6178",
+  "G-342-73266",
+  "N-raw352",
+]
