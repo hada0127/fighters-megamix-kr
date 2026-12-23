@@ -10,3 +10,27 @@ blocks = [
   "G-340-106256",
   "F-records-rows",
 ]
+
+# Layout of the Korean text (tools/text/insert.py).
+[insert]
+align = "center"
+
+[insert.map."340:106886"]       # RESULT
+y = 5
+
+[insert.map."340:106104"]       # BEST RECORD !!: fill 2, outline 3
+y = 1
+colours = {"1" = 2, "2" = 2, "4" = 2, "6" = 2, "8" = 2, "11" = 2, "13" = 2, "14" = 3}
+
+[insert.block."G-340-107038"]   # FIGHTER, TIME LIMIT: fill 1, outline 2
+align = "left"
+y = 3
+colours = {"3" = 2}
+
+# The fighter's name uses the strings of the character select, so it needs that screen's extended font: the descriptor of
+# the English font 340:108310 gets the cels and table of 342:4714 (chunk 342 is resident here). Palette 340:108276:
+# dot values 2..14 run through the five greens of the original letters, 15 is their outline.
+[insert.share."G-340-108310"]
+font = "G-342-4714"
+palette_offset = 108278
+palette = [0x604B, 0x4041, 0x77F9, 0x73F7, 0x6FF5, 0x6BF3, 0x67F1, 0x63CF, 0x5FCD, 0x5BCB, 0x5BC9, 0x57C7, 0x53C5, 0x4FA3, 0x4BA1, 0x4041]

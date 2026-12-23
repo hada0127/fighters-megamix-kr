@@ -1,0 +1,13 @@
+# Style spec "end_mark", written by hand: END at the end of the letter board of the name entry screen (349:18144).
+# Row gradient 1..8 and outline 9 are read from the original letters.
+family = "end_mark"
+height = 14
+xscale = 1
+stroke = [2, 1]
+slant = 0.0
+spacing = 1
+fill_rows = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8]
+outline = 9
+outline_size = [1, 1]
+font = "Galmuri14.bdf"
+body = 14

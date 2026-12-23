@@ -1,13 +1,13 @@
 block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
-G-342-4120,342:4594,RECORD,기록,draft,56,1,2,56x3,1,heading_box,
-G-349-18488,349:19482,3 min.,3분,draft,16,1,3,18x22,1,heading_italic,
-G-349-18488,349:19482,7 min.,7분,draft,16,1,3,18x22,1,heading_italic,
-G-349-18488,349:19482,15 min.,15분,draft,16,1,3,18x22,1,heading_italic,
+G-342-4120,342:4594,RECORD,기록,draft,56,1,2,56x3,1,title_lo,
+G-349-18488,349:19482,3 min.,3분,draft,16,1,3,18x22,1,result_lo,
+G-349-18488,349:19482,7 min.,7분,draft,16,1,3,18x22,1,result_lo,
+G-349-18488,349:19482,15 min.,15분,draft,16,1,3,18x22,1,result_lo,
 G-349-19840,font,A-Z . _,A-Z . _,draft,,,,,,keep,서바이벌 기록 이니셜
 G-349-27778,font,0-9,0-9,draft,,,,,,keep,서바이벌 기록 숫자
 G-349-31500,349:31908,WIN,승,draft,11,1,2,11x2,1,heading_italic,
 G-349-31500,349:31978,WINS,승,draft,11,1,2,11x2,1,heading_italic,
-G-349-32082,349:32252,by,사용,draft,7,1,2,4x2,1,records_item,LAYOUT: 4셀 -> 7셀. 왼쪽 빈칸으로 3셀 넓힘
+G-349-32082,349:32252,by,사용,draft,4,1,2,4x2,1,by_label,4셀 유지. Galmuri7 x2
 G-349-32336,349:36416,GRACE,그레이스,draft,12,1,2,12x2,1,records_item,
 G-349-32336,349:36486,BAHN,반,draft,10,1,2,10x2,1,records_item,
 G-349-32336,349:36556,RAXEL,락셀,draft,11,1,2,11x2,1,records_item,
@@ -51,14 +51,14 @@ G-349-45800,349:48416,H COURSE,H 코스,draft,17,1,2,17x2,1,records_item,
 G-349-45800,349:48488,I COURSE,I 코스,draft,17,1,2,17x2,1,records_item,
 G-349-48594,font,A-Z . _,A-Z . _,draft,,,,,,keep,1P 기록 이니셜
 G-349-53684,font,"0-9 ' ""","0-9 ' """,draft,,,,,,keep,1P 기록 시간
-G-341-87166,341:88160,3 min.,3분,draft,16,1,3,18x22,1,heading_italic,
-G-341-87166,341:88160,7 min.,7분,draft,16,1,3,18x22,1,heading_italic,
-G-341-87166,341:88160,15 min.,15분,draft,16,1,3,18x22,1,heading_italic,
+G-341-87166,341:88160,3 min.,3분,draft,16,1,3,18x22,1,result_lo,
+G-341-87166,341:88160,7 min.,7분,draft,16,1,3,18x22,1,result_lo,
+G-341-87166,341:88160,15 min.,15분,draft,16,1,3,18x22,1,result_lo,
 G-341-88518,font,A-Z . _,A-Z . _,draft,,,,,,keep,서바이벌 기록 이니셜
 G-341-96456,font,0-9,0-9,draft,,,,,,keep,서바이벌 기록 숫자
 G-341-100178,341:100586,WIN,승,draft,11,1,2,11x2,1,heading_italic,
 G-341-100178,341:100656,WINS,승,draft,11,1,2,11x2,1,heading_italic,
-G-341-100760,341:100930,by,사용,draft,7,1,2,4x2,1,records_item,LAYOUT: 4셀 -> 7셀. 왼쪽 빈칸으로 3셀 넓힘
+G-341-100760,341:100930,by,사용,draft,4,1,2,4x2,1,by_label,4셀 유지. Galmuri7 x2
 G-341-101014,341:105094,GRACE,그레이스,draft,12,1,2,12x2,1,records_item,
 G-341-101014,341:105164,BAHN,반,draft,10,1,2,10x2,1,records_item,
 G-341-101014,341:105234,RAXEL,락셀,draft,11,1,2,11x2,1,records_item,
@@ -102,11 +102,11 @@ G-341-114478,341:117094,H COURSE,H 코스,draft,17,1,2,17x2,1,records_item,
 G-341-114478,341:117166,I COURSE,I 코스,draft,17,1,2,17x2,1,records_item,
 G-341-117272,font,A-Z . _,A-Z . _,draft,,,,,,keep,1P 기록 이니셜
 G-341-122362,font,"0-9 ' ""","0-9 ' """,draft,,,,,,keep,1P 기록 시간
-G-349-55578,349:61402,SURVIVAL MODE RECORDS,서바이벌 모드 기록,draft,56,1,2,56x3,1,heading_box,
-G-349-55578,349:61742,1P MODE RECORDS,1P 모드 기록,draft,56,1,2,56x3,1,heading_box,
-G-341-74318,341:80590,RECORDS,기록,draft,56,1,2,56x3,1,heading_box,
-G-341-74318,341:80930,SURVIVAL MODE RECORDS,서바이벌 모드 기록,draft,56,1,2,56x3,1,heading_box,
-G-341-74318,341:81270,1P MODE RECORDS,1P 모드 기록,draft,56,1,2,56x3,1,heading_box,
+G-349-55578,349:61402,SURVIVAL MODE RECORDS,서바이벌 모드 기록,draft,56,1,2,56x3,1,title_lo,
+G-349-55578,349:61742,1P MODE RECORDS,1P 모드 기록,draft,56,1,2,56x3,1,title_lo,
+G-341-74318,341:80590,RECORDS,기록,draft,56,1,2,56x3,1,title_lo,
+G-341-74318,341:80930,SURVIVAL MODE RECORDS,서바이벌 모드 기록,draft,56,1,2,56x3,1,title_lo,
+G-341-74318,341:81270,1P MODE RECORDS,1P 모드 기록,draft,56,1,2,56x3,1,title_lo,
 G-341-81644,341:86380,SURVIVAL MODE RECORDS,서바이벌 모드 기록,draft,52,1,2,52x2,1,records_item,
 G-341-81644,341:86592,SURVIVAL MODE RECORDS,서바이벌 모드 기록,draft,52,1,2,52x2,1,records_item,
 G-341-81644,341:86804,1P MODE RECORDS,1P 모드 기록,draft,36,1,2,36x2,1,records_item,
