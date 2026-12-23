@@ -1,6 +1,6 @@
 block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
-G-340-59114,340:66186,A: command list (new text),A 기술표,draft,12,1,3,49x27,1,movename,원본에 없는 안내. pausecmd 가 A 로 여는 기술표; 상자 그림(68836 등 3줄 뒤)에 직접 그림
 G-340-59114,340:68836,Return to the game.,게임으로 돌아가기,draft,38,1,4,38x4,1,pause_line,
+G-340-59114,340:1,MOVES LIST,기술표 보기,draft,38,1,4,38x4,1,pause_line,원본에 없는 새 줄(data/screens/pause.toml insert.list). 고르면 pausecmd 가 기술표를 연다
 G-340-59114,340:69144,Exit to the select screen.,선택 화면으로 나가기,draft,38,1,4,38x4,1,pause_line,
 G-340-59114,340:69452,Exit to the title screen.,타이틀 화면으로 나가기,draft,38,1,4,38x4,1,pause_line,
 F-hud-pause,exe,1P PAUSE,1P 일시정지,draft,10,1,3,16x3,1,pause_word,341:0 글꼴의 A U S E 자리(24셀)에 음절을 그림. 1P/2P 는 원본

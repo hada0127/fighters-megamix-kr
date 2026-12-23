@@ -169,6 +169,36 @@ class StagedTests(unittest.TestCase):
                         Path(new, name).write_text('new ' + name)
             self.assertEqual(tree(out), {'b': b'old b'})
 
+    def test_folder_in_the_way_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d, 'out')
+            out.joinpath('b').mkdir(parents=True)
+            out.joinpath('b', 'mine').write_text('mine')
+            out.joinpath('a').write_text('old a')
+            had = tree(out)
+            with self.assertRaisesRegex(ValueError, 'is a folder'):
+                with ap.staged(out) as new:
+                    for name in 'ab':
+                        Path(new, name).write_text('new')
+            self.assertEqual(tree(out), had)
+
+    def test_failed_undo_keeps_the_earlier_files(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d, 'out')
+            out.mkdir()
+            out.joinpath('a').write_text('old a')
+            real = os.replace
+
+            def replace(a, b):
+                if Path(a).name == 'b' or Path(a).parent.name == 'old':
+                    raise OSError('disk')
+                real(a, b)
+            with mock.patch.object(ap.os, 'replace', replace), self.assertRaisesRegex(OSError, 'kept in ') as e:
+                with ap.staged(out) as new:
+                    for name in 'ab':
+                        Path(new, name).write_text('new')
+            self.assertEqual(Path(str(e.exception).split('kept in ')[1], 'a').read_text(), 'old a')
+
     def test_links_are_replaced_not_followed(self):
         with tempfile.TemporaryDirectory() as d:
             source, out = Path(d, 'source'), Path(d, 'out')
@@ -217,6 +247,19 @@ class ApplyTests(unittest.TestCase):
         self.refused('mismatch: .*cue')
         cue.unlink()
         self.refused('missing: .*cue')
+
+    def test_other_companion_names_are_refused(self):
+        victim, evil = self.disc.root / 'victim', self.disc.root / 'rom' / 'victim'
+        victim.write_text('mine')
+        evil.write_text('evil')
+        meta = self.disc.patch.with_suffix('.json')
+        good = json.loads(meta.read_text())
+        digest = ap.sha256(evil)
+        fewer = dict(list(good['companions'].items())[1:])
+        for companions in ({**good['companions'], '../victim': digest}, {**fewer, str(evil): digest}, fewer):
+            meta.write_text(json.dumps({**good, 'companions': companions}))
+            self.refused('does not list')
+        self.assertEqual((victim.read_text(), tree(self.disc.src)), ('mine', self.before))
 
     def test_failures_keep_the_earlier_result(self):
         copy = shutil.copyfile

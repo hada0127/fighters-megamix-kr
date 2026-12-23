@@ -94,6 +94,7 @@ SYS26,FIGHTING VIPERS,파이팅 바이퍼즈,system,draft,파이팅 바이퍼스
 SYS27,VIPERS,바이퍼즈,system,draft,바이퍼스,외래어 표기법(어말 [z] = 즈),
 SYS28,VIRTUA COP,버추어 캅,system,draft,버추어 콥,국내 통용 제목,
 SYS29,OK (move performed),성공,system,draft,,뜻 번역,트레이닝에서 기술을 맞게 넣었을 때 뜨는 OK. 메뉴의 OK(확인)와 다름
+SYS30,TRAINING OK COUNT,트레이닝 성공 횟수,system,draft,,뜻 번역,플레이 기록 둘째 쪽 제목. SYS29 의 OK(성공)
 STA01,STAGE,스테이지,stage,draft,,외래어 표기법,
 STA02,DESERT,사막,stage,draft,,뜻 번역,
 STA03,WILDERNESS,황야,stage,draft,,뜻 번역,

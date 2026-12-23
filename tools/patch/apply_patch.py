@@ -19,6 +19,7 @@ import sys
 import tempfile
 
 TRACK01 = 'Fighters Megamix (USA)/Fighters Megamix (USA) (Track 01).bin'
+COMPANIONS = {'Fighters Megamix (USA).cue', *(f'Fighters Megamix (USA) (Track {i:02}).bin' for i in range(2, 43))}
 
 
 def sha256(path):
@@ -40,35 +41,48 @@ def check_separate(src_dir, out):
         path = os.path.dirname(path)
 
 
+def install(new, old, out):
+    """Move every file of `new` into `out`, keeping what it replaces in `old`; undo everything on an error."""
+    names = sorted(os.listdir(new))
+    for name in names:
+        path = os.path.join(out, name)
+        if os.path.isdir(path) and not os.path.islink(path):
+            raise ValueError(f'{path} is a folder, not replaced')
+    try:
+        for name in names:
+            if os.path.lexists(os.path.join(out, name)):
+                os.replace(os.path.join(out, name), os.path.join(old, name))
+            os.replace(os.path.join(new, name), os.path.join(out, name))
+    except BaseException:
+        for name in names:
+            if os.path.lexists(os.path.join(old, name)):
+                os.replace(os.path.join(old, name), os.path.join(out, name))
+            elif not os.path.lexists(os.path.join(new, name)):
+                os.remove(os.path.join(out, name))
+        raise
+
+
 @contextlib.contextmanager
 def staged(out):
     """Temporary folder whose files move into `out` together when the block succeeds; a failure leaves `out` as it was.
-    A link in `out` is replaced, never written through."""
+    A link in `out` is replaced, never written through. If even the undo fails, the replaced files are kept."""
     created = not os.path.isdir(out)
     os.makedirs(out, exist_ok=True)
+    tmp = tempfile.mkdtemp(prefix='.tmp-', dir=out)
+    new, old = os.path.join(tmp, 'new'), os.path.join(tmp, 'old')
     try:
-        with tempfile.TemporaryDirectory(prefix='.tmp-', dir=out) as tmp:
-            new, old = os.path.join(tmp, 'new'), os.path.join(tmp, 'old')
-            os.mkdir(new)
-            os.mkdir(old)
-            yield new
-            names = sorted(os.listdir(new))
-            try:
-                for name in names:
-                    if os.path.lexists(os.path.join(out, name)):
-                        os.replace(os.path.join(out, name), os.path.join(old, name))
-                    os.replace(os.path.join(new, name), os.path.join(out, name))
-            except BaseException:
-                for name in names:
-                    if os.path.lexists(os.path.join(old, name)):
-                        os.replace(os.path.join(old, name), os.path.join(out, name))
-                    elif not os.path.lexists(os.path.join(new, name)):
-                        os.remove(os.path.join(out, name))
-                raise
-    except BaseException:
+        os.mkdir(new)
+        os.mkdir(old)
+        yield new
+        install(new, old, out)
+    except BaseException as e:
+        if os.path.isdir(old) and os.listdir(old):
+            raise OSError(f'{e}; could not put the earlier files back, they are kept in {old}') from e
+        shutil.rmtree(tmp)
         if created:
             os.rmdir(out)
         raise
+    shutil.rmtree(tmp)
 
 
 def check_source(src_dir, sums):
@@ -86,6 +100,8 @@ def apply_patch(rom, patch, out):
         raise ValueError('xdelta3 not found (install xdelta3)')
     with open(os.path.splitext(patch)[0] + '.json') as f:
         meta = json.load(f)
+    if set(meta['companions']) != COMPANIONS:
+        raise ValueError('the .json does not list the cue and tracks 02-42 of the disc')
     src = os.path.join(rom, TRACK01)
     src_dir, track = os.path.split(src)
     check_source(src_dir, {track: meta['source_sha256'], **meta['companions']})

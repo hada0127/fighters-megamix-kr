@@ -211,7 +211,10 @@ def build(rom, work, out, components, patches_dir=os.path.join(ROOT, 'patches'))
     new, ranges = plan_and_apply(writes, files)
     os.makedirs(files_dir, exist_ok=True)
     for name, data in files.items():
-        with open(os.path.join(files_dir, name), 'wb') as f:
+        path = os.path.join(files_dir, name)
+        if os.path.lexists(path):
+            os.remove(path)  # may be a link: never write through it
+        with open(path, 'xb') as f:
             f.write(new.get(name, data))
     with staged(disc) as stage:
         target = os.path.join(stage, os.path.basename(TRACK01))

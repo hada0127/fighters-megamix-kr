@@ -1,0 +1,76 @@
+; The pause box with four lines instead of three (docs/qa/D1.md, section 11): in place, no new memory.
+; Assembled by tools/text/pause_menu.py. The four line maps and their pointers come from data/screens/pause.toml.
+; Lines: 0 return to the game, 1 command list, 2 select screen, 3 title screen. Line 1 belongs to the pausecmd
+; component, which takes its confirm presses (tools/pausecmd/pausecmd.src); the handler only leaves the pause for it.
+
+.org 0x06042E80            ; pause menu handler 0x06042E28: last cursor position 2 -> 3
+mov #3,r1
+.org 0x06042E86
+mov #3,r1
+.org 0x06042EBE            ; after a confirm press: cursor 1 -> 2 = select screen (1 now returns to the game)
+cmp/eq #2,r0
+.org 0x06042EC8            ; cursor 2 -> 3 = title screen
+cmp/eq #3,r0
+
+.org 0x06033B7A            ; box: map row 14 -> 11, the box is 34 rows high instead of 27
+mov #11,r5
+.org 0x06033C6A            ; the same when it is cleared
+mov #11,r5
+
+.org 0x06033BC0
+lines:                     ; r4 = cursor: draw the lines, as the original did for three of them
+mov.l r8,@-r15
+mov.l r9,@-r15
+mov.l r10,@-r15
+sts.l pr,@-r15
+exts.b r4,r8
+mov #0,r9
+mov.l @L_maps,r10
+line:
+mov #26,r4                 ; map column
+mov r9,r5
+shll2 r5
+shll r5
+sub r9,r5
+add #16,r5                 ; map row 16, 23, 30, 37
+mov #2,r6                  ; NBG2
+mov.l @L_place,r0
+jsr @r0
+nop
+mov.l @L_normal,r1
+cmp/eq r8,r9
+bf colour
+mov.l @L_selected,r1
+colour:
+mov.w @r1,r6
+extu.w r6,r6
+mov.l @L_firstcel,r1
+mov.w @r1,r5
+extu.w r5,r5
+mov.l @r10+,r4
+mov.l @L_draw,r0
+jsr @r0
+nop
+add #1,r9
+mov r9,r0
+cmp/eq #4,r0
+bf line
+lds.l @r15+,pr
+mov.l @r15+,r10
+mov.l @r15+,r9
+mov.l @r15+,r8
+rts
+nop
+.align4
+L_maps:
+.long 0x06033C54           ; pointers of the four line maps (data/screens/pause.toml, insert.list)
+L_place:
+.long 0x06039CC0           ; map position (column, row, layer)
+L_normal:
+.long 0x06094A4E           ; colours of the other lines
+L_selected:
+.long 0x06094A36           ; colours of the line under the cursor
+L_firstcel:
+.long 0x06085FFE           ; VRAM character of the first pause cel
+L_draw:
+.long 0x06039DEA           ; draw a map (map, first cel, colours)

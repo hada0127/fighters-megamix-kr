@@ -2,6 +2,9 @@
 
 > **Changed (2026-12-24, D1):** the code no longer sits at `0x060369A0`. A resident part of 200 bytes is at `0x060063D0`,
 > the rest is loaded with the lists into LWRAM `0x00234000`; see `docs/qa/D1.md`.
+>
+> **Changed (2026-12-24):** the list opens from the second line of the pause box and START, A, B or C closes it; A no longer
+> opens it directly (`docs/qa/D1.md`, section 11).
 
 Any fight: START, then A opens the list of the player who paused. LEFT/RIGHT (or UP/DOWN) turn pages, START or A closes.
 Every move shows Korean name, input icons and condition on an opaque dark panel with a header (character, page) and a

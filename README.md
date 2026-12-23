@@ -12,17 +12,18 @@ Fighters Megamix (USA, Sega Saturn) 한글화·개조 프로젝트. 대상은 Re
 | 높은 해상도로 렌더링 | 이 패치에 없음. 해상도 배율이 있는 별도 에뮬레이터 코어로 해결한다 |
 | 해상도가 낮은 텍스처 재제작 | 보류 |
 
-아직 Release 는 없다. 지금은 아래 「빌드」로 직접 만들어야 한다.
+완성된 패치는 [Releases](https://github.com/hada0127/fighters-megamix-kr/releases) 에서 받는다. 적용 방법은 아래 「패치 적용」.
 
 ## 커맨드 리스트 조작
-대전 중 START 로 일시정지한 플레이어의 기술표가 열린다.
+대전 중 START 로 일시정지하고 메뉴 둘째 줄 「기술표 보기」를 고르면 일시정지한 플레이어의 기술표가 열린다. 닫으면 일시정지 메뉴로 돌아온다.
 
 | 동작 | 새턴 버튼 | RetroArch(RetroPad) 버튼 |
 |---|---|---|
 | 일시정지 | START | START |
-| 기술표 열기 | B | A |
+| 메뉴 줄 이동 | 방향키 상하 | 십자키 상하 |
+| 메뉴 결정(기술표 보기에서는 기술표 열기) | A 또는 C | B 또는 R |
 | 쪽 넘김 | 방향키 좌우 또는 상하 | 십자키 좌우 또는 상하 |
-| 기술표 닫기(일시정지는 유지) | B 또는 START | A 또는 START |
+| 기술표 닫기(일시정지는 유지) | A, B, C, START | B, A, R, START |
 
 코어의 기본 배치에서는 새턴 A·B·C 가 RetroPad B·A·R, 새턴 X·Y·Z 가 RetroPad Y·X·L 이다.
 
@@ -49,13 +50,13 @@ python3 -m venv .venv
 ```
 
 - 변경 0 빌드(결과 = 원본)로 도구를 확인하려면 출력 폴더를 따로 준다: `.venv/bin/python build.py --components --out out/empty`
-- `build.py`·`make_patch.py`·`apply_patch.py` 는 원본 폴더를 출력으로 받지 않는다. 결과는 끝까지 성공했을 때만 한꺼번에 바뀌고, 실패하면 앞서 만든 결과가 그대로 남는다.
+- `build.py`·`make_patch.py`·`apply_patch.py` 는 원본 폴더를 출력으로 받지 않는다. 결과는 끝까지 성공했을 때만 한꺼번에 바뀌고, 실패하면 앞서 만든 결과가 그대로 남는다. 되돌리기까지 실패하면 이전 파일을 지우지 않고 그 위치를 알려준다.
 - 모든 변경은 `patches/<구성요소>/writes.toml` 의 Expected Write(`writer, file, offset, expect_sha256, data`)로만 넣는다. 원본 대조 불일치·쓰기 겹침·등록 안 된 변경이 있으면 빌드가 실패한다.
 - `FMM:<chunk>:<stream offset>` 쓰기(압축 스트림 내용 교체)는 `data/fmm_pointers.csv`·`data/fmm_limits.toml` 이 있어야 한다. 없으면 빌드가 실패한다.
 - `make_patch.py` 는 자체 VCDIFF 인코더(`tools/patch/vcdiff.py`, 표준 `xdelta3` 로 적용)로 안 바뀐 바이트와 원본 어딘가에 있는 8바이트 이상 문자열을 모두 COPY 로 적는다. 완성된 패치를 `xdelta3` 로 다시 읽어, literal(ADD/RUN)이 등록된 쓰기 범위·그 섹터의 EDC/ECC 밖에 있거나 원본에 있는 8바이트 문자열을 담고 있거나 명령이 결과 전체를 덮지 않으면 실패한다.
 
 ## 패치 적용 (사용자)
-필요: Python 3.8+, `xdelta3`, Redump 기준 원본 디스크 43파일(`docs/INPUT.md`). Release 가 올라오면 다음 네 파일을 같은 폴더에 받는다.
+필요: Python 3.8+, `xdelta3`, Redump 기준 원본 디스크 43파일(`docs/INPUT.md`). [Releases](https://github.com/hada0127/fighters-megamix-kr/releases) 에서 다음 네 파일을 같은 폴더에 받는다.
 
 - `fighters-megamix-kr.xdelta`, `fighters-megamix-kr.json` (패치와 해시 목록, `out/patch/`)
 - `apply_patch.py` (`tools/patch/`)
@@ -66,3 +67,11 @@ python3 apply_patch.py --rom <"Fighters Megamix (USA)" 폴더를 담은 폴더> 
 ```
 
 적용 전에 원본 43파일의 sha256 을, 적용 후에 결과 Track 01 의 sha256 을 확인한다. 하나라도 없거나 다르면 실패하고, 결과 폴더에는 아무것도 더하지 않는다. 결과 폴더의 `Fighters Megamix (USA).cue` 를 RetroArch Beetle Saturn 으로 연다.
+
+패치 파일은 표준 xdelta(VCDIFF) 형식이라 Track 01 에만 직접 적용해도 된다. 나온 파일로 원본의 Track 01 을 바꾸고 cue 와 나머지 트랙은 그대로 쓴다.
+
+```sh
+xdelta3 -d -s "Fighters Megamix (USA) (Track 01).bin" fighters-megamix-kr.xdelta "Track 01 (KR).bin"
+```
+
+패치 전에 만든 상태저장(savestate)은 불러오지 않는다. 영어판의 메모리가 그대로 돌아온다. 게임 안 세이브는 그대로 쓸 수 있다.

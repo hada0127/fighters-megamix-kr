@@ -80,6 +80,8 @@ a new label image and a taller box, which is the Korean pause rendering work (T4
 
 **The A button is kept.**
 
+> **Changed (2026-12-24):** the box now has a 4th item and the button shortcut is gone; see `docs/qa/D1.md`, section 11.
+
 ## Evidence
 
 Tools: `.venv/bin/python tools/pausecmd/pcrun.py --disc out/disc/*.cue --scenario S --out D`, scenarios in

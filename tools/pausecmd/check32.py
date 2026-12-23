@@ -4,7 +4,7 @@
 usage: check32.py --disc CUE --files DIR --out DIR [--cells 0-31] [--jobs 2]
   --files  original 1ST_READ.DAT and FMM_DATA.DAT (the expected blocks are built from them, tools/pausecmd/lists.py)
 Per cell: 1P mode, cursor DOWN r / RIGHT c from Akira, confirm, START (tried at several frames until the game
-pauses), A opens the list, RIGHT once per page and once more, A closes. Checks: the open block is the fighter on
+pauses), DOWN and the confirm button open the list, RIGHT once per page and once more. Checks: the open block is the fighter on
 screen and equals the built one byte for byte in its LWRAM slot, the page count is the block's, RIGHT stops on the
 last page, and the screens of the first and last page equal a drawing made here from the block, dot for dot.
 Writes OUT/cell_NN/ (pcrun output) and OUT/summary.json; exit 1 if any cell fails."""
@@ -37,7 +37,7 @@ def scenario(cell, t, turns, vars_addr):
     nav += [[2750 + 16 * (r + i), 2754 + 16 * (r + i), 7] for i in range(c)]
     pages = [[t + FIRST + 2 + STEP * i, t + FIRST + 6 + STEP * i, 7] for i in range(turns)]
     end = t + FIRST + STEP * turns + 2
-    return {'end': end, 'presses': MENU + nav + [[t, t + 12, 3], [t + 60, t + 64, 8]] + pages,
+    return {'end': end, 'presses': MENU + nav + [[t, t + 12, 3], [t + 40, t + 44, 5], [t + 60, t + 64, 0]] + pages,
             'shots': {str(t + FIRST): None, str(end): None},
             'peek': {str(end): [[vars_addr, 16], [CHARS, 2], [PAUSER, 1], [SEL, 1], [SLOT, 0x4000]]}}
 

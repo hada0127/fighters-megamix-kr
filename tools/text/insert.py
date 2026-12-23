@@ -25,6 +25,9 @@ of the {descriptor, bank} pairs in the same order, `count` = entries.
 [insert.share."<block_id>"] draws an English font's texts with an extended one: `font` = block id of that font (the game
 reads the same strings for both), `palette` = 16 new colours at `palette_offset` of the English font's chunk.
 
+[insert.list."<block_id>"] gives maps another pointer list in the executable: `at` = its address, `maps` = map numbers in
+order. A number that is no map of the block is a new map, a copy of the one before it, for a strings row to change.
+
 Options of a map = [insert] < [insert.block."<block_id>"] < [insert.map."<chunk>:<offset>"] <
 [insert.map."<chunk>:<offset>".text."<source_text>"] (one text of a map that holds several), later ones win:
   erase    above
@@ -32,7 +35,7 @@ Options of a map = [insert] < [insert.block."<block_id>"] < [insert.map."<chunk>
   align    left | center (default) | right, of the original fill
   x, y     left/centre/right dot by align, first body line; dy moves the default y
   size     [w, h] cells, a new map size; "fit" = as wide as the text needs, which is then centred (name plates that the
-           game places by their width)
+           game places by their width); a map without a strings row is repeated to the new size
   pitch    lines between two lines of one text (default body + 5)
   colours  {"<style index>" = map index} when the block's palette order differs from the style's; 0 = not drawn
   tables   (of a block) {"<offset>" = [entries, glyph width]} glyph tables of the game that use the same cels, taken as
@@ -154,6 +157,11 @@ def resized(image, size):
     return out + [[0] * w for _ in range(h - len(out))]
 
 
+def repeated(image, size):
+    """The image repeated to size [w, h] cells."""
+    return [[image[y % len(image)][x % len(image[0])] for x in range(size[0] * CELL)] for y in range(size[1] * CELL)]
+
+
 def fitted(row, opts, height):
     """The options with size "fit" worked out for the text of a strings row."""
     if opts.get('size') != 'fit':
@@ -182,7 +190,8 @@ def compose(block, rows, insert):
     for offset in block.maps:
         image = block.image(offset)
         if offset not in by_map:
-            out[offset] = image, False
+            size = insert.get('map', {}).get(f'{block.chunk}:{offset}', {}).get('size')
+            out[offset] = (repeated(image, size), True) if size else (image, False)
             continue
         opts, of_text = map_options(insert, block, offset)
         boxes = [b for row in by_map[offset] for b in of_text(row['source_text']).get('boxes', [])]
@@ -307,9 +316,9 @@ def store(disc, chunk_id, work):
     for item in items:
         data = item.bytes_of(chunk)
         new[item.new_offset:item.new_offset + len(data)] = data
-        if item.new_offset != item.old.offset:
-            old = disc.exe[item.pointer:item.pointer + 4]
-            out.append(direct_write(EXE, item.pointer, old, (base + item.new_offset).to_bytes(4, 'big')))
+        old, address = disc.exe[item.pointer:item.pointer + 4], (base + item.new_offset).to_bytes(4, 'big')
+        if address != old:
+            out.append(direct_write(EXE, item.pointer, old, address))
     file, lo = (EXE, 0) if chunk_id == 'exe' else ('FMM_DATA.DAT', disc.spans[chunk_id][0])
     out += [direct_write(file, lo + s, chunk[s:e], bytes(new[s:e])) for s, e in runs if chunk[s:e] != new[s:e]]
     return out, spare
@@ -361,6 +370,8 @@ def changed_blocks(disc, screens):
                     raise ValueError(f'{block_id}: glyph tables {sorted(block.tables)} are not the listed `tables`')
                 for offset, (entries, width) in sizes.items():
                     block.add_table(disc.chunk(block.chunk), int(offset), entries, width)
+                if block_id in data['insert'].get('list', {}):
+                    block.move_list(**data['insert']['list'][block_id])
                 out.append((block, compose(block, rows, data['insert'])))
     return out
 

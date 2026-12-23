@@ -1,4 +1,6 @@
 ; C1b (plan 3.3 C1): the normal pause shows the command list (name, input, condition) of the player who paused.
+; It is line 1 of the four-line pause box that the korean component draws (tools/text/pause_menu.src). Without that
+; component the box keeps its three lines and nothing opens the list.
 ; tools/pausecmd/mkwrites.py assembles this file at build time (sh2enc.py, checked instruction by instruction by
 ; tools/asm/sh2asm.py with capstone), fills in the block table and adds the list blocks.
 ; Hooks (literal redirects only):
@@ -183,9 +185,41 @@ cmp/eq #1,r0
 bt is_open
 cmp/eq #2,r0
 bt is_closing
-mov.w @W_trig,r1
+mov.w @W_confirm,r1
 tst r1,r2
 bt orig
+mov.l @L_lastline,r1
+mov.b @r1,r0
+cmp/eq #3,r0
+bf orig                    ; box with three lines
+mov.l @L_cursor,r1
+mov.b @r1,r4
+mov r4,r0
+mov.w @W_up,r6             ; the handler moves the cursor before it looks at the confirm buttons
+tst r6,r2
+bt pb_down
+add #-1,r0
+pb_down:
+mov.w @W_down,r6
+tst r6,r2
+bt pb_line
+add #1,r0
+pb_line:
+cmp/eq #1,r0
+bf orig                    ; another line
+cmp/eq r0,r4
+bt pb_open
+mov.b r0,@r1               ; moved here by this press: show it, the list gives the box back as it is now
+sts.l pr,@-r15
+mov.l r3,@-r15
+mov.l r5,@-r15
+mov.l @L_drawbox,r0
+jsr @r0
+mov #1,r4
+mov.l @r15+,r5
+mov.l @r15+,r3
+lds.l @r15+,pr
+pb_open:
 bra open                   ; PR untouched: open returns to the pause frame
 nop
 orig:
@@ -205,7 +239,7 @@ cmp/gt r5,r0
 bt io_slice                ; glyphs first, the pad is read when they are all there
 mov.w @W_shut,r1
 tst r1,r2
-bf io_close                ; A or START closes the list (start_gate keeps the game paused)
+bf io_close                ; A, B, C or START closes the list (start_gate keeps the game paused)
 mov.b @(5,r3),r0
 mov r0,r4                  ; page
 mov.w @W_prev,r1
@@ -250,10 +284,14 @@ lds.l @r15+,pr
 rts
 nop
 
-W_trig:
-.word 0x0100               ; libretro A (Saturn B): open the list
+W_confirm:
+.word 0x0600               ; A or C, the confirm buttons of the handler (0x06042F0E)
+W_up:
+.word 0x1000
+W_down:
+.word 0x2000
 W_shut:
-.word 0x0900               ; A or START: close it
+.word 0x0F00               ; START, A, B or C: close the list
 W_prev:
 .word 0x5000               ; up, left
 W_next:
@@ -275,6 +313,12 @@ L_newpad:
 .long 0x06094914
 L_orig1:
 .long 0x06042E28
+L_lastline:
+.long 0x06042E81           ; operand of the handler's last cursor position: 2, or 3 with the four-line box
+L_cursor:
+.long 0x06095C64
+L_drawbox:
+.long 0x06033BC0           ; draws the lines (r4 = cursor)
 
 open:                      ; r3 = vars, r5 = player who paused
 mov.l @L_chars,r2

@@ -80,6 +80,14 @@ class Block:
         self.map_pointers[offset] = self.tables[offset]
         self.maps[offset] = Stream(chunk_data, offset, entries * 2)
 
+    def move_list(self, at, maps):
+        """The game reads `maps` from a new pointer list at address `at` in the executable. A number that is no
+        map of the block names a new one: a copy of the map before it."""
+        for i, offset in enumerate(maps):
+            if offset not in self.maps:
+                self.maps[offset] = self.maps[maps[i - 1]]
+            self.map_pointers[offset] = at - EXE_BASE + 4 * i
+
     def map_cells(self, offset):
         """(w, h, [map entries])."""
         raw = self.maps[offset].raw
