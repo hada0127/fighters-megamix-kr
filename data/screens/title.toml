@@ -8,3 +8,15 @@ blocks = [
   "G-341-54002",
   "G-341-55336",
 ]
+
+# Layout of the Korean text (tools/text/insert.py). START keeps its own colours 1..6.
+[insert]
+align = "left"
+y = 1
+
+[insert.map."341:53776".text."START"]
+x = 62
+
+[insert.map."341:53776".text."PRESS BUTTON"]
+x = 124
+colours = {"1" = 7, "2" = 8, "3" = 9, "4" = 10, "5" = 11, "6" = 12}

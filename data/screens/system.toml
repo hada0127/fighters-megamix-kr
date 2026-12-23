@@ -8,3 +8,11 @@ blocks = [
   "G-342-73266",
   "N-raw352",
 ]
+
+# Layout of the Korean text (tools/text/insert.py): two lines on a dark plate (fill 1, outline 5 on 3).
+[insert]
+align = "center"
+erase = [[3, 1, 253, 30]]
+y = 3
+pitch = 14
+colours = {"2" = 5}
