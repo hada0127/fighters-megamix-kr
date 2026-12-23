@@ -1,0 +1,436 @@
+;; ; P3 PoC (plan 3.2 P3 5): the normal-mode pause shows 1P's move list (1P pause only).
+;; ; Source: tools/pausecmd/pausecmd.src -> tools/pausecmd/sh2enc.py -> this file, checked line by line by
+;; ; tools/asm/sh2asm.py (capstone); tools/pausecmd/mkwrites.py then writes writes.toml.
+;; ; Hooks (literal redirects only, see writes.toml):
+;; ;   0x060433E8: fight init's jsr @r0 at 0x0604336C (delay slot loads r4 = P1 char) -> load_hook
+;; ;   0x06042E24: pause frame's jsr @r1 at 0x06042DF2 (delay slot nop) -> pause_hook
+;; ;   0x06042E1C: pause frame's jsr @r1 at 0x06042DD6 (pause window close on unpause) -> close_hook
+;; ; Data (docs/qa/P3.md): move chunk = character table 0x06081CA8 + 28c + 14, loaded to LWRAM
+;; ; 0x00224000 by the game's own 0x0602EBB8 (as training does); name tiles/maps from the
+;; ; per-character record @(@(0x0608BED4 + 4c)); listed moves = flag bytes @(0x0608BFD4 + 8c).
+;; ; Scratch memory: LWRAM 0x00246000-0x00250C00 (dead during fights, P3 fill test).
+;; ; VDP2: name tiles to VRAM 0x17000 (char 0xB80, free in fights; saved and restored),
+;; ; NBG2 map rows 14-41 of planes A/B (pause box) edited in the game's map shadow 0x060B3000/
+;; ; 0x060B5000 (saved and restored), then copied to VRAM 0x40000/0x42000. Palette 5 of NBG2.
+.org 0x060369A0
+load_hook:                 ; r4-r7 = args of 0x0602E338 (r4 = P1 character index)
+sts.l pr,@-r15
+mov.l r4,@-r15
+mov.l @L_fightload,r0
+jsr @r0                    ; original fight asset load
+nop
+mov.l @r15+,r4
+mov.l @L_loaded,r1
+mov.b r4,@r1               ; whose list sits at 0x00224000
+mov.l @L_movechunk,r0
+jsr @r0                    ; 0x0602EBB8(r4): load move chunk to 0x00224000 if the character has one
+nop
+lds.l @r15+,pr
+rts
+nop
+
+pause_hook:                ; called every paused frame instead of 0x06042E28
+mov.l @L_pauser,r1
+mov.b @r1,r0
+cmp/eq #1,r0
+bf orig                    ; PoC: only a pause started by 1P
+mov.l @L_newpad,r1
+mov.w @r1,r2               ; 1P newly pressed buttons
+mov.l @L_open,r3
+mov.b @r3,r0
+tst r0,r0
+bt closed
+sts.l pr,@-r15             ; list open: it owns the pad
+mov.w @W_trig,r1
+tst r1,r2
+bf do_close
+mov.w @W_up,r1
+tst r1,r2
+bf do_up
+mov.w @W_down,r1
+tst r1,r2
+bf do_down
+bra done
+nop
+do_close:
+bsr close
+nop
+bra done
+nop
+do_up:
+mov.l @L_top,r3
+mov.b @r3,r0
+tst r0,r0
+bt done
+add #-1,r0
+mov.b r0,@r3
+bsr draw
+nop
+bra done
+nop
+do_down:
+mov.l @L_more,r3
+mov.b @r3,r0
+tst r0,r0
+bt done
+mov.l @L_top,r3
+mov.b @r3,r0
+add #1,r0
+mov.b r0,@r3
+bsr draw
+nop
+done:
+lds.l @r15+,pr
+rts
+nop
+closed:
+mov.w @W_trig,r1
+tst r1,r2
+bt orig
+sts.l pr,@-r15
+bsr open
+nop
+lds.l @r15+,pr
+rts
+nop
+orig:
+mov.l @L_orig,r0
+jmp @r0                    ; original pause menu handler, PR untouched
+nop
+
+close_hook:                ; START left the pause while the list was shown: restore first
+mov.l @L_open,r1
+mov.b @r1,r0
+tst r0,r0
+bt close_orig
+sts.l pr,@-r15
+bsr close
+nop
+lds.l @r15+,pr
+close_orig:
+mov.l @L_closewin,r0
+jmp @r0                    ; original 0x06042F8C, PR untouched
+nop
+W_trig:
+.word 0x0100               ; libretro A (Saturn B): toggle the list
+W_up:
+.word 0x1000
+W_down:
+.word 0x2000
+
+open:
+sts.l pr,@-r15
+mov.l @L_p1char,r1
+mov.b @r1,r4
+extu.b r4,r4
+mov.l @L_loaded,r1
+mov.b @r1,r0
+extu.b r0,r0
+cmp/eq r4,r0
+bf open_ret                ; the loaded chunk is not this character's
+mov r4,r5
+shll2 r5
+mov.l @L_objtab,r1
+add r5,r1
+mov.l @r1,r1               ; per-character list object, 0 = no move list
+tst r1,r1
+bt open_ret
+mov.l @r1,r1               ; -> name record + 4
+mov.l @(4,r1),r6           ; name tile bytes
+mov.l @L_maxtiles,r0
+cmp/hi r0,r6
+bt open_ret                ; larger than the VRAM window (not needed for the PoC character)
+mov.l @(12,r1),r7          ; name tile source
+add #-4,r1
+mov.l @r1,r0               ; name map base (entry -1, adjusted at boot by 0x0603D688)
+mov.w @W_120,r2
+add r2,r0
+mov.l @L_vmaps,r2
+mov.l r0,@r2
+mov r4,r5
+shll2 r5
+shll r5
+mov.l @L_flagtab,r1
+add r5,r1
+mov.l @L_sel,r2
+mov.b @r2,r0
+tst r0,r0
+bt use0
+add #4,r1                  ; same selector as training's 0x0603C21C
+use0:
+mov.l @r1,r1
+mov.l @L_vflags,r2
+mov.l r1,@r2
+mov.l r6,@-r15
+mov.l r7,@-r15
+mov.l @L_vtiles,r4         ; save VRAM window
+mov.l @L_bk_tiles,r5
+mov.l @L_maxtiles,r6
+bsr copy4
+nop
+mov.l @L_mapA,r4           ; save pause box map rows, plane A
+mov.l @L_bk_mapA,r5
+mov.w @W_maprows,r6
+bsr copy4
+nop
+mov.l @L_mapB,r4           ; and plane B
+mov.l @L_bk_mapB,r5
+mov.w @W_maprows,r6
+bsr copy4
+nop
+mov.l @r15+,r4             ; upload name tiles
+mov.l @L_vtiles,r5
+mov.l @r15+,r6
+bsr copy4
+nop
+mov.l @L_top,r1
+mov #0,r0
+mov.b r0,@r1
+mov.l @L_open,r1
+mov #1,r0
+mov.b r0,@r1
+bsr draw
+nop
+open_ret:
+lds.l @r15+,pr
+rts
+nop
+
+close:
+sts.l pr,@-r15
+mov.l @L_bk_mapA,r4
+mov.l @L_mapA,r5
+mov.w @W_maprows,r6
+bsr copy4
+nop
+mov.l @L_bk_mapB,r4
+mov.l @L_mapB,r5
+mov.w @W_maprows,r6
+bsr copy4
+nop
+mov.l @L_bk_tiles,r4
+mov.l @L_vtiles,r5
+mov.l @L_maxtiles,r6
+bsr copy4
+nop
+bsr sync
+nop
+mov.l @L_open,r1
+mov #0,r0
+mov.b r0,@r1
+lds.l @r15+,pr
+rts
+nop
+
+draw:                      ; clear the pause box, then up to 8 names from ordinal 'top'
+sts.l pr,@-r15
+mov.l r8,@-r15
+mov.l r9,@-r15
+mov.l r10,@-r15
+mov.l r11,@-r15
+mov.l r12,@-r15
+mov.l @L_mapA,r1
+mov #28,r2
+clrrow:
+mov r1,r3
+add #38,r3                 ; plane A columns 19-63
+mov #45,r4
+mov #0,r0
+clra:
+mov.w r0,@r3
+dt r4
+bf/s clra
+add #2,r3
+mov.w @W_planeB,r5
+mov r1,r3
+add r5,r3
+mov.w r0,@r3               ; plane B columns 0-3 (screen 64-67)
+add #2,r3
+mov.w r0,@r3
+add #2,r3
+mov.w r0,@r3
+add #2,r3
+mov.w r0,@r3
+mov.w @W_128,r5
+add r5,r1
+dt r2
+bf clrrow
+mov.l @L_vflags,r1
+mov.l @r1,r8               ; listed-move flags (0xFF-terminated)
+mov.l @L_vmaps,r1
+mov.l @r1,r9               ; name map of move 0
+mov.l @L_top,r1
+mov.b @r1,r10
+extu.b r10,r10
+mov #0,r11
+mov.l @L_more,r1
+mov #0,r0
+mov.b r0,@r1
+mov.l @L_row15,r12
+nextk:
+mov.b @r8+,r0
+cmp/eq #-1,r0
+bt names_end
+tst r0,r0
+bt skipname                ; flag 0: not listed
+tst r10,r10
+bt drawit
+add #-1,r10
+bra skipname
+nop
+drawit:
+mov #8,r0
+cmp/eq r0,r11
+bt more_end
+mov r9,r4
+mov r12,r5
+bsr putname
+nop
+add #1,r11
+mov.w @W_384,r0
+add r0,r12
+skipname:
+mov.w @W_120,r0
+bra nextk
+add r0,r9
+more_end:
+mov.l @L_more,r1
+mov #1,r0
+mov.b r0,@r1
+names_end:
+bsr sync
+nop
+mov.l @r15+,r12
+mov.l @r15+,r11
+mov.l @r15+,r10
+mov.l @r15+,r9
+mov.l @r15+,r8
+lds.l @r15+,pr
+rts
+nop
+
+putname:                   ; r4 = 3x48 u16 name map, r5 = NBG2 map cell; 44 columns
+mov #3,r2
+pn_row:
+mov #44,r3
+mov r4,r6
+mov r5,r7
+pn_col:
+mov.w @r6+,r0
+mov.w @W_pnbase,r1
+add r1,r0
+mov.w r0,@r7
+dt r3
+bf/s pn_col
+add #2,r7
+add #96,r4
+mov.w @W_128,r1
+add r1,r5
+dt r2
+bf pn_row
+rts
+nop
+
+sync:                      ; copy the edited shadow rows of both planes to VRAM
+sts.l pr,@-r15
+mov.l @L_mapA,r4
+mov.l @L_vmapA,r5
+mov.w @W_maprows,r6
+bsr copy4
+nop
+mov.l @L_mapB,r4
+mov.l @L_vmapB,r5
+mov.w @W_maprows,r6
+bsr copy4
+nop
+lds.l @r15+,pr
+rts
+nop
+
+copy4:                     ; r4 src, r5 dst, r6 bytes (multiple of 4, > 0)
+mov.l @r4+,r0
+mov.l r0,@r5
+add #-4,r6
+cmp/pl r6
+bt/s copy4
+add #4,r5
+rts
+nop
+
+W_planeB:
+.word 0x2000               ; plane B shadow - plane A shadow
+W_120:
+.word 0x0120               ; one name map: 3 rows x 48 u16
+W_maprows:
+.word 0x0E00               ; 28 map rows x 128 bytes
+W_128:
+.word 0x0080
+W_384:
+.word 0x0180
+W_pnbase:
+.word 0x5B80               ; palette 5, character 0xB80 (VRAM 0x17000)
+.align4
+L_fightload:
+.long 0x0602E338
+L_movechunk:
+.long 0x0602EBB8
+L_pauser:
+.long 0x060E1007
+L_newpad:
+.long 0x06094914
+L_orig:
+.long 0x06042E28
+L_closewin:
+.long 0x06042F8C
+L_p1char:
+.long 0x060E103C
+L_objtab:
+.long 0x0608BED4
+L_maxtiles:
+.long 0x00009000
+L_flagtab:
+.long 0x0608BFD4
+L_sel:
+.long 0x0609FB5C
+L_vtiles:
+.long 0x25E17000
+L_bk_tiles:
+.long 0x00246000
+L_mapA:
+.long 0x060B3700
+L_bk_mapA:
+.long 0x0024F000
+L_mapB:
+.long 0x060B5700
+L_bk_mapB:
+.long 0x0024FE00
+L_row15:
+.long 0x060B37A8
+L_vmapA:
+.long 0x25E40700
+L_vmapB:
+.long 0x25E42700
+L_loaded:
+.long v_loaded
+L_open:
+.long v_open
+L_top:
+.long v_top
+L_more:
+.long v_more
+L_vmaps:
+.long v_maps
+L_vflags:
+.long v_flags
+v_maps:
+.long 0
+v_flags:
+.long 0
+v_loaded:
+.word 0xFF00               ; byte: character whose list was loaded, 0xFF = none
+v_open:
+.word 0x0000               ; byte: list shown
+v_top:
+.word 0x0000               ; byte: first listed ordinal on screen
+v_more:
+.word 0x0000               ; byte: more names below the last row
