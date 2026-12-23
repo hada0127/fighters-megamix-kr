@@ -1,9 +1,9 @@
 block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
 G-341-9124,341:14390,1P MODE,1P 모드,draft,23,1,6,23x6,1,mode_item,
 G-341-9124,341:14584,SURVIVAL MODE,서바이벌 모드,draft,39,1,6,39x6,1,mode_item,
-G-341-9124,341:14876,VS MODE,대전 모드,draft,24,1,6,24x6,1,mode_item,
+G-341-9124,341:14876,VS MODE,VS 모드,draft,24,1,6,24x6,1,mode_item,
 G-341-9124,341:15078,TEAM BATTLE MODE,팀 배틀 모드,draft,48,1,6,48x6,1,mode_item,
 G-341-9124,341:15432,TRAINING MODE,트레이닝 모드,draft,40,1,6,40x6,1,mode_item,
-G-341-9124,341:15738,Records,기록,draft,18,1,5,18x5,1,mode_item,
-G-341-9124,341:15890,Options,옵션,draft,17,1,5,17x5,1,mode_item,
+G-341-9124,341:15738,Records,기록,draft,18,1,5,18x5,1,mode_item_small,
+G-341-9124,341:15890,Options,옵션,draft,17,1,5,17x5,1,mode_item_small,
 G-341-16108,341:16594,MODE SELECT,모드 선택,draft,88,1,5,88x5,1,screen_title,

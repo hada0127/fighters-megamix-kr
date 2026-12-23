@@ -32,3 +32,137 @@ blocks = [
   "F-exe-names",
   "F-records-rows",
 ]
+
+# Layout of the Korean text (tools/text/insert.py). Chunk 341 = records menu, chunk 349 = the same screens after a record.
+[insert]
+align = "left"
+
+[insert.block."G-341-74318"]     # title bar
+align = "center"
+erase = "row"
+
+[insert.block."G-341-100178"]    # gradient 2..8, outline 9, shadow 10
+x = 2
+y = 3
+colours = {"1" = 2, "2" = 3, "4" = 4, "6" = 5, "8" = 6, "11" = 7, "13" = 8, "14" = 9}
+
+[insert.block."G-341-100760"]
+x = 1
+y = 6
+
+[insert.block."G-341-101014"]    # fighters: gradient 1..6, outline 7
+colours = {"6" = 5, "7" = 6, "8" = 7}
+
+[insert.map."341:88160"]     # the slanted minutes stay, "min." becomes one syllable
+x = 82
+colours = {"6" = 7, "7" = 8, "8" = 9}
+[insert.map."341:88160".text."3 min."]
+boxes = [[78, 23, 142, 42]]
+y = 23
+drop = "3"
+[insert.map."341:88160".text."7 min."]
+boxes = [[78, 79, 142, 98]]
+y = 79
+drop = "7"
+[insert.map."341:88160".text."15 min."]
+boxes = [[78, 135, 142, 154]]
+y = 135
+drop = "15"
+
+[insert.block."G-341-114478"]    # the course letter stays: gradient a..d, outline e
+y = 2
+colours = {"1" = 10, "2" = 10, "3" = 11, "4" = 11, "6" = 12, "7" = 13, "8" = 14}
+[insert.map."341:116590"]
+boxes = [[39, 3, 134, 14]]
+drop = "A "
+[insert.map."341:116662"]
+boxes = [[39, 3, 134, 14]]
+drop = "B "
+[insert.map."341:116734"]
+boxes = [[39, 3, 134, 14]]
+drop = "C "
+[insert.map."341:116806"]
+boxes = [[39, 3, 134, 14]]
+drop = "D "
+[insert.map."341:116878"]
+boxes = [[39, 3, 134, 14]]
+drop = "E "
+[insert.map."341:116950"]
+boxes = [[39, 3, 134, 14]]
+drop = "F "
+[insert.map."341:117022"]
+boxes = [[39, 3, 134, 14]]
+drop = "G "
+[insert.map."341:117094"]
+boxes = [[39, 3, 134, 14]]
+drop = "H "
+[insert.map."341:117166"]
+boxes = [[39, 3, 134, 14]]
+drop = "I "
+
+[insert.block."G-349-55578"]     # title bar
+align = "center"
+erase = "row"
+
+[insert.block."G-349-31500"]    # gradient 2..8, outline 9, shadow 10
+x = 2
+y = 3
+colours = {"1" = 2, "2" = 3, "4" = 4, "6" = 5, "8" = 6, "11" = 7, "13" = 8, "14" = 9}
+
+[insert.block."G-349-32082"]
+x = 1
+y = 6
+
+[insert.block."G-349-32336"]    # fighters: gradient 1..6, outline 7
+colours = {"6" = 5, "7" = 6, "8" = 7}
+
+[insert.map."349:19482"]     # the slanted minutes stay, "min." becomes one syllable
+x = 82
+colours = {"6" = 7, "7" = 8, "8" = 9}
+[insert.map."349:19482".text."3 min."]
+boxes = [[78, 23, 142, 42]]
+y = 23
+drop = "3"
+[insert.map."349:19482".text."7 min."]
+boxes = [[78, 79, 142, 98]]
+y = 79
+drop = "7"
+[insert.map."349:19482".text."15 min."]
+boxes = [[78, 135, 142, 154]]
+y = 135
+drop = "15"
+
+[insert.block."G-349-45800"]    # the course letter stays: gradient a..d, outline e
+y = 2
+colours = {"1" = 10, "2" = 10, "3" = 11, "4" = 11, "6" = 12, "7" = 13, "8" = 14}
+[insert.map."349:47912"]
+boxes = [[39, 3, 134, 14]]
+drop = "A "
+[insert.map."349:47984"]
+boxes = [[39, 3, 134, 14]]
+drop = "B "
+[insert.map."349:48056"]
+boxes = [[39, 3, 134, 14]]
+drop = "C "
+[insert.map."349:48128"]
+boxes = [[39, 3, 134, 14]]
+drop = "D "
+[insert.map."349:48200"]
+boxes = [[39, 3, 134, 14]]
+drop = "E "
+[insert.map."349:48272"]
+boxes = [[39, 3, 134, 14]]
+drop = "F "
+[insert.map."349:48344"]
+boxes = [[39, 3, 134, 14]]
+drop = "G "
+[insert.map."349:48416"]
+boxes = [[39, 3, 134, 14]]
+drop = "H "
+[insert.map."349:48488"]
+boxes = [[39, 3, 134, 14]]
+drop = "I "
+
+[insert.block."G-342-4120"]
+align = "center"
+erase = "row"

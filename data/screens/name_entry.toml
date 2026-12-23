@@ -8,3 +8,12 @@ blocks = [
   "G-349-14686",
   "G-349-18144",
 ]
+
+# Layout of the Korean text (tools/text/insert.py). The letter board and the entered initials stay English.
+[insert]
+align = "center"
+
+[insert.map."349:3328"]
+y = 1
+
+[insert.map."349:18432"]        # END: gradient 1..9, outline 9

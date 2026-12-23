@@ -1,0 +1,13 @@
+# Style spec "loading_line", written by hand: LOADING...PLEASE WAIT (1ST_READ.DAT:556440, 352x224). Fill 1, slanted.
+family = "loading_line"
+height = 14
+xscale = 1
+stroke = [1, 1]
+slant = 0.2
+spacing = 1
+word_gap = 5
+fill_rows = [1]
+outline = 0
+outline_size = [1, 1]
+font = "Galmuri14.bdf"
+body = 14

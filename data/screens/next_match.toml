@@ -5,3 +5,17 @@ note = ""
 blocks = [
   "G-340-76544",
 ]
+
+[insert]
+align = "left"
+
+[insert.map."340:80760"]        # the colons beside the words, the lines and VS stay
+erase = [[199, 40, 572, 84], [197, 84, 556, 90], [192, 90, 556, 126], [44, 316, 623, 345], [44, 345, 618, 402]]
+
+[insert.map."340:80760".text."NEXT"]
+x = 230
+y = 50
+
+[insert.map."340:80760".text."MATCH"]
+x = 190
+y = 326

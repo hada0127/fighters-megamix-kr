@@ -1,5 +1,5 @@
 block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
-G-342-2588,342:3082,VS MODE,대전 모드,draft,56,1,2,56x3,1,heading_box,
+G-342-2588,342:3082,VS MODE,VS 모드,draft,56,1,2,56x3,1,title_lo,
 G-342-56994,342:57744,WITH WALL,벽 있음,draft,17,1,2,17x2,1,records_item,
 G-342-56994,342:57828,RANDOM,랜덤,draft,14,1,2,14x2,1,records_item,
 G-342-56994,342:57906,WITHOUT WALL,벽 없음,draft,23,1,2,23x2,1,records_item,
@@ -12,9 +12,9 @@ G-342-59630,342:60316,CPU VS 2P,CPU VS 2P,draft,,,,,,keep,1P/2P/CPU/VS 표기 �
 G-342-60446,342:61304,GAME TYPE,게임 타입,draft,21,1,2,21x2,1,heading_box,
 G-342-60446,342:61402,STAGE TYPE,스테이지 타입,draft,21,1,2,21x2,1,heading_box,
 G-342-60446,342:61502,TIME LIMIT,제한 시간,draft,19,1,2,19x2,1,heading_box,
-G-342-62324,342:62882,3 min.,3분,draft,12,1,2,12x3,1,heading_italic,
-G-342-62324,342:62960,7 min.,7분,draft,12,1,2,12x3,1,heading_italic,
-G-342-62324,342:63040,15 min.,15분,draft,15,1,2,15x3,1,heading_italic,
-G-342-71070,342:71266,BEST RECORD,최고 기록,draft,18,1,2,18x1,1,records_item,LAYOUT: 원본 1행(8줄) 맵. 한글은 2행 필요
-G-342-71366,342:71772,WIN,승,draft,10,1,2,10x3,1,heading_italic,
-G-342-71366,342:71848,WINS,승,draft,10,1,2,10x3,1,heading_italic,
+G-342-62324,342:62882,3 min.,3분,draft,12,1,2,12x3,1,minutes,
+G-342-62324,342:62960,7 min.,7분,draft,12,1,2,12x3,1,minutes,
+G-342-62324,342:63040,15 min.,15분,draft,15,1,2,15x3,1,minutes,
+G-342-71070,342:71266,BEST RECORD,최고 기록,draft,18,1,1,18x1,1,tiny_flat,1행 유지. Galmuri7
+G-342-71366,342:71772,WIN,승,draft,10,1,2,10x3,1,wins,
+G-342-71366,342:71848,WINS,승,draft,10,1,2,10x3,1,wins,

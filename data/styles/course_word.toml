@@ -1,0 +1,40 @@
+# Style spec "course_word" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "course_word"
+height = 7
+height_basis = "cap"
+xscale = 2
+stroke = [3, 1]
+slant = 0.0
+spacing = 4
+fill_rows = [14]
+outline = 15
+outline_size = [1, 1]
+shadow = 10
+shadow_offset = [1, 1]
+palettes = []
+palette_labels = ["COURSE"]
+measured_stroke = [3, 1]
+weight = 1.48
+font = "Galmuri11.bdf"
+body = 11
+
+[[block]]
+label = "COURSE"
+map = "G-342-67886:69932"
+rect = [0, 9, 88, 20]
+screen = [704, 224]
+cap_height = 7
+x_height = 7
+baseline = 8
+left = 0
+stroke = [3, 1]
+weight = 1.48
+slant = 0.0
+spacing = 4
+fill_rows = [14, 14, 14, 14, 14, 14, 14]
+outline = 15
+outline_size = [1, 1]
+shadow = 10
+shadow_offset = [1, 1]
+fill_pixels = 246

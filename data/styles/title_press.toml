@@ -1,0 +1,14 @@
+# Style spec "title_press", written by hand: PRESS START BUTTON of the title screen (341:52780, 704x448).
+# Row gradient 1..5 and outline 6 are read from the word START; PRESS and BUTTON use 7..11 and 12.
+family = "title_press"
+height = 16
+xscale = 1
+stroke = [3, 2]
+slant = 0.0
+spacing = 2
+word_gap = 10
+fill_rows = [1, 1, 1, 1, 1, 1, 2, 3, 3, 4, 5, 5, 5, 5, 5, 5]
+outline = 6
+outline_size = [1, 1]
+font = "Galmuri14.bdf"
+body = 16

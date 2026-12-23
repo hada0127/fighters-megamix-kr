@@ -12,6 +12,8 @@ Pipeline per glyph (all in screen dots x / lines y, y measured up from the basel
   4. layout by ink box + measured fill-to-fill spacing; 5. italic shear (slant dots per line);
   6. fill index per row from fill_rows (stretched over the Hangul body height), outline ring
      outline_size (x, y) in index outline (no ring when the spec has none), shadow (glyph + outline moved shadow_offset) in index shadow.
+A spec may name its source `font` and Hangul height `body` (lines) itself; then that font's skeleton is used and
+must not shrink. A map drawn on a layer the VDP2 shows `zoom` times wider is painted with zoomed(style, zoom).
 Unmapped characters raise RenderError (no substitution)."""
 import importlib.util
 import math
@@ -56,6 +58,21 @@ def glyph_points(g):
 def rows_of(glyphs):
     """Hangul rows of a font (height of its syllable bitmaps)."""
     return max(glyphs[cp][2] for cp in HANGUL if cp in glyphs)
+
+
+def zoomed(style, zoom):
+    """The style for cels of a layer that the VDP2 shows zoom times wider: horizontal sizes divided by zoom."""
+    if zoom == 1:
+        return style
+    out = {**style, 'xscale': style['xscale'] / zoom, 'slant': style['slant'] / zoom,
+           'spacing': max(1, _round(style['spacing'] / zoom)),
+           'stroke': [max(1, _round(style['stroke'][0] / zoom)), style['stroke'][1]]}
+    if style.get('word_gap'):
+        out['word_gap'] = _round(style['word_gap'] / zoom)
+    for key in ('outline_size', 'shadow_offset'):
+        if style.get(key):
+            out[key] = [max(1, _round(style[key][0] / zoom)), style[key][1]]
+    return out
 
 
 def _round(v):
@@ -105,11 +122,14 @@ def grow(points, n, axis):
 
 def metrics(style):
     """Derived render geometry: font, scale factors, Hangul body height, band ascent/descent."""
-    height, (sx, sy) = style['height'], style['stroke']
-    rows = rows_of(font(SKELETON_FONT))
+    height, (sx, sy) = style.get('body', style['height']), style['stroke']
+    name = style.get('font', SKELETON_FONT)
+    rows = rows_of(font(name))
     fy = (height - sy) / (rows - 1)
+    if 'font' in style and fy < 1:
+        raise RenderError(f'{name}: body {height} with {sy}-line bars is smaller than the font')
     if fy >= 1:
-        name, skel, body = SKELETON_FONT, True, _round((rows - 1) * fy) + sy
+        skel, body = True, _round((rows - 1) * fy) + sy
     else:
         name, skel, fy, sy = NATIVE_FONT, False, 1, 1
         rows = body = rows_of(font(name))
@@ -124,14 +144,16 @@ def glyph_body(g, style, m):
     """Body dots of one glyph in the style's scale and weight (see module doc 1-3)."""
     pts = glyph_points(g)
     if not m['skeleton']:
-        return {(x * style['xscale'] + i, y) for x, y in pts for i in range(style['xscale'])}
+        xs = int(style['xscale'])
+        return {(x * xs + i, y) for x, y in pts for i in range(xs)}
     return grow(grow(skeleton(pts, m['fx'], m['fy']), style['stroke'][0], 0), style['stroke'][1], 1)
 
 
 def text_body(text, style, m):
     """{(x, y-up)} body dots of the laid-out, sheared text."""
     glyphs = font(m['font'])
-    space = style.get('word_gap') or _round(style['height'] / 2)
+    # unmeasured word gap: clearly wider than the letter spacing (the analyzer's threshold), half the height more
+    space = style.get('word_gap') or 2 * style['spacing'] + _round(style['height'] * style['xscale'] / 4)
     body, pen = set(), 0
     for ch in text:
         if ch == ' ':
@@ -166,8 +188,8 @@ def paint_style(text, style):
         raise RenderError('style palette index not in 1..15')
     ox, oy = style['outline_size'] if style.get('outline') else (0, 0)
     sdx, sdy = style.get('shadow_offset') or (0, 0)
-    left = ox + max(0, _round(-style['slant'] * m['descent']))
-    top = oy + m['ascent']
+    left = ox + max(0, _round(-style['slant'] * m['descent'])) + max(0, -sdx)
+    top = oy + m['ascent'] + max(0, -sdy)
     body = {(x + left, top - y): fill_index(style, m, y) for x, y in text_body(text, style, m)}
     ring = {(x + dx, y + dy) for x, y in body for dx in range(-ox, ox + 1) for dy in range(-oy, oy + 1)}
     out = {}
@@ -176,7 +198,7 @@ def paint_style(text, style):
     if style.get('outline'):
         out.update({p: style['outline'] for p in ring})
     out.update(body)
-    lines = m['ascent'] - m['descent'] + 1 + 2 * oy + max(0, sdy)
+    lines = m['ascent'] - m['descent'] + 1 + 2 * oy + abs(sdy)
     return out, {**m, 'lines': lines, 'baseline': top}
 
 

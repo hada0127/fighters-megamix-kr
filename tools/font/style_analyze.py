@@ -2,12 +2,16 @@
 """Measure the text style of original VDP2 text blocks and write a style spec (data/styles/<family>.toml).
 
 usage:
-  style_analyze.py --family F --block STATE:LAYER:X0,Y0,X1,Y1:LABEL [--block ...]
-                   [--background N ...] [--height-basis cap|x] --out data/styles/F.toml
+  style_analyze.py --family F (--block STATE:LAYER:X0,Y0,X1,Y1:LABEL | --map BLOCK:OFFSET:X0,Y0,X1,Y1:LABEL) ...
+                   [--files DIR --screen WxH] [--background N ...] [--height-basis cap|x]
+                   [--set KEY=TOML ...] --out data/styles/F.toml
 
 A block is a rectangle in VDP2 display coordinates (dots; end exclusive) of one NBG in a mednafen
 savestate, holding one line of original text. Everything is measured on dot *indices* (0-15 of the
 4bpp cel), not colours, so a spec works for every palette the screen swaps in (normal / selected).
+
+A --map block is read from the disc files instead: map OFFSET of catalog block BLOCK (tools/text/blocks.py),
+rectangle in map dots, for the --screen it is shown on. --set replaces a render value (e.g. font, body, stroke).
 
 Measured per block (measure()):
   outline        index most often found next to an empty dot (after the shadow); thickness (x, y) = most common run of
@@ -28,13 +32,31 @@ Measured per block (measure()):
 """
 import argparse
 import collections
+import csv
 import importlib.util
 import math
 import os
 import statistics
 import sys
+import tomllib
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+
+
+def load_blocks():
+    spec = importlib.util.spec_from_file_location('blocks', os.path.join(ROOT, 'tools', 'text', 'blocks.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def map_dots(files, block_id, offset, rect):
+    """Grid of dot indices of one map of a catalog block inside rect."""
+    b = load_blocks()
+    with open(os.path.join(ROOT, 'text', 'catalog.csv'), encoding='utf-8', newline='') as f:
+        source = next(r['source'] for r in csv.DictReader(f) if r['block_id'] == block_id)
+    x0, y0, x1, y1 = rect
+    return [row[x0:x1] for row in b.Disc(b.load_files(files)).block(block_id, source).image(offset)[y0:y1]]
 
 
 def load_vdp2():
@@ -265,8 +287,9 @@ def fit_stroke(style, weight):
     return best[1]
 
 
-def family_style(family, blocks, basis, screen):
-    """Render spec from the block with the most fill dots (all blocks share indices, see [[block]])."""
+def family_style(family, blocks, basis, screen, fixed=()):
+    """Render spec from the block with the most fill dots (all blocks share indices, see [[block]]).
+    fixed: render values chosen by hand; a fixed stroke is not fitted."""
     m = max(blocks, key=lambda b: b['fill_pixels'])
     w, h = screen
     style = {
@@ -279,11 +302,13 @@ def family_style(family, blocks, basis, screen):
         'fill_rows': m['fill_rows'][-(m['cap_height'] if basis == 'cap' else m['x_height']):],
         'outline': m['outline'], 'outline_size': m['outline_size'],
         'shadow': m['shadow'], 'shadow_offset': m['shadow_offset'],
-        'palettes': [b['palette'] for b in blocks],
+        'palettes': [b['palette'] for b in blocks if b['palette'] is not None],
         'palette_labels': [b['label'] for b in blocks],
         'measured_stroke': m['stroke'], 'weight': m['weight'],
     }
-    style['stroke'] = fit_stroke(style, m['weight'])
+    style.update(fixed)
+    if 'stroke' not in dict(fixed):
+        style['stroke'] = fit_stroke(style, m['weight'])
     return style
 
 
@@ -292,16 +317,26 @@ def parse_block(text):
     return path, int(layer), tuple(int(v) for v in rect.split(',')), label
 
 
+def parse_set(text):
+    return next(iter(tomllib.loads(text).items()))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--family', required=True)
-    ap.add_argument('--block', action='append', required=True, type=parse_block)
+    ap.add_argument('--block', action='append', default=[], type=parse_block)
+    ap.add_argument('--map', action='append', default=[], type=parse_block)
+    ap.add_argument('--files', default=os.path.join(os.environ.get('FMM_WORK', 'work'), 'files'))
+    ap.add_argument('--screen', type=lambda t: tuple(map(int, t.split('x'))))
+    ap.add_argument('--set', action='append', default=[], type=parse_set)
     ap.add_argument('--background', type=int, action='append', default=[])
     ap.add_argument('--height-basis', choices=('cap', 'x'), default='cap')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
+    if not a.block and not (a.map and a.screen):
+        ap.error('give --block, or --map with --screen')
     v = load_vdp2()
-    blocks, screen = [], None
+    blocks, screen = [], a.screen
     for path, layer, rect, label in a.block:
         state = v.load_state(path)
         screen = v.screen_size(state['regs'])
@@ -309,7 +344,11 @@ def main():
         m = measure(grid, a.background)
         blocks.append({'label': label, 'state': os.path.basename(path), 'layer': layer, 'rect': list(rect),
                        'screen': list(screen), 'palette': pals.most_common(1)[0][0], **m})
-    style = family_style(a.family, blocks, a.height_basis, screen)
+    for block_id, offset, rect, label in a.map:
+        m = measure(map_dots(a.files, block_id, offset, rect), a.background)
+        blocks.append({'label': label, 'map': f'{block_id}:{offset}', 'rect': list(rect), 'screen': list(screen),
+                       'palette': None, **m})
+    style = family_style(a.family, blocks, a.height_basis, screen, dict(a.set))
     with open(a.out, 'w') as f:
         f.write(to_toml(a.family, style, blocks))
     print(f'style_analyze: {a.family} height {style["height"]} stroke {style["stroke"]} slant {style["slant"]} '

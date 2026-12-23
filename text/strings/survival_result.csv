@@ -1,38 +1,38 @@
 block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
-G-340-108310,font,(glyph font A-Z . : fighter name),(glyph font A-Z . : fighter name),draft,,,,,,keep,글꼴. 결과 화면의 캐릭터명. 사전 렌더 단어로 대체
-G-340-108310,exe,GRACE,그레이스,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,BAHN,반,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,RAXEL,랙셀,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,TOKIO,토키오,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,SANMAN,샌맨,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,JANE,제인,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,CANDY,캔디,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,PICKY,피키,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,MAHLER,말러,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,DEKU,데쿠,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,KUMACHAN,쿠마짱,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,BEAN,빈,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,BARK,바크,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,URA BAHN,우라반,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,HORNET,호넷,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,B.M.,비엠,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,AKIRA,아키라,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,PAI,파이,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,LAU,라우,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,WOLF,울프,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,JEFFRY,제프리,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,KAGE,카게,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,SARAH,사라,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,JACKY,재키,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,SHUN,슌,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,LION,리온,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,DURAL,듀랄,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,KIDS AKIRA,키즈 아키라,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,KIDS SARAH,키즈 사라,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,SIBA,시바,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,RENTAHERO,렌타히어로,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,JANET,재닛,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-107038,340:107372,FIGHTER,파이터,draft,15,1,2,15x2,1,records_item,
-G-340-107038,340:107448,TIME LIMIT,제한 시간,draft,15,1,2,15x2,1,records_item,
+G-340-108310,font,(glyph font A-Z . : fighter name),(glyph font A-Z . : fighter name),draft,,,,,,keep,글꼴. 캐릭터명은 342:4714 확장 글꼴로 바꿔 그림
+G-340-108310,exe,GRACE,그레이스,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,BAHN,반,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,RAXEL,락셀,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,TOKIO,토키오,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,SANMAN,산만,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,JANE,제인,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,CANDY,캔디,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,PICKY,피키,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,MAHLER,말러,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,DEKU,데쿠,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,KUMACHAN,쿠마짱,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,BEAN,빈,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,BARK,바크,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,URA BAHN,우라반,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,HORNET,호넷,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,B.M.,비엠,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,AKIRA,아키라,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,PAI,파이,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,LAU,라우,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,WOLF,울프,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,JEFFRY,제프리,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,KAGE,카게,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,SARAH,사라,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,JACKY,재키,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,SHUN,슌,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,LION,리온,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,DURAL,듀랄,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,KIDS AKIRA,키즈 아키라,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,KIDS SARAH,키즈 사라,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,SIBA,시바,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,RENTAHERO,렌타히어로,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-108310,exe,JANET,재닛,draft,30,1,2,30x2,1,select_name,캐릭터 선택과 같은 문자열·글꼴(342:4714)
+G-340-107038,340:107372,FIGHTER,파이터,draft,15,1,2,15x2,1,flat_lo,
+G-340-107038,340:107448,TIME LIMIT,제한 시간,draft,15,1,2,15x2,1,flat_lo,
 G-340-105592,340:106104,BEST RECORD !!,최고 기록!!,draft,32,1,2,32x2,1,heading_italic,
-G-340-106256,340:106886,RESULT,결과,draft,22,1,2,22x3,1,heading_italic,
+G-340-106256,340:106886,RESULT,결과,draft,22,1,3,22x3,1,result_lo,

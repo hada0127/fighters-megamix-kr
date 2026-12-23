@@ -1,0 +1,13 @@
+# Style spec "by_label", written by hand: the small word between a record and its fighter ("by" of 341:100760, 349:32082).
+# Gradient 1..6 and outline 7 are read from the original letters.
+family = "by_label"
+height = 7
+xscale = 2
+stroke = [3, 1]
+slant = 0.0
+spacing = 0
+fill_rows = [1, 2, 3, 4, 5, 6, 6]
+outline = 7
+outline_size = [1, 1]
+font = "Galmuri7.bdf"
+body = 7

@@ -8,3 +8,81 @@ blocks = [
   "G-342-67346",
   "G-342-67886",
 ]
+
+# Layout of the Korean text (tools/text/insert.py). The letters A-I stay original artwork.
+[insert]
+align = "left"
+[insert.map."342:67144"]
+align = "center"
+[insert.map."342:69932".text."COURSE A"]
+boxes = [[0, 9, 87, 20]]
+align = "right"
+drop = " A"
+[insert.map."342:69932".text."NOVICE TRIAL"]
+boxes = [[0, 24, 160, 32]]
+y = 25
+colours = {"2" = 11, "3" = 10}
+[insert.map."342:70052".text."COURSE B"]
+boxes = [[0, 9, 87, 20]]
+align = "right"
+drop = " B"
+[insert.map."342:70052".text."VIRTUA FIGHTER"]
+boxes = [[0, 24, 160, 32]]
+y = 25
+colours = {"2" = 11, "3" = 10}
+[insert.map."342:70178".text."COURSE C"]
+boxes = [[0, 9, 87, 20]]
+align = "right"
+drop = " C"
+[insert.map."342:70178".text."VIPERS"]
+boxes = [[0, 24, 160, 32]]
+y = 25
+colours = {"2" = 11, "3" = 10}
+[insert.map."342:70296".text."COURSE D"]
+boxes = [[0, 9, 87, 20]]
+align = "right"
+drop = " D"
+[insert.map."342:70296".text."GIRLS"]
+boxes = [[0, 24, 160, 32]]
+y = 25
+colours = {"2" = 11, "3" = 10}
+[insert.map."342:70416".text."COURSE E"]
+boxes = [[0, 9, 87, 20]]
+align = "right"
+drop = " E"
+[insert.map."342:70416".text."MUSCLE"]
+boxes = [[0, 24, 160, 32]]
+y = 25
+colours = {"2" = 11, "3" = 10}
+[insert.map."342:70536".text."COURSE F"]
+boxes = [[0, 9, 87, 20]]
+align = "right"
+drop = " F"
+[insert.map."342:70536".text."SMART GUYS"]
+boxes = [[0, 24, 160, 32]]
+y = 25
+colours = {"2" = 11, "3" = 10}
+[insert.map."342:70664".text."COURSE G"]
+boxes = [[0, 9, 87, 20]]
+align = "right"
+drop = " G"
+[insert.map."342:70664".text."DIRTY FIGHTERS"]
+boxes = [[0, 24, 160, 32]]
+y = 25
+colours = {"2" = 11, "3" = 10}
+[insert.map."342:70790".text."COURSE H"]
+boxes = [[0, 9, 87, 20]]
+align = "right"
+drop = " H"
+[insert.map."342:70790".text."BOSSES"]
+boxes = [[0, 24, 160, 32]]
+y = 25
+colours = {"2" = 11, "3" = 10}
+[insert.map."342:70914".text."COURSE I"]
+boxes = [[0, 9, 87, 20]]
+align = "right"
+drop = " I"
+[insert.map."342:70914".text."SECRETS"]
+boxes = [[0, 24, 160, 32]]
+y = 25
+colours = {"2" = 11, "3" = 10}

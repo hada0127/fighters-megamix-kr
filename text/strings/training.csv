@@ -2,10 +2,10 @@ block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
 G-347-2232,font,0-9,0-9,draft,,,,,,keep,
 G-347-98,347:1410,0 50 100 150 200 250,0 50 100 150 200 250,draft,,,,,,keep,
 G-347-17278,font,"(input icons: arrows, P K G, +)","(input icons: arrows, P K G, +)",draft,,,,,,keep,입력 기호 유지
-G-347-4298,347:14602,PRESS START FOR MOVES LIST,기술표를 보려면 스타트를 누르세요,draft,40,1,2,40x2,1,menu_hi,
-G-347-4298,347:14766,PRESS START TO RESUME TRAINING,트레이닝을 계속하려면 스타트를 누르세요,draft,46,1,2,46x2,1,menu_hi,
-G-347-4298,347:14954,DAMAGE,대미지,draft,14,1,2,14x2,1,menu_hi,
-G-347-4298,347:16770,EXIT,종료,draft,18,1,2,18x6,1,menu_hi,
-G-347-4298,347:16990,OK,확인,draft,4,1,2,5x3,1,menu_hi,
-G-347-4298,347:17024,OK,확인,draft,10,1,2,10x6,1,menu_hi,
+G-347-4298,347:14602,PRESS START FOR MOVES LIST,기술표를 보려면 스타트를 누르세요,draft,40,1,2,40x2,1,train_line,
+G-347-4298,347:14766,PRESS START TO RESUME TRAINING,트레이닝을 계속하려면 스타트를 누르세요,draft,46,1,2,46x2,1,train_line,
+G-347-4298,347:14954,DAMAGE,대미지,draft,14,1,2,14x2,1,train_line,
+G-347-4298,347:16770,EXIT,종료,draft,18,1,4,18x6,1,button_word,
+G-347-4298,347:16990,OK (move performed),성공,draft,4,1,2,5x3,1,button_small,
+G-347-4298,347:17024,OK (move performed),성공,draft,10,1,4,10x6,1,button_word,
 G-347-23344,347:27344,Moves are not shown for\nhidden characters.,숨은 캐릭터의 기술은\n표시되지 않습니다.,draft,48,2,3,48x6,1,movename,DECISIONS 2026-12-23: 기술표 없는 10명도 표를 만들면 이 문구는 안 쓰일 수 있음

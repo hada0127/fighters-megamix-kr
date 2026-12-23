@@ -1,0 +1,12 @@
+# Style spec "button_small", written by hand: OK on the small ball of the training move list (347:4298, 704x448).
+family = "button_small"
+height = 11
+xscale = 1
+stroke = [1, 1]
+slant = 0.0
+spacing = 1
+fill_rows = [1]
+outline = 2
+outline_size = [1, 1]
+font = "Galmuri11.bdf"
+body = 11

@@ -1,0 +1,15 @@
+# Style spec "pause_word", written by hand: one syllable in a 16x24-dot letter of the glyph font 341:0 ("1P PAUSE").
+# Row gradient (8, d.., 2 on rows 1..20), outline f and shadow 1 are read from that font's letters.
+family = "pause_word"
+height = 20
+xscale = 0.64
+stroke = [2, 2]
+slant = 0.0
+spacing = 0
+fill_rows = [8, 13, 13, 13, 13, 13, 13, 13, 13, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3]
+outline = 15
+outline_size = [1, 1]
+shadow = 1
+shadow_offset = [1, 1]
+font = "Galmuri14.bdf"
+body = 20

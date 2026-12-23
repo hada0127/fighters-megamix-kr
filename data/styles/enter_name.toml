@@ -1,0 +1,14 @@
+# Style spec "enter_name", written by hand: ENTER YOUR NAME of the name entry screen (349:0, 704x448).
+# Row gradient 2..8, slant and outline 9 are read from the original letters.
+family = "enter_name"
+height = 21
+xscale = 1
+stroke = [3, 2]
+slant = 0.25
+spacing = 3
+word_gap = 12
+fill_rows = [2, 2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 8]
+outline = 9
+outline_size = [1, 1]
+font = "Galmuri14.bdf"
+body = 21

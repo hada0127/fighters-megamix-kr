@@ -1,0 +1,15 @@
+# Style spec "match_word", written by hand: the word MATCH of the NEXT MATCH picture (340:76544, 704x448).
+# Row gradient, slant and the dark edge 2 (dots up to six to the left and above) are read from the original letters.
+family = "match_word"
+height = 74
+xscale = 1.95
+stroke = [17, 8]
+slant = 0.16
+spacing = 14
+fill_rows = [3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15]
+outline = 2
+outline_size = [1, 1]
+shadow = 2
+shadow_offset = [-5, -5]
+font = "Galmuri14.bdf"
+body = 74

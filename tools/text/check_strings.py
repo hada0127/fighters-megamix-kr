@@ -90,15 +90,16 @@ def check_terms(where, row, terms, pattern, errors):
 
 @functools.cache
 def ink_size(text, style):
-    """(width, height) in dots of the painted text."""
+    """(width, height) in dots of the painted text; the height without outline and shadow, which a map edge may cut."""
     if style == 'menu_hi':
         cels, cmap = render.render(text, style, fg=1, outline=2)
     else:
-        cels, cmap, _ = styled.render_style(text, styled.load_style(ROOT / f'data/styles/{style}.toml'))
+        cels, cmap, info = styled.render_style(text, styled.load_style(ROOT / f'data/styles/{style}.toml'))
     dots = [(cx * CELL + i % CELL, cy * CELL + i // CELL) for cy, line in enumerate(cmap)
             for cx, c in enumerate(line) for i, v in enumerate(cels[c]) if v]
     xs, ys = [x for x, _ in dots], [y for _, y in dots]
-    return max(xs) - min(xs) + 1, max(ys) - min(ys) + 1
+    height = max(ys) - min(ys) + 1 if style == 'menu_hi' else info['body']
+    return max(xs) - min(xs) + 1, height
 
 
 def check_fit(where, row, errors, measured):
@@ -124,7 +125,7 @@ def check_fit(where, row, errors, measured):
 def check_coverage(catalog, seen, errors):
     """Every translatable catalog block has rows, in a file of its own screens, and nothing else has."""
     wanted = {r['block_id']: set(r['screen'].split('|')) for r in catalog
-              if r['catalog_state'] == 'found' and not r['block_id'].startswith(('G-ML-', 'G-MC-'))}
+              if r['catalog_state'] in ('found', 'laid_out', 'verified') and not r['block_id'].startswith(('G-ML-', 'G-MC-'))}
     for block in wanted.keys() - seen.keys():
         errors.append(f'{block}: found in the catalog, no strings row')
     for block, screens in seen.items():

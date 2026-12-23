@@ -1,0 +1,57 @@
+# Free 4bpp cels above each VDP2 allocator bank of the menu screens (measured, docs/qa/A1b.md section 2).
+# table = screen table in 1ST_READ.DAT ({descriptor, bank << 16} pairs) that loads the cels. A bank that is not
+# listed has no proven room: its cel count may not grow. Checked by tools/text/insert.py on every build.
+
+[[bank]]
+screen = "mode select"
+table = "06085bc8"
+bank = 2
+cells = 3316
+
+[[bank]]
+screen = "OPTIONS (sound test)"
+table = "06086284"
+bank = 0
+cells = 3690
+
+[[bank]]
+screen = "1P / VS / TEAM options"
+table = "06085e34"
+bank = 0
+cells = 3054
+
+[[bank]]
+screen = "none: no reference to this table in the executable (same list as 06085e34)"
+table = "06085dec"
+bank = 3
+cells = 3054
+
+[[bank]]
+screen = "character and course select (smallest: survival)"
+table = "06085c58"
+bank = 3
+cells = 1134
+
+[[bank]]
+screen = "VS setup"
+table = "06085cdc"
+bank = 3
+cells = 1333
+
+[[bank]]
+screen = "NEXT MATCH (bank bases set at 0x060336CC: bank 1 = 0x5E08000, 96 cels used, bank 0 = 0x5E10000)"
+table = "0608604c"
+bank = 1
+cells = 928
+
+[[bank]]
+screen = "pause (162 cels free in the pause state, shared with the HUD name plates)"
+table = "06085fa8"
+bank = 2
+cells = 100
+
+[[bank]]
+screen = "survival result (1171 cels free in the result state)"
+table = "060865b0"
+bank = 3
+cells = 1000

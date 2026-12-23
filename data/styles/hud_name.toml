@@ -1,0 +1,14 @@
+# Style spec "hud_name", written by hand: name plates above the life bars and WIN/WINS (chunk 340, 704x448).
+# Fill 2 under a highlight row 6, outline 1 and two-dot stems are read from the original plates; the shade 4 is left out.
+family = "hud_name"
+height = 14
+xscale = 1.0
+stroke = [2, 1]
+slant = 0.0
+spacing = 1
+word_gap = 8
+fill_rows = [6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+outline = 1
+outline_size = [1, 1]
+font = "Galmuri14.bdf"
+body = 14

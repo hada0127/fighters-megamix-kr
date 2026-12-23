@@ -1,0 +1,13 @@
+# Style spec "select_name", written by hand: one syllable in a 3x2-cell character of the glyph font 342:4714.
+# Row gradient, outline index and size are read from that font's letters (2..14 on rows 1..14, outline 15).
+family = "select_name"
+height = 14
+xscale = 1.5
+stroke = [4, 1]
+slant = 0.0
+spacing = 0
+fill_rows = [2, 3, 4, 5, 7, 7, 8, 9, 10, 11, 12, 13, 14, 14]
+outline = 15
+outline_size = [1, 1]
+font = "Galmuri14.bdf"
+body = 14

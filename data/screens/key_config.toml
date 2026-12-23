@@ -9,3 +9,101 @@ blocks = [
   "G-342-95868",
   "G-342-96698",
 ]
+
+# Layout of the Korean text (tools/text/insert.py). Boxes = the function names inside the pad diagrams.
+[insert]
+align = "left"
+[insert.block."G-342-87342"]
+align = "center"
+erase = "row"
+[insert.block."G-342-87672"]
+align = "center"
+y = 0
+[insert.block."G-342-90962"]
+boxes = [[0, 0, 48, 12]]
+[insert.block."G-342-96698"]
+align = "center"
+y = 0
+colours = {"1" = 11, "2" = 12, "3" = 13, "4" = 14, "5" = 15}
+[insert.map."342:90192"]
+colours = {"1" = 7, "2" = 8, "3" = 9, "4" = 10}
+[insert.map."342:90244"]
+colours = {"1" = 7, "2" = 8, "3" = 9, "4" = 10}
+[insert.map."342:90296"]
+colours = {"1" = 7, "2" = 8, "3" = 9, "4" = 10}
+[insert.map."342:90348"]
+colours = {"1" = 7, "2" = 8, "3" = 9, "4" = 10}
+[insert.map."342:90504"]
+colours = {"1" = 6, "2" = 7, "3" = 8, "4" = 9, "5" = 2}
+[insert.map."342:90556"]
+colours = {"1" = 6, "2" = 7, "3" = 8, "4" = 9, "5" = 2}
+[insert.map."342:95210"]
+colours = {"15" = 1}
+[insert.map."342:95238"]
+colours = {"15" = 5}
+[insert.map."342:95266"]
+colours = {"15" = 14}
+[insert.map."342:95294"]
+colours = {"15" = 10}
+[insert.map."342:91790".text."ESCAPE"]
+boxes = [[21, 0, 64, 12], [85, 0, 128, 12]]
+colours = {"15" = 15}
+[insert.map."342:91790".text."DEFENSE"]
+boxes = [[37, 112, 83, 124]]
+colours = {"15" = 5}
+[insert.map."342:91790".text."PUNCH"]
+boxes = [[48, 128, 88, 140]]
+colours = {"15" = 14}
+[insert.map."342:91790".text."KICK"]
+boxes = [[56, 144, 84, 156]]
+colours = {"15" = 10}
+[insert.map."342:92474".text."ESCAPE"]
+boxes = [[53, 16, 96, 28]]
+colours = {"15" = 15}
+[insert.map."342:92474".text."DEFENSE"]
+boxes = [[37, 112, 83, 124]]
+colours = {"15" = 5}
+[insert.map."342:92474".text."PUNCH"]
+boxes = [[48, 128, 88, 140]]
+colours = {"15" = 14}
+[insert.map."342:92474".text."KICK"]
+boxes = [[56, 144, 84, 156]]
+colours = {"15" = 10}
+[insert.map."342:93158".text."ESCAPE"]
+boxes = [[85, 0, 128, 12]]
+colours = {"15" = 15}
+[insert.map."342:93158".text."DEFENSE"]
+boxes = [[37, 112, 83, 124]]
+colours = {"15" = 5}
+[insert.map."342:93158".text."PUNCH"]
+boxes = [[48, 32, 88, 44]]
+colours = {"15" = 14}
+[insert.map."342:93158".text."KICK"]
+boxes = [[56, 16, 84, 28]]
+colours = {"15" = 10}
+[insert.map."342:93842".text."ESCAPE"]
+boxes = [[53, 144, 96, 156]]
+colours = {"15" = 15}
+[insert.map."342:93842".text."DEFENSE"]
+boxes = [[18, 0, 64, 12]]
+colours = {"15" = 5}
+[insert.map."342:93842".text."PUNCH"]
+boxes = [[40, 112, 80, 124]]
+colours = {"15" = 14}
+[insert.map."342:93842".text."KICK"]
+boxes = [[48, 128, 76, 140]]
+colours = {"15" = 10}
+[insert.map."342:96418".text."ESCAPE"]
+boxes = [[53, 16, 96, 28]]
+colours = {"15" = 15}
+[insert.map."342:96418".text."GUARD"]
+boxes = [[40, 112, 80, 124]]
+colours = {"15" = 5}
+[insert.map."342:96418".text."PUNCH"]
+boxes = [[40, 48, 80, 60]]
+colours = {"15" = 14}
+[insert.map."342:96418".text."KICK"]
+boxes = [[48, 32, 76, 44]]
+colours = {"15" = 10}
+[insert.map."342:89958"]
+align = "left"

@@ -18,3 +18,37 @@ blocks = [
   "G-342-7874",
   "F-exe-names",
 ]
+
+# Layout of the Korean text (tools/text/insert.py).
+[insert]
+align = "center"
+[insert.block."G-342-1132"]
+erase = "row"
+[insert.block."G-342-1692"]
+erase = "row"
+[insert.block."G-342-3208"]
+erase = "row"
+[insert.map."342:55414"]
+y = 1
+colours = {"2" = 1}
+[insert.map."342:56190"]
+y = 1
+colours = {"2" = 1}
+[insert.block."G-342-63170"]
+align = "left"
+colours = {"1" = 2}
+[insert.block."G-342-63740"]
+align = "left"
+colours = {"1" = 2}
+
+# Fighter names under the portraits, drawn letter by letter: 3x2 cells per character, '@' = blank, '[' = '.'.
+[insert.font."G-342-4714"]
+glyphs = 32
+cell = [3, 2]
+base = 0x40
+rows = ["F-exe-names"]
+strings = [[0x06027AF0, 0x06027F40]]
+centre = [0x06027B18, 0x06027B24, 0x06027C80]      # KIDS SARAH, KIDS AKIRA, RENTAHERO: shared by the three tables
+alias = {"@" = " ", "[" = "."}
+style = "select_name"
+y = 1

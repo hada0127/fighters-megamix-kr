@@ -174,11 +174,12 @@ class TestSpecs(unittest.TestCase):
         self.assertGreaterEqual(len(paths), 5)
         for p in paths:
             style = st.load_style(p)
-            cels, cmap, info = st.render_style('뷁쀍 꿇훑 읊 1P', style)
+            text = '뷁쀍 꿇훑 읊 1P' if style['height'] < 40 else '뷁'       # a line is at most 88 cells wide
+            cels, cmap, info = st.render_style(text, style)
             used = {v for c in cels for v in c} - {0}
             extra = {style[k] for k in ('outline', 'shadow') if style.get(k)}
             self.assertTrue(used <= set(style['fill_rows']) | extra, p.name)
-            self.assertTrue(style.get('outline') is None or style['outline'] in used, p.name)
+            self.assertTrue(not style.get('outline') or style['outline'] in used, p.name)
             self.assertEqual(len(cmap), -(-info['lines'] // 8), p.name)
             self.assertGreaterEqual(info['body'], min(style['height'], 11), p.name)
 

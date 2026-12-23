@@ -5,3 +5,8 @@ note = ""
 blocks = [
   "G-exe-554712",
 ]
+
+# Layout of the Korean text (tools/text/insert.py).
+[insert]
+align = "center"
+y = 1

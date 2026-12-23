@@ -1,0 +1,40 @@
+# Style spec "wins" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "wins"
+height = 10
+height_basis = "cap"
+xscale = 2
+stroke = [4, 2]
+slant = 0.5
+spacing = 4
+fill_rows = [3, 3, 4, 5, 6, 6, 7, 8, 8, 8]
+outline = 9
+outline_size = [1, 1]
+shadow = 2
+shadow_offset = [1, 1]
+palettes = []
+palette_labels = ["WIN"]
+measured_stroke = [2, 1]
+weight = 1.8
+font = "Galmuri14.bdf"
+body = 15
+
+[[block]]
+label = "WIN"
+map = "G-342-71366:71772"
+rect = [0, 0, 80, 24]
+screen = [704, 224]
+cap_height = 10
+x_height = 10
+baseline = 18
+left = 0
+stroke = [2, 1]
+weight = 1.8
+slant = 0.5
+spacing = 4
+fill_rows = [3, 3, 4, 5, 6, 6, 7, 8, 8, 8]
+outline = 9
+outline_size = [1, 1]
+shadow = 2
+shadow_offset = [1, 1]
+fill_pixels = 228

@@ -1,0 +1,42 @@
+# Style spec "tiny_grad" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "tiny_grad"
+height = 3
+height_basis = "cap"
+xscale = 1
+stroke = [1, 1]
+slant = 0.0
+spacing = 1
+word_gap = 5
+fill_rows = [1, 1, 2, 2, 3, 3, 4]
+outline = 5
+outline_size = [1, 1]
+shadow = 0
+shadow_offset = [0, 2]
+palettes = []
+palette_labels = ["PRESS START WHEN DONE"]
+measured_stroke = [2, 1]
+weight = 1.06
+font = "Galmuri7.bdf"
+body = 7
+
+[[block]]
+label = "PRESS START WHEN DONE"
+map = "G-342-87672:89958"
+rect = [0, 0, 160, 8]
+screen = [352, 224]
+cap_height = 3
+x_height = 3
+baseline = 6
+left = 1
+stroke = [2, 1]
+weight = 1.06
+slant = 0.0
+spacing = 1
+word_gap = 5
+fill_rows = [3, 3, 4]
+outline = 5
+outline_size = [1, 1]
+shadow = 2
+shadow_offset = [0, 2]
+fill_pixels = 361

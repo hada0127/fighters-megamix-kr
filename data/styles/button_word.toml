@@ -1,0 +1,12 @@
+# Style spec "button_word", written by hand: EXIT and OK on the buttons of the training move list (347:4298, 704x448).
+family = "button_word"
+height = 22
+xscale = 1
+stroke = [2, 2]
+slant = 0.0
+spacing = 3
+fill_rows = [1]
+outline = 2
+outline_size = [2, 2]
+font = "Galmuri11.bdf"
+body = 22
