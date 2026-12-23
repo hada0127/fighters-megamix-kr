@@ -207,7 +207,7 @@ F-sel-debug,sel,VS,VS,draft,2,1,2,2x2,2,debug_glyph,백업 디버그 화면(SEL_
 F-sel-debug,sel,TIME,시간,draft,4,1,2,4x2,2,debug_glyph,백업 디버그 화면(SEL_DATA.DAT). 글꼴 341:6178 에 음절을 추가하고 문자열을 바꿈(1음절 = 1셀)
 F-sel-debug,sel,SKIL,실력,draft,4,1,2,4x2,2,debug_glyph,백업 디버그 화면(SEL_DATA.DAT). 글꼴 341:6178 에 음절을 추가하고 문자열을 바꿈(1음절 = 1셀)
 F-sel-debug,sel,CTR,카운터,draft,3,1,2,3x2,2,debug_glyph,백업 디버그 화면(SEL_DATA.DAT). 글꼴 341:6178 에 음절을 추가하고 문자열을 바꿈(1음절 = 1셀)
-F-sel-debug,sel,RES NO,번호초기화,draft,6,1,2,6x2,2,debug_glyph,백업 디버그 화면(SEL_DATA.DAT). 글꼴 341:6178 에 음절을 추가하고 문자열을 바꿈(1음절 = 1셀)
+F-sel-debug,sel,RES NO,번호 초기화,draft,6,1,2,6x2,2,debug_glyph,백업 디버그 화면(SEL_DATA.DAT). 글꼴 341:6178 에 음절을 추가하고 문자열을 바꿈(1음절 = 1셀)
 F-sel-debug,sel,DEL DEB,디버그 삭제,draft,7,1,2,7x2,2,debug_glyph,백업 디버그 화면(SEL_DATA.DAT). 글꼴 341:6178 에 음절을 추가하고 문자열을 바꿈(1음절 = 1셀)
 F-sel-debug,sel,Dev0,장치,draft,4,1,2,4x2,2,debug_glyph,백업 디버그 화면(SEL_DATA.DAT). 글꼴 341:6178 에 음절을 추가하고 문자열을 바꿈(1음절 = 1셀)
 F-sel-debug,sel,Pat0,영역,draft,4,1,2,4x2,2,debug_glyph,백업 디버그 화면(SEL_DATA.DAT). 글꼴 341:6178 에 음절을 추가하고 문자열을 바꿈(1음절 = 1셀)
