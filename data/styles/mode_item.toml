@@ -4,10 +4,10 @@ family = "mode_item"
 height = 23
 height_basis = "x"
 xscale = 1
-stroke = [4, 2]
+stroke = [4, 3]
 slant = 0.25
-spacing = 3
-word_gap = 9
+spacing = 4
+word_gap = 13
 fill_rows = [2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7]
 outline = 8
 outline_size = [1, 1]
@@ -15,6 +15,8 @@ palettes = [2, 3]
 palette_labels = ["selected", "normal"]
 measured_stroke = [4, 1]
 weight = 2.26
+font = "Galmuri14.bdf"
+body = 30
 
 [[block]]
 label = "selected"

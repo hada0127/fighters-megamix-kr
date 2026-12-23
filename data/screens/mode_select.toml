@@ -7,3 +7,36 @@ blocks = [
   "G-341-16108",
   "G-341-16844",
 ]
+
+# Layout of the Korean text (tools/text/insert.py). The sword behind each item is the same in the five mode
+# items and in the two small ones: dots under the old letters come from the sibling maps. The words start right of the old initial, where the sword is dark.
+[insert.map."341:14390"]
+erase = {art = 9, with = [14584, 14876, 15078, 15432]}
+align = "left"
+x = 42
+[insert.map."341:14584"]
+erase = {art = 9, with = [14390, 14876, 15078, 15432]}
+align = "left"
+x = 42
+[insert.map."341:14876"]
+erase = {art = 9, with = [14390, 14584, 15078, 15432]}
+align = "left"
+x = 42
+[insert.map."341:15078"]
+erase = {art = 9, with = [14390, 14584, 14876, 15432]}
+align = "left"
+x = 42
+[insert.map."341:15432"]
+erase = {art = 9, with = [14390, 14584, 14876, 15078]}
+align = "left"
+x = 42
+[insert.map."341:15738"]
+erase = {art = 9, with = [15890]}
+align = "left"
+x = 36
+[insert.map."341:15890"]
+erase = {art = 9, with = [15738]}
+align = "left"
+x = 36
+[insert.map."341:16594"]
+erase = [[240, 2, 465, 31]]

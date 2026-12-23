@@ -2,9 +2,9 @@ block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
 G-340-108310,font,(glyph font A-Z . : fighter name),(glyph font A-Z . : fighter name),draft,,,,,,keep,글꼴. 결과 화면의 캐릭터명. 사전 렌더 단어로 대체
 G-340-108310,exe,GRACE,그레이스,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
 G-340-108310,exe,BAHN,반,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,RAXEL,랙셀,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
+G-340-108310,exe,RAXEL,락셀,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
 G-340-108310,exe,TOKIO,토키오,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
-G-340-108310,exe,SANMAN,샌맨,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
+G-340-108310,exe,SANMAN,산만,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
 G-340-108310,exe,JANE,제인,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
 G-340-108310,exe,CANDY,캔디,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요
 G-340-108310,exe,PICKY,피키,draft,30,1,2,30x2,1,records_item,10자 x 3셀 슬롯. 사전 렌더 단어 필요

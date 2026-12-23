@@ -23,7 +23,7 @@ G-342-76464,342:76810,EXIT,종료,draft,4,1,2,4x2,2,options_item,
 G-342-79286,font,0-9,0-9,draft,,,,,,keep,
 G-342-85850,font,"(8x8 font: digits, A-Z)","(8x8 font: digits, A-Z)",draft,,,,,,keep,글꼴. 옵션 값
 G-342-79686,342:81592,1P MODE OPTIONS,1P 모드 옵션,draft,56,1,2,56x3,1,heading_box,
-G-342-79686,342:81790,VS MODE OPTIONS,대전 모드 옵션,draft,56,1,2,56x3,1,heading_box,
+G-342-79686,342:81790,VS MODE OPTIONS,VS 모드 옵션,draft,56,1,2,56x3,1,heading_box,
 G-342-79686,342:81996,TEAM BATTLE OPTIONS,팀 배틀 옵션,draft,56,1,2,56x3,1,heading_box,
 G-342-79686,342:82238,OPTIONS,옵션,draft,56,1,2,56x3,1,heading_box,
 G-342-82364,342:82588,IN ORDER,순서대로,draft,13,1,2,13x2,2,options_item,
@@ -48,9 +48,9 @@ F-exe-soundtest,exe,EFFECT,효과음,draft,10,1,2,10x2,2,options_item,"글꼴 34
 F-exe-soundtest,exe,ANNOUNCER,아나운서,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-soundtest,exe,GRACE,그레이스,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-soundtest,exe,BAHN,반,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
-F-exe-soundtest,exe,RAXEL,랙셀,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,RAXEL,락셀,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-soundtest,exe,TOKIO,토키오,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
-F-exe-soundtest,exe,SANMAN,샌맨,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,SANMAN,산만,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-soundtest,exe,JANE,제인,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-soundtest,exe,CANDY,캔디,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-soundtest,exe,PICKY,피키,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
@@ -91,9 +91,9 @@ F-exe-bgmnames,exe,FV BAHN,FV 반,draft,13,1,2,13x2,2,options_item,"글꼴 341:0
 F-exe-bgmnames,exe,FV GRACE,FV 그레이스,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-bgmnames,exe,FV PICKY,FV 피키,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-bgmnames,exe,FV TOKIO,FV 토키오,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
-F-exe-bgmnames,exe,FV SANMAN,FV 샌맨,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,FV SANMAN,FV 산만,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-bgmnames,exe,FV CANDY,FV 캔디,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
-F-exe-bgmnames,exe,FV RAXEL,FV 랙셀,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,FV RAXEL,FV 락셀,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-bgmnames,exe,FV JANE,FV 제인,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-bgmnames,exe,FV B.M.,FV 비엠,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-bgmnames,exe,VF1 SARAH,VF1 사라,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
@@ -138,9 +138,9 @@ F-exe-bgmnames,exe,VIRTUA COP,버추어 캅,draft,13,1,2,13x2,2,options_item,"�
 F-exe-bgmnames,exe,SOUTH ISLAND,사우스 아일랜드,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-bgmnames,exe,VIPERS B.M.,바이퍼즈 비엠,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-bgmnames,exe,VIPERS JANE,바이퍼즈 제인,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
-F-exe-bgmnames,exe,VIPERS RAXEL,바이퍼즈 랙셀,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VIPERS RAXEL,바이퍼즈 락셀,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-bgmnames,exe,VIPERS CANDY,바이퍼즈 캔디,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
-F-exe-bgmnames,exe,VIPERS SANMAN,바이퍼즈 샌맨,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VIPERS SANMAN,바이퍼즈 산만,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-bgmnames,exe,VIPERS TOKIO,바이퍼즈 토키오,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-bgmnames,exe,VIPERS PICKY,바이퍼즈 피키,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
 F-exe-bgmnames,exe,VIPERS GRACE,바이퍼즈 그레이스,draft,14,1,2,13x2,2,options_item,LAYOUT: 13셀 슬롯보다 1셀 넓음(224 dot). 사전 렌더라 14셀 맵으로

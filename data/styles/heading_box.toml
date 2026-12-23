@@ -17,6 +17,8 @@ palettes = [2]
 palette_labels = ["heading"]
 measured_stroke = [3, 1]
 weight = 1.52
+font = "Galmuri11.bdf"
+body = 11
 
 [[block]]
 label = "heading"

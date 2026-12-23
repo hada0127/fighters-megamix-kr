@@ -1,5 +1,5 @@
 block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
-G-342-2588,342:3082,VS MODE,대전 모드,draft,56,1,2,56x3,1,heading_box,
+G-342-2588,342:3082,VS MODE,VS 모드,draft,56,1,2,56x3,1,heading_box,
 G-342-56994,342:57744,WITH WALL,벽 있음,draft,17,1,2,17x2,1,records_item,
 G-342-56994,342:57828,RANDOM,랜덤,draft,14,1,2,14x2,1,records_item,
 G-342-56994,342:57906,WITHOUT WALL,벽 없음,draft,23,1,2,23x2,1,records_item,

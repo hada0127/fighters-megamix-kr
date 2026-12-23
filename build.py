@@ -2,7 +2,7 @@
 """Product build: original disc + patches/<component>/writes.toml -> $FMM_OUT/disc/.
 
 usage: build.py [--rom DIR] [--work DIR] [--out DIR] [--components NAME ...]
-  --components  component folders under patches/ (default: the names listed in
+  --components  component folders under patches/, each with writes.toml or generate.py (default: the names listed in
                 patches/release.txt; give the flag with no names for an empty build = original disc)
 
 Every change is an Expected Write {writer, file, offset, expect_sha256, data}. The whole set is
@@ -15,6 +15,7 @@ build.json lists every re-packed stream under cold_boot_required: the inflate wo
 unresolved (data/fmm_limits.toml), so each one needs a cold-boot check of the product disc."""
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import shutil
@@ -37,10 +38,22 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def load_writes(patches_dir, components):
-    """Expected Writes of the named components, data decoded from hex."""
+def generated_writes(path, files):
+    """Expected Writes a component makes at build time: generate(files) of its generate.py."""
+    spec = importlib.util.spec_from_file_location('component_' + os.path.basename(os.path.dirname(path)), path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.generate(files)
+
+
+def load_writes(patches_dir, components, files):
+    """Expected Writes of the named components: generated, or from writes.toml with data decoded from hex."""
     writes = []
     for name in components:
+        generator = os.path.join(patches_dir, name, 'generate.py')
+        if os.path.isfile(generator):
+            writes += generated_writes(generator, files)
+            continue
         with open(os.path.join(patches_dir, name, 'writes.toml'), 'rb') as f:
             for w in tomllib.load(f).get('write', []):
                 writes.append(dict(w, data=bytes.fromhex(w['data'])))
@@ -176,7 +189,7 @@ def build(rom, work, out, components, patches_dir=os.path.join(ROOT, 'patches'))
         entries = listing(f)
         files = {name: read_user(f, l, (size + USR - 1) // USR)[:size]
                  for name, l, size, isdir, _ in entries if not isdir}
-    writes = load_writes(patches_dir, components)
+    writes = load_writes(patches_dir, components, files)
     new, ranges = plan_and_apply(writes, files)
     files_dir = os.path.join(work, 'build', 'files')
     os.makedirs(files_dir, exist_ok=True)

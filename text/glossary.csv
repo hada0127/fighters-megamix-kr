@@ -1,9 +1,9 @@
 term_id,source,ko,category,status,alt,basis,note
 C01,GRACE,그레이스,character,draft,,"영어 발음, 국립국어원 외래어 표기법(영어)",
 C02,BAHN,반,character,draft,,"실제 일본어 발음 음차(어두 거센소리 유지, tsu = 츠, 장음 생략, chan = 짱). 2026-12-23 사용자 결정(バーン)",
-C03,RAXEL,랙셀,character,draft,락셀,"영어 발음, 국립국어원 외래어 표기법(영어)",
+C03,RAXEL,락셀,character,approved,,"영어 발음, 국립국어원 외래어 표기법(영어)",2026-12-23 사용자 결정
 C04,TOKIO,토키오,character,draft,도키오,"실제 일본어 발음 음차(어두 거센소리 유지, tsu = 츠, 장음 생략, chan = 짱). 2026-12-23 사용자 결정",
-C05,SANMAN,샌맨,character,draft,산만,"영어 발음, 국립국어원 외래어 표기법(영어)",미확정. 일본판 サンマン
+C05,SANMAN,산만,character,approved,,일본판 이름 발음(サンマン),2026-12-23 사용자 결정. 일본판 サンマン
 C06,JANE,제인,character,draft,,"영어 발음, 국립국어원 외래어 표기법(영어)",
 C07,CANDY,캔디,character,draft,허니,"영어 발음, 국립국어원 외래어 표기법(영어)",일본판 이름은 HONEY(ハニー). USA 판 화면 표기를 따름
 C08,PICKY,피키,character,draft,,"영어 발음, 국립국어원 외래어 표기법(영어)",
@@ -24,7 +24,7 @@ C22,KAGE,카게,character,draft,가게,"실제 일본어 발음 음차(어두 �
 C23,SARAH,사라,character,draft,세라,"실제 일본어 발음 음차(어두 거센소리 유지, tsu = 츠, 장음 생략, chan = 짱). 2026-12-23 사용자 결정(サラ)",
 C24,JACKY,재키,character,draft,,"영어 발음, 국립국어원 외래어 표기법(영어)",
 C25,SHUN,슌,character,draft,순,"실제 일본어 발음 음차(어두 거센소리 유지, tsu = 츠, 장음 생략, chan = 짱). 2026-12-23 사용자 결정",
-C26,LION,리온,character,draft,라이온,"실제 일본어 발음 음차(어두 거센소리 유지, tsu = 츠, 장음 생략, chan = 짱). 2026-12-23 사용자 결정(リオン)",
+C26,LION,리온,character,approved,라이온,"실제 일본어 발음 음차(어두 거센소리 유지, tsu = 츠, 장음 생략, chan = 짱). 2026-12-23 사용자 결정(リオン)",2026-12-23 사용자 결정
 C27,DURAL,듀랄,character,draft,듀럴,"실제 일본어 발음 음차(어두 거센소리 유지, tsu = 츠, 장음 생략, chan = 짱). 2026-12-23 사용자 결정(デュラル)",
 C28,kids AKIRA,키즈 아키라,character,draft,,"영어 발음, 국립국어원 외래어 표기법(영어) + AKIRA",
 C29,kids SARAH,키즈 사라,character,draft,,"영어 발음, 국립국어원 외래어 표기법(영어) + SARAH",
@@ -38,7 +38,7 @@ C36,JOHN,존,character,draft,,"영어 발음, 국립국어원 외래어 표기�
 C37,BRYANT,브라이언트,character,draft,,"영어 발음, 국립국어원 외래어 표기법(영어)",SARAH·JACKY 의 성. BGM/스테이지 이름
 MOD01,1P MODE,1P 모드,mode,draft,,명사형 메뉴. 외래어 표기법,
 MOD02,SURVIVAL MODE,서바이벌 모드,mode,draft,,명사형 메뉴. 외래어 표기법,
-MOD03,VS MODE,대전 모드,mode,draft,VS 모드,명사형 메뉴. 뜻 번역,
+MOD03,VS MODE,VS 모드,mode,approved,,명사형 메뉴. VS 는 기호로 유지,2026-12-23 사용자 결정
 MOD04,TEAM BATTLE MODE,팀 배틀 모드,mode,draft,,명사형 메뉴. 외래어 표기법,
 MOD05,TRAINING MODE,트레이닝 모드,mode,draft,훈련 모드,명사형 메뉴. 외래어 표기법,
 MOD06,TEAM BATTLE,팀 배틀,mode,draft,,외래어 표기법,

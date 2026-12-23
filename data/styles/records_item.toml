@@ -4,10 +4,10 @@ family = "records_item"
 height = 9
 height_basis = "x"
 xscale = 2
-stroke = [4, 1]
+stroke = [3, 1]
 slant = 0.0
-spacing = 3
-word_gap = 12
+spacing = 2
+word_gap = 10
 fill_rows = [1, 2, 3, 4, 6, 7, 7, 7, 7]
 outline = 8
 outline_size = [1, 1]
@@ -15,6 +15,8 @@ palettes = [0, 1]
 palette_labels = ["selected", "normal"]
 measured_stroke = [4, 1]
 weight = 1.55
+font = "Galmuri11.bdf"
+body = 11
 
 [[block]]
 label = "selected"

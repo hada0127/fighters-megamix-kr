@@ -1,0 +1,9 @@
+# Free 4bpp cels above each VDP2 allocator bank of the menu screens (measured, docs/qa/A1b.md section 2).
+# table = screen table in 1ST_READ.DAT ({descriptor, bank << 16} pairs) that loads the cels. A bank that is not
+# listed has no proven room: its cel count may not grow. Checked by tools/text/insert.py on every build.
+
+[[bank]]
+screen = "mode select"
+table = "06085bc8"
+bank = 2
+cells = 3316

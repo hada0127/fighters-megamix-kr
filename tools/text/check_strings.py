@@ -124,7 +124,7 @@ def check_fit(where, row, errors, measured):
 def check_coverage(catalog, seen, errors):
     """Every translatable catalog block has rows, in a file of its own screens, and nothing else has."""
     wanted = {r['block_id']: set(r['screen'].split('|')) for r in catalog
-              if r['catalog_state'] == 'found' and not r['block_id'].startswith(('G-ML-', 'G-MC-'))}
+              if r['catalog_state'] in ('found', 'laid_out', 'verified') and not r['block_id'].startswith(('G-ML-', 'G-MC-'))}
     for block in wanted.keys() - seen.keys():
         errors.append(f'{block}: found in the catalog, no strings row')
     for block, screens in seen.items():

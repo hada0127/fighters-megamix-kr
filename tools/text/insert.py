@@ -1,0 +1,390 @@
+#!/usr/bin/env python3
+"""Korean menu text -> Expected Writes: text/strings + font/ + data/styles + data/screens on the unmodified disc.
+
+usage: insert.py [--files DIR] [--screen NAME ...] --preview DIR     before/after PNG of every changed map (local only)
+
+patches/korean/generate.py calls writes(files) at build time. A screen is inserted when its data/screens/<screen>.toml
+has an [insert] table; each non-`keep` row of text/strings/<screen>.csv with a map is then painted into that map:
+
+  1 erase   the original text is removed from the map image:
+              "clear" (default)  every dot becomes 0
+              "row"              every row gets the dot of its first column (header bars)
+              [[x0, y0, x1, y1], ...]  every row of a rectangle gets the dot left of it
+              {art = N, with = [maps]}  dots of index >= N are artwork behind the text: a covered dot is taken from
+                                  the listed maps that show the same artwork, else from the artwork left of it in its row
+  2 paint   the Korean line in the row's style; the fill is centred on the original fill (or placed by the options)
+  3 cells   all maps of the block share one new deduplicated cel list
+  4 pack    the new cels and maps go into the space of the old ones in the chunk (compressed when the original was),
+            and the pointers and the size word of the descriptor follow; cels added to a VRAM bank of a
+              screen must fit the free gap in patches/korean/vram_budget.toml
+
+[insert.map."<chunk>:<offset>"] options: erase, align (left|center|right, default center), x (left/centre/right dot by
+align), y (first body line), size ([w, h] cells, a new map size), pitch (lines between two lines of one text).
+[insert.map."<chunk>:<offset>".text."<source_text>"] overrides them for one text of a map that holds several.
+Original fill = dots the erase step changed. Outline dots outside the map are cut; fill dots outside it are an error."""
+import argparse
+import csv
+import functools
+import hashlib
+import os
+import subprocess
+import sys
+import tempfile
+import tomllib
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+sys.path[:0] = [os.path.join(ROOT, 'tools', 'text'), os.path.join(ROOT, 'tools', 'font')]
+import blocks  # noqa: E402
+import styled  # noqa: E402
+from blocks import CELL, EXE, archive, vdp2  # noqa: E402
+
+LIMITS = os.path.join(ROOT, 'data', 'fmm_limits.toml')
+POINTERS = os.path.join(ROOT, 'data', 'fmm_pointers.csv')
+BUDGET = os.path.join(ROOT, 'patches', 'korean', 'vram_budget.toml')
+WRITER = 'korean'
+
+
+def read_csv(path):
+    with open(path, encoding='utf-8', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+def load_screens(names=()):
+    """{screen: toml} of the screens that have an [insert] table (all, or the named ones)."""
+    folder, out = os.path.join(ROOT, 'data', 'screens'), {}
+    for file in sorted(os.listdir(folder)):
+        with open(os.path.join(folder, file), 'rb') as f:
+            data = tomllib.load(f)
+        if 'insert' in data and (not names or data['screen'] in names):
+            out[data['screen']] = data
+    return out
+
+
+@functools.cache
+def style(name, zoom):
+    return styled.zoomed(styled.load_style(os.path.join(ROOT, 'data', 'styles', name + '.toml')), zoom)
+
+
+@functools.cache
+def painted(text, name, zoom):
+    """({(x, y): index}, fill dots, baseline, body lines): fill starts at x = 0, y = 0 is the first body line."""
+    spec = style(name, zoom)
+    dots, info = styled.paint_style(text, spec)
+    fill = {p for p, v in dots.items() if v in spec['fill_rows'] and v != spec.get('outline')}
+    left, top = min(x for x, _ in fill), info['baseline'] - info['body'] + 1
+    return ({(x - left, y - top): v for (x, y), v in dots.items()}, {(x - left, y - top) for x, y in fill},
+            info['body'])
+
+
+def erase(image, how, siblings=()):
+    """(image without its text, set of dots that were text)."""
+    h, w = len(image), len(image[0])
+    out = [row[:] for row in image]
+    if how == 'clear':
+        out = [[0] * w for _ in range(h)]
+    elif how == 'row':
+        out = [[row[0]] * w for row in image]
+    elif isinstance(how, dict):
+        art = how['art']
+        for y in range(h):
+            for x in range(w):
+                if 0 < image[y][x] < art:
+                    seen = {s[y][x] for s in siblings if y < len(s) and x < len(s[0])}
+                    behind = {v for v in seen if v >= art}
+                    if len(behind) > 1:
+                        raise ValueError(f'maps show different artwork at {x},{y}: {sorted(behind)}')
+                    left = [v for v in out[y][:x] if v >= art]
+                    hidden = all(0 < v < art for v in seen) and left and out[y][x - 1] >= art
+                    out[y][x] = behind.pop() if behind else left[-1] if hidden else 0
+    else:
+        for x0, y0, x1, y1 in how:
+            for y in range(y0, y1):
+                out[y][x0:x1] = [image[y][x0 - 1] if x0 else 0] * (x1 - x0)
+    return out, {(x, y) for y in range(h) for x in range(w) if out[y][x] != image[y][x]}
+
+
+def place(image, removed, row, opts):
+    """Paint one strings row into image (in place). removed: dots of the original text it replaces."""
+    where = f"{row['block_id']} {row['map']} {row['source_text']!r}"
+    lines = row['ko'].split('\\n')
+    parts = [painted(t, row['style'], int(row['zoom'])) for t in lines]
+    body = parts[0][2]
+    pitch = opts.get('pitch', body + 5)
+    x0, x1 = min(x for x, _ in removed), max(x for x, _ in removed)
+    y0, y1 = min(y for _, y in removed), max(y for _, y in removed)
+    align = opts.get('align', 'center')
+    anchor = opts.get('x', {'left': x0, 'center': (x0 + x1 + 1) / 2, 'right': x1 + 1}[align])
+    top = opts.get('y', round((y0 + y1 + 1 - body - pitch * (len(lines) - 1)) / 2))
+    for i, (dots, fill, _) in enumerate(parts):
+        width = max(x for x, _ in fill) + 1
+        left = round(anchor - {'left': 0, 'center': width / 2, 'right': width}[align])
+        for (x, y), v in dots.items():
+            px, py = x + left, y + top + i * pitch
+            if 0 <= py < len(image) and 0 <= px < len(image[0]):
+                image[py][px] = v
+            elif (x, y) in fill:
+                raise ValueError(f'{where}: {row["ko"]!r} leaves the {len(image[0])}x{len(image)} map at {px},{py}')
+
+
+def resized(image, size):
+    """The image cut or padded (with the last column's / 0 rows') dots to size [w, h] cells."""
+    w, h = size[0] * CELL, size[1] * CELL
+    out = [(row + [row[-1]] * (w - len(row)))[:w] for row in image[:h]]
+    return out + [[0] * w for _ in range(h - len(out))]
+
+
+def compose(block, rows, options):
+    """{map offset: (image, changed)} of every map of the block with its Korean rows painted."""
+    by_map, out = {}, {}
+    for row in rows:
+        if row['style'] != 'keep' and row['ko'] != row['source_text']:
+            by_map.setdefault(int(row['map'].split(':')[1]), []).append(row)
+    unknown = by_map.keys() - block.maps.keys()
+    if unknown:
+        raise ValueError(f'{block.id}: no map {sorted(unknown)}')
+    for offset in block.maps:
+        image = block.image(offset)
+        if offset not in by_map:
+            out[offset] = image, False
+            continue
+        opts = options.get(f'{block.chunk}:{offset}', {})
+        how = opts.get('erase', 'clear')
+        siblings = [block.image(o) for o in how['with']] if isinstance(how, dict) else ()
+        new, removed = erase(image, how, siblings)
+        if 'size' in opts:
+            new = resized(new, opts['size'])
+        for row in by_map[offset]:
+            own = {**opts, **opts.get('text', {}).get(row['source_text'], {})}
+            place(new, own_dots(removed, own), row, own)
+        out[offset] = new, True
+    return out
+
+
+def own_dots(removed, opts):
+    """The removed dots inside the text's own `box` (all without one)."""
+    if 'box' not in opts:
+        return removed
+    x0, y0, x1, y1 = opts['box']
+    return {(x, y) for x, y in removed if x0 <= x < x1 and y0 <= y < y1}
+
+
+def to_cells(block, images):
+    """(cel bytes, {map offset: map bytes}) of a block's images; a cell keeps the palette bits of its position."""
+    index, cels, maps = {}, [], {}
+    for offset, (image, changed) in images.items():
+        w0, h0, old = block.map_cells(offset)
+        w, h = len(image[0]) // CELL, len(image) // CELL
+        entries = []
+        for cy in range(h):
+            for cx in range(w):
+                cel = tuple(image[cy * CELL + y][cx * CELL + x] for y in range(CELL) for x in range(CELL))
+                if cel not in index:
+                    index[cel] = len(cels)
+                    cels.append(list(cel))
+                palette = old[cy * w0 + cx] & 0xF000 if cx < w0 and cy < h0 else old[0] & 0xF000
+                entries.append(index[cel] | palette)
+        maps[offset] = b''.join(v.to_bytes(2, 'big') for v in [w, h] + entries)
+    if len(cels) > 0x400:
+        raise ValueError(f'{block.id}: {len(cels)} cels, a map entry reaches 1024')
+    return vdp2.encode_cells(cels, 4), maps
+
+
+@functools.cache
+def packed(raw):
+    """Smallest gzip member of raw: zopfli, whose output the game's inflate reads like zlib's."""
+    with tempfile.NamedTemporaryFile() as f:
+        f.write(raw)
+        f.flush()
+        r = subprocess.run(['zopfli', '-c', '--i15', f.name], capture_output=True)
+    if r.returncode:
+        raise ValueError(f'zopfli failed: {r.stderr.decode().strip()}')
+    return min(r.stdout, archive.gzip_bytes(raw), key=len)
+
+
+class Item:
+    """One stream to store again: old place, new bytes, and the executable words that point at it."""
+
+    def __init__(self, stream, raw, pointer, name):
+        self.old, self.raw, self.pointer, self.name = stream, raw, pointer, name
+        same = raw == stream.raw
+        self.data = packed(raw) if stream.gzip and not same else None if same else raw
+        self.new_offset = None
+
+    def bytes_of(self, chunk):
+        return self.data if self.data is not None else chunk[self.old.offset:self.old.offset + self.old.size]
+
+
+def free_runs(items):
+    """Merged [start, end) runs of the items' old places."""
+    runs = []
+    for start, end in sorted((i.old.offset, i.old.offset + i.old.size) for i in items):
+        if runs and start <= runs[-1][1] + 1:
+            runs[-1][1] = max(runs[-1][1], end)
+        else:
+            runs.append([start, end])
+    return runs
+
+
+def pack(chunk_id, chunk, items, align=2):
+    """Give every item a new offset inside the items' old places (largest first, tightest run)."""
+    runs = free_runs(items)
+    room = sum(e - s for s, e in runs)
+    need = sum(-(-len(i.bytes_of(chunk)) // align) * align for i in items)
+    left = []
+    for item in sorted(items, key=lambda i: -len(i.bytes_of(chunk))):
+        size = len(item.bytes_of(chunk))
+        fits = [r for r in runs if -(-r[0] // align) * align + size <= r[1]]
+        if not fits:
+            left.append(item)
+            continue
+        run = min(fits, key=lambda r: r[1] - r[0])
+        item.new_offset = -(-run[0] // align) * align
+        run[0] = item.new_offset + size
+    if left:
+        names = ', '.join(f'{i.name} {len(i.bytes_of(chunk))}' for i in left)
+        raise ValueError(f'chunk {chunk_id}: {need} bytes for {room} bytes of room ({need - room:+d}); no place for {names}')
+    return room - need
+
+
+def check_stream(chunk_id, chunk, item, rows, entries):
+    """Pointer record and consumer limits of a stream whose place or size changes (data/fmm_pointers.csv, fmm_limits.toml)."""
+    if item.old.gzip and item.data is not None:
+        kind, file, offset = archive.pointer_for(rows, chunk_id, item.old.offset)
+        if kind not in ('abs_lwram', 'abs_vdp1') or (file, offset) != (EXE, item.pointer):
+            raise ValueError(f'{item.name}: pointer {item.pointer:#x} is not the confirmed one')
+        archive.check_limits(entries, chunk_id, len(chunk), item.old.size, len(item.data), len(item.old.raw), len(item.raw))
+
+
+def direct_write(file, offset, old, new):
+    return {'writer': WRITER, 'file': file, 'offset': offset, 'expect_sha256': hashlib.sha256(old).hexdigest(),
+            'data': new}
+
+
+def store(disc, chunk_id, work):
+    """Expected Writes for [(block, cel bytes, {map: bytes})] of one chunk."""
+    chunk = disc.chunk(chunk_id)
+    rows, entries = archive.pointer_rows(POINTERS), archive.consumers(LIMITS, chunk_id)
+    items, out = [], []
+    for block, cels, maps in work:
+        items.append(Item(block.cels, cels, block.src_pointer, f'{block.id} cels'))
+        items += [Item(block.maps[o], maps[o], block.map_pointers[o], f'{block.id} map {o}') for o in block.maps]
+        if len(cels) != block.size:
+            at = block.size_field
+            out.append(direct_write(EXE, at, disc.exe[at:at + 4], len(cels).to_bytes(4, 'big')))
+    for item in items:
+        check_stream(chunk_id, chunk, item, rows, entries)
+    spare = pack(chunk_id, chunk, items)
+    new = bytearray(chunk)
+    runs = free_runs(items)
+    for start, end in runs:
+        new[start:end] = b'\0' * (end - start)
+    base = work[0][0].base
+    for item in items:
+        data = item.bytes_of(chunk)
+        new[item.new_offset:item.new_offset + len(data)] = data
+        if item.new_offset != item.old.offset:
+            old = disc.exe[item.pointer:item.pointer + 4]
+            out.append(direct_write(EXE, item.pointer, old, (base + item.new_offset).to_bytes(4, 'big')))
+    file, lo = (EXE, 0) if chunk_id == 'exe' else ('FMM_DATA.DAT', disc.spans[chunk_id][0])
+    out += [direct_write(file, lo + s, chunk[s:e], bytes(new[s:e])) for s, e in runs if chunk[s:e] != new[s:e]]
+    return out, spare
+
+
+def screen_banks(exe, address):
+    """[(screen table address, bank)] of the screens that load a descriptor: runs of {descriptor, bank << 16} pairs."""
+    def pair(at):
+        first, bank = blocks.u32(exe, at), blocks.u32(exe, at + 4)
+        return blocks.EXE_BASE <= first < blocks.EXE_BASE + len(exe) and not bank & 0xFFFF and bank >> 16 < 8
+    out, at = [], exe.find(address.to_bytes(4, 'big'))
+    while at >= 0:
+        if at % 4 == 0 and pair(at):
+            start = at
+            while pair(start - 8):
+                start -= 8
+            out.append((blocks.EXE_BASE + start, blocks.u32(exe, at + 4) >> 16))
+        at = exe.find(address.to_bytes(4, 'big'), at + 1)
+    return out
+
+
+def check_budget(exe, sizes, budget):
+    """sizes: [(block, new cel count)]. Cels added to one VRAM bank of a screen must fit its free gap."""
+    gaps = {(int(b['table'], 16), b['bank']): b['cells'] for b in budget}
+    growth = {}
+    for block, cels in sizes:
+        for key in screen_banks(exe, block.address):
+            growth[key] = growth.get(key, 0) + cels - block.size // 32
+    over = [f'screen table {t:08x} bank {b}: {n:+d} cels, free {gaps.get((t, b), 0)}'
+            for (t, b), n in sorted(growth.items()) if n > gaps.get((t, b), 0)]
+    if over:
+        raise ValueError('VRAM budget exceeded: ' + '; '.join(over))
+
+
+def changed_blocks(disc, screens):
+    """[(block, images)] of every block that a listed screen inserts text into."""
+    sources = {r['block_id']: r['source'] for r in read_csv(os.path.join(ROOT, 'text', 'catalog.csv'))}
+    out = []
+    for name, data in screens.items():
+        by_block = {}
+        for row in read_csv(os.path.join(ROOT, 'text', 'strings', name + '.csv')):
+            if ':' in row['map']:
+                by_block.setdefault(row['block_id'], []).append(row)
+        for block_id, rows in by_block.items():
+            if any(r['ko'] != r['source_text'] for r in rows):
+                block = disc.block(block_id, sources[block_id])
+                out.append((block, compose(block, rows, data['insert'].get('map', {}))))
+    return out
+
+
+def writes(files, names=(), report=lambda text: None):
+    """Every Expected Write of the inserted screens."""
+    disc, work, out = blocks.Disc(files), {}, []
+    for block, images in changed_blocks(disc, load_screens(names)):
+        cels, maps = to_cells(block, images)
+        report(f'{block.id}: cels {block.size // 32} -> {len(cels) // 32}')
+        work.setdefault(block.chunk, []).append((block, cels, maps))
+    with open(BUDGET, 'rb') as f:
+        check_budget(disc.exe, [(b, len(c) // 32) for part in work.values() for b, c, _ in part], tomllib.load(f)['bank'])
+    for chunk_id, entries in work.items():
+        found, spare = store(disc, chunk_id, entries)
+        report(f'chunk {chunk_id}: {spare} bytes free')
+        out += found
+    return out
+
+
+def preview(files, names, folder):
+    """PNG per changed map: original above Korean (grey levels, dot 0 dark blue)."""
+    from PIL import Image
+    os.makedirs(folder, exist_ok=True)
+
+    def picture(image):
+        img = Image.new('RGB', (len(image[0]), len(image)))
+        img.putdata([(0, 0, 64) if v == 0 else (v * 17,) * 3 for row in image for v in row])
+        return img
+    for block, images in changed_blocks(blocks.Disc(files), load_screens(names)):
+        for offset, (image, changed) in images.items():
+            if changed:
+                a, b = picture(block.image(offset)), picture(image)
+                both = Image.new('RGB', (max(a.width, b.width), a.height + b.height + 2), (90, 0, 0))
+                both.paste(a, (0, 0))
+                both.paste(b, (0, a.height + 2))
+                both.resize((both.width * 2, both.height * 2), Image.NEAREST).save(
+                    os.path.join(folder, f'{block.chunk}_{block.cels.offset}_{offset}.png'))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--files', default=os.path.join(os.environ.get('FMM_WORK', 'work'), 'files'))
+    ap.add_argument('--screen', action='append', default=[])
+    ap.add_argument('--preview')
+    a = ap.parse_args()
+    files = blocks.load_files(a.files)
+    if a.preview:
+        preview(files, a.screen, a.preview)
+    print(f'insert: {len(writes(files, a.screen, print))} writes')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, KeyError, styled.RenderError) as e:
+        sys.exit(f'insert: {e}')
