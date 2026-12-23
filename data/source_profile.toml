@@ -1,0 +1,59 @@
+# Source disc profile: Fighters Megamix (USA), Redump BIN/CUE (hashes: docs/INPUT-SHA256SUMS).
+# Paths are relative to the source disc folder (--rom / $FMM_ROM). Facts from tools/disc/discfs.py.
+
+[disc]
+cue = "Fighters Megamix (USA)/Fighters Megamix (USA).cue"
+layout = "file-per-track"
+tracks = 42            # Track 01 data + Tracks 02-42 audio
+input_files = 43       # 42 .bin + .cue
+
+[track01]
+file = "Fighters Megamix (USA)/Fighters Megamix (USA) (Track 01).bin"
+mode = "MODE1/2352"
+sector_size = 2352
+user_offset = 16
+user_size = 2048
+sectors = 25254
+bytes = 59397408
+filesystem = "ISO9660"
+
+# ISO9660 root directory, ordered by LBA
+[[file]]
+name = "1ST_READ.DAT"
+lba = 21
+size = 571480
+
+[[file]]
+name = "FMM_DATA.DAT"
+lba = 301
+size = 27715584
+
+[[file]]
+name = "SEL_DATA.DAT"
+lba = 13834
+size = 13392
+
+[[file]]
+name = "BUP_DATA.DAT"
+lba = 13841
+size = 1336
+
+[[file]]
+name = "MOV_DATA.DAT"
+lba = 13842
+size = 23057934
+
+[[file]]
+name = "FMM__CPY.TXT"
+lba = 25101
+size = 36
+
+[[file]]
+name = "FMM__ABS.TXT"
+lba = 25102
+size = 22
+
+[[file]]
+name = "FMM__BIB.TXT"
+lba = 25103
+size = 113
