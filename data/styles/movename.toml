@@ -1,0 +1,56 @@
+# Style spec "movename" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "movename"
+height = 15
+height_basis = "cap"
+xscale = 1
+stroke = [2, 2]
+slant = 0.0
+spacing = 2
+fill_rows = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+outline = 2
+outline_size = [2, 2]
+palettes = [12, 13]
+palette_labels = ["normal", "selected"]
+measured_stroke = [2, 2]
+weight = 1.69
+
+[[block]]
+label = "normal"
+state = "training_moves.state"
+layer = 2
+rect = [84, 38, 300, 61]
+screen = [704, 448]
+palette = 12
+cap_height = 15
+x_height = 10
+baseline = 18
+left = 12
+stroke = [2, 2]
+weight = 1.71
+slant = 0.0
+spacing = 3
+fill_rows = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+outline = 2
+outline_size = [2, 2]
+fill_pixels = 376
+
+[[block]]
+label = "selected"
+state = "training_moves.state"
+layer = 2
+rect = [92, 110, 228, 133]
+screen = [704, 448]
+palette = 13
+cap_height = 15
+x_height = 10
+baseline = 18
+left = 4
+stroke = [2, 2]
+weight = 1.69
+slant = 0.0
+spacing = 2
+fill_rows = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+outline = 2
+outline_size = [2, 2]
+fill_pixels = 537

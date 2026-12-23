@@ -1,0 +1,59 @@
+# Style spec "pause_line" written by tools/font/style_analyze.py (measured from original blocks).
+# Top-level keys are what tools/font/styled.py renders with; [[block]] keeps every measurement.
+family = "pause_line"
+height = 20
+height_basis = "cap"
+xscale = 1
+stroke = [2, 2]
+slant = 0.0
+spacing = 2
+word_gap = 9
+fill_rows = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+outline = 3
+outline_size = [2, 2]
+palettes = [13, 1]
+palette_labels = ["selected", "normal"]
+measured_stroke = [2, 2]
+weight = 1.69
+
+[[block]]
+label = "selected"
+state = "pause.state"
+layer = 2
+rect = [210, 150, 462, 182]
+screen = [704, 448]
+palette = 13
+cap_height = 21
+x_height = 15
+baseline = 23
+left = 4
+stroke = [2, 2]
+weight = 1.74
+slant = 0.0
+spacing = 2
+word_gap = 11
+fill_rows = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+outline = 3
+outline_size = [2, 2]
+fill_pixels = 1220
+
+[[block]]
+label = "normal"
+state = "pause.state"
+layer = 2
+rect = [210, 206, 510, 234]
+screen = [704, 448]
+palette = 1
+cap_height = 20
+x_height = 15
+baseline = 23
+left = 4
+stroke = [2, 2]
+weight = 1.69
+slant = 0.0
+spacing = 2
+word_gap = 9
+fill_rows = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+outline = 3
+outline_size = [2, 2]
+fill_pixels = 1450
