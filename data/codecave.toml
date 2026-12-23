@@ -1,0 +1,31 @@
+# Code caves for SH-2 patches (owner: task A2; see docs/qa/A2.md for evidence).
+# offset = file offset in 1ST_READ.DAT; SH-2 address = 0x06004000 + offset.
+# Feature tasks write only inside their own owner's ranges. Need more room -> ask the main session.
+#
+# All three ranges are inside the debug-menu code block 0x0603675E-0x06037588
+# ("BACKUP DEBUG / BOOK KEEP / HYPER MODE / ALL CLEAR CHARACTERS" menu). The only references
+# into that block from outside the debug menu are scene-table records 50/51
+# (0x060209BC -> 0x0603675E, 0x060209CC -> 0x0603685C). Entering that debug scene after the
+# patch would run patch code, not the menu: a feature task that wants it unreachable must
+# point those records elsewhere through its own Expected Write.
+
+[[cave]]
+file = "1ST_READ.DAT"
+offset = 0x32760        # 0x06036760
+size = 0x40             # 64 B
+owner = "unlock"
+evidence = "docs/qa/A2.md#caves"
+
+[[cave]]
+file = "1ST_READ.DAT"
+offset = 0x327A0        # 0x060367A0
+size = 0x200            # 512 B
+owner = "hires"
+evidence = "docs/qa/A2.md#caves"
+
+[[cave]]
+file = "1ST_READ.DAT"
+offset = 0x329A0        # 0x060369A0
+size = 0xBE8            # 3048 B, ends at 0x06037588 (next scene's code)
+owner = "pausecmd"
+evidence = "docs/qa/A2.md#caves"
