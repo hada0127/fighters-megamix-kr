@@ -15,4 +15,4 @@
 # Original-derived image assets (extracted / AI-regenerated) stay local; ship via patch only
 /assets-local/
 __pycache__/
-.venv/
+.venv
