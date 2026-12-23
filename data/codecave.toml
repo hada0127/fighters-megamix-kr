@@ -32,8 +32,13 @@ size = 0xA5E
 
 [[protected]]
 file = "1ST_READ.DAT"
-offset = 0x331CA        # 0x060371CA-0x06037588: the rest of it, behind the strings HOURS and TIMES
-size = 0x3BE
+offset = 0x331CA        # 0x060371CA-0x060373F4: the rest of it, behind the strings HOURS and TIMES
+size = 0x22A
+
+[[protected]]
+file = "1ST_READ.DAT"
+offset = 0x33406        # 0x06037406-0x06037588: and behind the string TRAINING OK COUNT
+size = 0x182
 
 [[protected]]
 file = "1ST_READ.DAT"
