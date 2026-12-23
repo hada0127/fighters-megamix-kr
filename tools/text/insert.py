@@ -43,14 +43,13 @@ import csv
 import functools
 import hashlib
 import os
-import subprocess
 import sys
-import tempfile
 import tomllib
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 sys.path[:0] = [os.path.join(ROOT, 'tools', 'text'), os.path.join(ROOT, 'tools', 'font')]
 import blocks  # noqa: E402
+import dynamic_gzip  # noqa: E402
 import glyph_font  # noqa: E402
 import styled  # noqa: E402
 from blocks import CELL, EXE, archive, vdp2  # noqa: E402
@@ -220,25 +219,13 @@ def to_cells(block, images):
     return vdp2.encode_cells(cels, 4), maps
 
 
-@functools.cache
-def packed(raw):
-    """Smallest gzip member of raw: zopfli, whose output the game's inflate reads like zlib's."""
-    with tempfile.NamedTemporaryFile() as f:
-        f.write(raw)
-        f.flush()
-        r = subprocess.run(['zopfli', '-c', '--i15', f.name], capture_output=True)
-    if r.returncode:
-        raise ValueError(f'zopfli failed: {r.stderr.decode().strip()}')
-    return min(r.stdout, archive.gzip_bytes(raw), key=len)
-
-
 class Item:
     """One stream to store again: old place, new bytes, and the executable words that point at it."""
 
-    def __init__(self, stream, raw, pointer, name):
+    def __init__(self, stream, raw, pointer, name, compress=archive.gzip_bytes):
         self.old, self.raw, self.pointer, self.name = stream, raw, pointer, name
         same = raw == stream.raw
-        self.data = packed(raw) if stream.gzip and not same else None if same else raw
+        self.data = compress(raw) if stream.gzip and not same else None if same else raw
         self.new_offset = None
 
     def bytes_of(self, chunk):
@@ -301,7 +288,8 @@ def store(disc, chunk_id, work):
     items, out = [], []
     for block, cels, maps in work:
         items.append(Item(block.cels, cels, block.src_pointer, f'{block.id} cels'))
-        items += [Item(block.maps[o], maps[o], block.map_pointers[o], f'{block.id} map {o}') for o in block.maps]
+        items += [Item(block.maps[o], maps[o], block.map_pointers[o], f'{block.id} map {o}', dynamic_gzip.compress)
+                  for o in block.maps]
         if len(cels) != block.size:
             at = block.size_field
             out.append(direct_write(EXE, at, disc.exe[at:at + 4], len(cels).to_bytes(4, 'big')))

@@ -10,6 +10,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'text'))
 import blocks  # noqa: E402
 import insert  # noqa: E402
+import qa_screens  # noqa: E402
 from blocks import archive, vdp2  # noqa: E402
 
 ROW = {'block_id': 'G-1-0', 'map': '1:0', 'source_text': 'AB', 'ko': '가', 'style': 'records_item', 'zoom': '1'}
@@ -164,6 +165,13 @@ class StoreTests(unittest.TestCase):
             insert.check_budget(bytes(exe), [(block, 15)], budget)
         with self.assertRaisesRegex(ValueError, 'free 0'):
             insert.check_budget(bytes(exe), [(block, 11)], [])
+
+
+class MissingTests(unittest.TestCase):
+    def test_inside_or_replaced(self):
+        old = {'WINS': [[0, 0, 9, 9]], 'same': [[0, 0, 9, 9]], 'part': [[1, 1, 5, 5]], 'gone': [[20, 0, 29, 9]]}
+        self.assertEqual(qa_screens.missing(old, {'WINS': [[0, 0, 5, 9]]}), ['gone'])
+        self.assertEqual(qa_screens.missing(old, {}), ['WINS', 'gone', 'same'])
 
 
 if __name__ == '__main__':

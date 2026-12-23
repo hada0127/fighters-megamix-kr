@@ -7,12 +7,14 @@ Both discs run the scenario with tools/run/runner.py. For every shot frame:
   - in the savestates, every inserted map (tools/text/insert.py) is searched in the 4bpp layers by its cel contents:
     the old map in the control, the new map in the Korean build; so are the letters of an extended glyph font;
   - the dots that differ outside the screen area of those maps must be 0. The Korean build may load a few frames
-    earlier or later, so the best control frame within +-N (default 12) counts.
-Prints one line per shot and writes OUT/report.json. Exit 1 when a shot has dots that differ outside the maps, or an
-old map of the control has no new map in the Korean build ("missing")."""
+    earlier or later, so the best control frame within +-N (default 12) counts;
+  - a menu whose main loop always ends too late loses button presses; it must not when the control's loop is in time.
+Prints one line per shot and writes OUT/report.json. Exit 1 when a shot has dots that differ outside the maps, an old
+map of the control has no new map in the Korean build ("missing"), or a loop that is always late."""
 import argparse
 import json
 import os
+import struct
 import subprocess
 import sys
 
@@ -21,6 +23,7 @@ import blocks  # noqa: E402
 import insert  # noqa: E402
 from blocks import CELL, ROOT, vdp2  # noqa: E402
 
+LOOPS = 0x6E7B8         # work RAM high: word that counts the passes of the main loop that ended before the next frame
 LETTER_CELS = 2         # different cels of a font on screen that count as its letters (one alone can be a frame line)
 
 
@@ -45,14 +48,22 @@ def inserted_maps(files):
     return out
 
 
+def letters(cels):
+    """Cel contents of a font, one-colour cels left out."""
+    return {cel for cel in (bytes(cels[i:i + 32]) for i in range(0, len(cels) - 31, 32)) if len(set(cel)) > 1}
+
+
 def glyph_cells(files):
-    """[(name, old cel contents, new cel contents)] of the fonts of letter-by-letter text (one-colour cels left out)."""
+    """[(name, old cel contents, new cel contents)] of the fonts of letter-by-letter text. The letters of an English font
+    that a Korean one replaces ([insert.share]) count as old letters of that one."""
     out = []
     disc, screens = blocks.Disc(files), insert.load_screens()
+    replaced = {}
+    for english, font, _ in insert.shares(disc, screens):
+        replaced.setdefault(font.id, set()).update(letters(english.cels.raw))
     for block, cels, *_ in insert.extended_fonts(disc, screens) + insert.redrawn_fonts(disc, screens):
-        old, new = ({cel for cel in (bytes(c[i:i + 32]) for i in range(0, len(c) - 31, 32)) if len(set(cel)) > 1}
-                    for c in (block.cels.raw, cels))
-        out.append((block.id + '/letters', old, new - old))
+        old = letters(block.cels.raw)
+        out.append((block.id + '/letters', old | replaced.get(block.id, set()), letters(cels) - old))
     return out
 
 
@@ -119,12 +130,14 @@ def located(state, maps, fonts, which, dx=0):
 
 
 def missing(old, new):
-    """Old maps without a new map, but not a match inside another old map (a word that a larger map repeats)."""
+    """Old maps without a new map, but not a match inside another old map (a word that a larger map repeats) or at the
+    place of a replaced one (two screens with the same word)."""
     def inside(a, b):
-        return a != b and a[0] >= b[0] and a[1] >= b[1] and a[2] <= b[2] and a[3] <= b[3]
-    every = [r for rects in old.values() for r in rects]
+        return a[0] >= b[0] and a[1] >= b[1] and a[2] <= b[2] and a[3] <= b[3]
+    every = [(r, name in new) for name, rects in old.items() for r in rects]
     return sorted(name for name, rects in old.items() if name not in new
-                  and not all(any(inside(r, other) for other in every) for r in rects))
+                  and not all(any(inside(r, other) and (r != other or replaced) for other, replaced in every)
+                              for r in rects))
 
 
 def outside(a, b, boxes):
@@ -151,6 +164,15 @@ def run(disc, scenario, out):
         raise ValueError(r.stderr.strip().splitlines()[-1])
 
 
+def loop_count(path):
+    """Passes of the game's main loop that ended in time so far, from a savestate (work RAM is stored as little endian words)."""
+    with open(path, 'rb') as f:
+        data = f.read()
+    name = b'WorkRAMH'
+    high, low = struct.unpack_from('<2H', data, data.index(name) + len(name) + 4 + LOOPS)
+    return high << 16 | low
+
+
 def picture(folder, frame):
     from PIL import Image
     name = next(f for f in sorted(os.listdir(folder)) if f.startswith(f'f{frame:06d}_'))
@@ -158,7 +180,8 @@ def picture(folder, frame):
 
 
 def compare(scenario, korean, control, out, maps, fonts, drift):
-    """Run both discs; [{frame, maps, missing, outside, drift, bbox}] per shot."""
+    """Run both discs; [{frame, maps, missing, outside, drift, bbox, loops}] per shot; loops = passes of
+    the main loop in time since the shot before, [Korean, control]."""
     with open(scenario) as f:
         sc = json.load(f)
     frames = sorted(map(int, sc['shots']))
@@ -171,7 +194,9 @@ def compare(scenario, korean, control, out, maps, fonts, drift):
             json.dump({**sc, 'presses': presses, 'end': max(shots) + 1, 'shots': {str(n): None for n in shots},
                        'states': [n - 1 for n in frames]}, f)
         run(disc, path, os.path.join(out, name))
+    last = {}
     for n in frames:
+        passed = {k: loop_count(os.path.join(out, k, f's{n - 1:06d}.state')) for k in ('kor', 'ctl')}
         states = {k: vdp2.load_state(os.path.join(out, k, f's{n - 1:06d}.state')) for k in ('kor', 'ctl')}
         shot = picture(os.path.join(out, 'kor'), n)
         top = (shot.height - vdp2.screen_size(states['kor']['regs'])[1]) // 2       # the picture has a border above
@@ -184,7 +209,9 @@ def compare(scenario, korean, control, out, maps, fonts, drift):
             tries.update({(d, dx): outside(shot, picture(os.path.join(out, 'ctl'), n + d), boxes) for d in near})
         best = min(tries, key=lambda k: (tries[k][0], abs(k[0]), k[1]))
         rows.append({'frame': n, 'maps': sorted(new), 'missing': missing(old, new),
-                     'outside': tries[best][0], 'bbox': tries[best][1], 'drift': best[0]})
+                     'outside': tries[best][0], 'bbox': tries[best][1], 'drift': best[0],
+                     'loops': [passed[k] - last.get(k, passed[k]) for k in passed]})
+        last = passed
     shown = {name for r in rows for name in r['maps']}      # blinking text: off in one build, on a frame earlier in the other
     for r in rows:
         r['missing'] = [name for name in r['missing'] if name not in shown]
@@ -208,10 +235,10 @@ def main():
         with open(os.path.join(a.out, name, 'report.json'), 'w') as f:
             json.dump(rows, f, indent=1)
         for r in rows:
-            fail = r['outside'] or r['missing']
+            fail = r['outside'] or r['missing'] or r['loops'][0] == 0 < r['loops'][1]
             bad += bool(fail)
             print(f"{'FAIL' if fail else 'ok  '} {name} f{r['frame']}: {len(r['maps'])} maps, missing {r['missing']}, "
-                  f"outside {r['outside']} {r['bbox'] or ''} (control frame {r['drift']:+d})")
+                  f"outside {r['outside']} {r['bbox'] or ''} (control frame {r['drift']:+d}, loops in time {r['loops']})")
     return 1 if bad else 0
 
 
