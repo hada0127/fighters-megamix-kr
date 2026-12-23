@@ -5,9 +5,10 @@ usage: make_patch.py [--rom DIR] [--out DIR] [--name NAME]
   reads  <out>/disc/<Track 01> and <out>/disc/build.json (written by build.py)
   writes <out>/patch/<name>.xdelta and <name>.json {track, source_sha256, result_sha256}
 
-Payload check (plan D7): every literal (ADD/RUN) the patch carries must lie inside a registered
-write range of build.json or inside the EDC/ECC field of a sector holding one. Any other literal
-fails the run and no patch is left behind. The literal table is printed."""
+The patch is written by vcdiff.py: unchanged bytes and everything the source holds elsewhere are copies.
+Payload check (plan D7), on the finished file as xdelta3 reads it: every literal (ADD/RUN) must lie inside a
+registered write range of build.json or inside the EDC/ECC field of a sector holding one, and no literal may hold
+8 bytes in a row that occur anywhere in the source track. Otherwise the run fails and no patch is left behind."""
 import argparse
 import hashlib
 import json
@@ -16,6 +17,9 @@ import re
 import shutil
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vcdiff  # noqa: E402
 
 SEC, EDC = 2352, 2064  # EDC, zero field and P/Q ECC: bytes 2064..2351 of a MODE1 sector
 TRACK01 = 'Fighters Megamix (USA)/Fighters Megamix (USA) (Track 01).bin'
@@ -63,16 +67,19 @@ def outside(lits, allowed):
     return [l for l in lits if not any(s <= l[0] and l[0] + l[1] <= e for s, e in allowed)]
 
 
-def check_payload(patch, track_ranges):
-    """Print the literal table; fail if any literal lies outside the allowed ranges."""
+def check_payload(patch, source, target, track_ranges):
+    """Fail if a literal lies outside the allowed ranges or carries bytes of the source; print the totals."""
     pd = subprocess.run(['xdelta3', 'printdelta', patch], check=True, capture_output=True, text=True).stdout
     lits = literals(pd)
-    for pos, size, kind in lits:
-        print(f'literal {kind} track+{pos:#x} sector {pos // SEC} +{pos % SEC} size {size}')
-    print(f'literals {len(lits)} bytes {sum(l[1] for l in lits)} patch {os.path.getsize(patch)}')
     bad = outside(lits, allowed_ranges(track_ranges))
     if bad:
         raise ValueError(f'literal outside registered ranges at track+{bad[0][0]:#x} size {bad[0][1]}')
+    found = vcdiff.source_index(source, target, [(pos, pos + size) for pos, size, _ in lits])
+    if found:
+        raise ValueError(f'{len(found)} literal strings occur in the source, first at track+{min(found.values()):#x}')
+    edc = sum(size for pos, size, _ in lits if pos % SEC >= EDC)
+    print(f'literals {len(lits)} bytes {sum(l[1] for l in lits)} (EDC/ECC {edc}) patch {os.path.getsize(patch)}; '
+          f'outside registered ranges 0, {vcdiff.GRAM}-byte strings of the source 0')
 
 
 def make_patch(rom, out, name):
@@ -87,10 +94,12 @@ def make_patch(rom, out, name):
         raise ValueError('source or product sha256 differs from build.json')
     os.makedirs(os.path.join(out, 'patch'), exist_ok=True)
     patch = os.path.join(out, 'patch', name + '.xdelta')
-    subprocess.run(['xdelta3', '-e', '-9', '-S', 'none', '-A', '-f', '-B', str(os.path.getsize(src)),
-                    '-s', src, tgt, patch], check=True)
+    with open(src, 'rb') as f, open(tgt, 'rb') as g:
+        source, target = f.read(), g.read()
+    with open(patch, 'wb') as f:
+        f.write(vcdiff.encode(source, target, SEC, allowed_ranges(manifest['track_ranges'])))
     try:
-        check_payload(patch, manifest['track_ranges'])
+        check_payload(patch, source, target, manifest['track_ranges'])
     except BaseException:
         os.remove(patch)
         raise

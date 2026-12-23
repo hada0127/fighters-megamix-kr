@@ -3,11 +3,13 @@ Run: python -m unittest discover -s tests"""
 import importlib.util
 import os
 from pathlib import Path
+import random
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).parents[1]
 spec = importlib.util.spec_from_file_location('make_patch', ROOT / 'tools/patch/make_patch.py')
@@ -59,12 +61,39 @@ class PatchTests(unittest.TestCase):
             path.write_bytes(data)
             tgt = os.path.join(d, 'tgt.bin')
             rebuild.rebuild(src, files, tgt)
-            patch = os.path.join(d, 'p.xdelta')
-            subprocess.run(['xdelta3', '-e', '-9', '-S', 'none', '-A', '-f', '-s', src, tgt, patch], check=True)
+            source, target = Path(src).read_bytes(), Path(tgt).read_bytes()
             start = 20 * 2352 + 16 + 100
-            mp.check_payload(patch, [[start, start + 8]])
+            ranges = [[start - 40, start + 40]]                 # wider than the change: the rest must be copied
+            patch = Path(d, 'p.xdelta')
+            patch.write_bytes(mp.vcdiff.encode(source, target, 2352, mp.allowed_ranges(ranges)))
+            mp.check_payload(patch, source, target, ranges)
+            back = Path(d, 'back.bin')
+            subprocess.run(['xdelta3', '-d', '-f', '-s', src, patch, back], check=True)
+            self.assertEqual(back.read_bytes(), target)
             with self.assertRaisesRegex(ValueError, 'literal outside'):
-                mp.check_payload(patch, [])
+                mp.check_payload(patch, source, target, [])
+            with self.assertRaisesRegex(ValueError, 'occur in the source'):
+                mp.check_payload(patch, source + target, target, ranges)
+            with self.assertRaisesRegex(ValueError, 'differs outside'):
+                mp.vcdiff.encode(source, target, 2352, [])
+
+    @unittest.skipUnless(shutil.which('xdelta3'), 'xdelta3 not installed')
+    def test_moved_and_repeated_data_across_windows(self):
+        rnd = random.Random(1)
+        source = rnd.randbytes(40000)
+        new = rnd.randbytes(300)
+        target = bytearray(source)
+        target[5000:9000] = source[20000:24000]                 # moved
+        target[12000:12300] = target[30000:30300] = new         # repeated
+        target[16380:16390] = bytes(10)                         # across a window end
+        ranges = [[5000, 9000], [12000, 12300], [16380, 16390], [30000, 30300]]
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(mp.vcdiff, 'WINDOW', 16384):
+            src, patch, back = (Path(d, n) for n in 'spb')
+            src.write_bytes(source)
+            patch.write_bytes(mp.vcdiff.encode(source, bytes(target), 2352, ranges))
+            subprocess.run(['xdelta3', '-d', '-f', '-s', src, patch, back], check=True)
+            self.assertEqual(back.read_bytes(), target)
+            self.assertLess(patch.stat().st_size, 900)
 
 
 if __name__ == '__main__':
