@@ -306,7 +306,7 @@ Hien,히엔,ja,"국립국어원 일본어 표기, 장음 생략",
 Hiendan,히엔단,ja,"국립국어원 일본어 표기, 장음 생략",
 Hienkaikyaku,히엔카이캬쿠,ja,"국립국어원 일본어 표기, 장음 생략",
 Hientoukyaku,히엔토캬쿠,ja,"국립국어원 일본어 표기, 장음 생략",
-Hienyoushuu,히엔요슈,ja,"국립국어원 일본어 표기, 장음 생략",원문에 끊는 표시 없음. 듀랄 표에 Hien Youshuu 로 띄어 쓴 같은 기술이 있어 hien-youshuu 로 읽음
+Hienyoushuu,히엔요슈,ja,"국립국어원 일본어 표기, 장음 생략","원문에 끊는 표시 없음. 듀랄 표에 Hien Youshuu 로 띄어 쓴 이름이 있어 hien-youshuu 로 읽음(입력은 다름, 같은 기술인지는 미확인)"
 High,하이,en,국립국어원 영어 표기,
 Hiji,히지,ja,"국립국어원 일본어 표기, 장음 생략",
 Hip,힙,en,국립국어원 영어 표기,
