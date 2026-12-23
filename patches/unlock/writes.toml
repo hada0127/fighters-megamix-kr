@@ -12,3 +12,55 @@ file = "BUP_DATA.DAT"
 offset = 0xA8
 expect_sha256 = "644e8e35d9b4d26e187864570d3d89df63137046709907c5ba71bd921d486c55"  # 07FF85FF
 data = "FFFFFFFF"
+
+# +0x102 / 0x0609FB02: option unlock bits. The original default 0x060F
+# lacks bits granted later by the completion checks at 0x06037BA6-0x06037C4C.
+[[write]]
+writer = "unlock"
+file = "BUP_DATA.DAT"
+offset = 0x102
+expect_sha256 = "b6ab33666ebe6081591b2ed2a37a3460cee51ad0fa55804762733a28c149284b"
+data = "07FF"
+
+# +0x104 / 0x0609FB04: nine course-completion bits used by those checks.
+[[write]]
+writer = "unlock"
+file = "BUP_DATA.DAT"
+offset = 0x104
+expect_sha256 = "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+data = "01FF"
+
+# Boot's save-init call at 0x0602050C: only its function-pointer literal is
+# redirected. The jsr delay slot remains nop; unlock.s calls the original
+# function first, saves/restores PR, and preserves r0 for the caller's test.
+[[write]]
+writer = "unlock"
+file = "1ST_READ.DAT"
+offset = 0x1C5E8
+expect_sha256 = "5e20720cc5e837f47cc17825481f6a7ea290033deb4050ec7aed9ac46fd2a38b"
+data = "06036760"
+
+# Assembled and disassembly-checked with tools/asm/sh2asm.py.
+[[write]]
+writer = "unlock"
+file = "1ST_READ.DAT"
+offset = 0x32760
+expect_sha256 = "d33b466e490b529f13263a072e6783ed2be8e355433d3da952325ee80c838c02"
+data = "4F22D108410B00096203D107E0FF2102D106900F2101D106900D210160234F26000B00090603523C0609FAA80609FB020609FB0407FF01FF"
+
+# Records 50/51 enter the debug-menu block containing all three allocated
+# caves. Redirect both to the same no-op handlers as records 52/53. Shared
+# block ownership requires the integration owner to deduplicate this write.
+[[write]]
+writer = "unlock"
+file = "1ST_READ.DAT"
+offset = 0x1C9BC
+expect_sha256 = "8c09dcc4b10b55f110b75010a862e5fe4f2bf8fcf6bfbf34ed93cf4ef3f34827"
+data = "0602EC800602EC80"
+
+[[write]]
+writer = "unlock"
+file = "1ST_READ.DAT"
+offset = 0x1C9CC
+expect_sha256 = "0ffde13ee7ddf6b47b63d0f6f0e33ec641f561aa41d288372702f6dc3328cf83"
+data = "0602EC800602EC80"
