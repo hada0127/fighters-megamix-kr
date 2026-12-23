@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Two-pass SH-2 encoder for tools/pausecmd/pausecmd.src -> annotated hex.
 mkwrites.py calls assemble() at build time; the command line writes the same text to a file for
-reading. mkwrites.py re-checks it instruction by instruction with tools/asm/sh2asm.py (capstone).
+reading. The mnemonics in that text are capstone's reading of the encoded words, so tools/asm/sh2asm.py, which mkwrites.py
+runs on it, only proves that every word is a valid instruction - not that it is the one the source asked for. That the
+routines do what the source says is shown by the emulator checks (check32.py, check_modes.py, check_training.py).
 usage: sh2enc.py SRC OUT.s   (prints label addresses)
 Source lines: 'label:', '.org ADDR', '.long VALUE|label', '.word V', '.align4', 'instr ; comment',
 Label operands: mov.l/mov.w @label,Rn; bt/bf/bra/bsr label.
