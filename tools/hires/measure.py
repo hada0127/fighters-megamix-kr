@@ -2,7 +2,9 @@
 """Gate G2 measurements (task P1) on savestates written by tools/hires/run.py.
 
 usage:
-  measure.py align ORIG_DIR ALIGN_DIR          frame offset of the patched disc (prints it; exit 1 if none)
+  measure.py align ORIG_DIR ALIGN_DIR OUT.json frame offset of the patched disc per stage and moving
+                                               scene -> {stage: N, "moving:<scene>": N} (exit 1 if a
+                                               stage has no single matching frame or a scene none)
   measure.py baseline ORIG_DIR OUT.json        thresholds from the original disc only
   measure.py check ORIG_DIR PATCH_DIR BASE.json [OUT.json]
                                                G2 criteria 1-3 on the patched disc; exit 1 if any fails
@@ -111,19 +113,33 @@ def pause_frames(g2, st):
     return {f'P+{f}': entry + f for f in g2['pause_fields']} | {'still': entry + g2['still_field']}
 
 
-def cmd_align(orig, align_dir):
-    g2, offsets = run.load(), set()
+def matches(orig_dir, frame, align_dir):
+    """Offsets N such that align_dir/s(frame+N) has the same VDP1 command X coordinates."""
+    want = state(orig_dir, frame).command_xs()
+    return [int(f[1:7]) - frame for f in sorted(os.listdir(align_dir)) if f.endswith('.state')
+            and abs(int(f[1:7]) - frame) <= run.ALIGN_SEARCH and state(align_dir, int(f[1:7])).command_xs() == want]
+
+
+def cmd_align(orig, align_dir, out):
+    """A stage needs exactly one match. A moving scene may be static (lose pose: several equal frames);
+    then the match nearest its stage's offset is taken (all of them show the same state)."""
+    g2, offsets = run.load(), {}
     for name, st in g2['stages'].items():
-        frame = st['pause'] - g2['align_before_pause']
-        want = state(os.path.join(orig, name), frame).command_xs()
-        d = os.path.join(align_dir, name)
-        hits = [int(f[1:7]) - frame for f in sorted(os.listdir(d)) if f.endswith('.state')
-                and state(d, int(f[1:7])).command_xs() == want]
+        hits = matches(os.path.join(orig, name), st['pause'] - g2['align_before_pause'], os.path.join(align_dir, name))
         print(f'{name}: offsets {hits}')
-        offsets.update(hits[:1] if len(hits) == 1 else [None])
-    if len(offsets) != 1 or None in offsets:
-        sys.exit('align: no single offset matches every stage')
-    print(f'offset {offsets.pop()}')
+        if len(hits) != 1:
+            sys.exit(f'align: {name} has no single matching frame')
+        offsets[name] = hits[0]
+    mv = g2['moving']
+    targets = {k: f for k, (f, _) in mv['scenes'].items()} | {'comb': mv['comb_frames'][0]}
+    for name, frame in targets.items():
+        hits = matches(os.path.join(orig, 'moving'), frame, os.path.join(align_dir, 'moving'))
+        print(f'moving:{name}: offsets {hits}')
+        if not hits:
+            sys.exit(f'align: moving {name} has no matching frame')
+        offsets[f'moving:{name}'] = min(hits, key=lambda h: abs(h - offsets[mv['stage']]))
+    with open(out, 'w') as f:
+        json.dump(offsets, f)
 
 
 def cmd_baseline(orig, out):
@@ -200,9 +216,10 @@ def cmd_check(orig, patch, base_path, out=None):
     with open(base_path) as f:
         base = json.load(f)
     with open(os.path.join(patch, 'run.json')) as f:
-        offset = json.load(f)['offset']
-    res, ok = {'offset': offset, 'stages': {}, 'moving': {}}, True
+        offsets = json.load(f)['offsets']
+    res, ok = {'offsets': offsets, 'stages': {}, 'moving': {}}, True
     for name, st in g2['stages'].items():
+        offset = offsets[name]
         od, pd = os.path.join(orig, name), os.path.join(patch, name)
         res['stages'][name] = {}
         for k, frame in pause_frames(g2, st).items():
@@ -216,7 +233,7 @@ def cmd_check(orig, patch, base_path, out=None):
         res['stages'][name]['registers'] = still
     od, pd = os.path.join(orig, 'moving'), os.path.join(patch, 'moving')
     for name, (frame, box) in g2['moving']['scenes'].items():
-        r = check_moving(od, pd, frame, offset, box, base['moving'][name])
+        r = check_moving(od, pd, frame, offsets[f'moving:{name}'], box, base['moving'][name])
         res['moving'][name] = r
         ok &= passed(r)
         print(f'moving  {name:9} {"PASS" if passed(r) else "FAIL"} fd={r["a_field_diff"]:.3f} same={r["same_state"]} '
@@ -232,8 +249,8 @@ def cmd_check(orig, patch, base_path, out=None):
 
 def main(argv):
     try:
-        if argv[1:2] == ['align'] and len(argv) == 4:
-            return cmd_align(argv[2], argv[3])
+        if argv[1:2] == ['align'] and len(argv) == 5:
+            return cmd_align(*argv[2:])
         if argv[1:2] == ['baseline'] and len(argv) == 4:
             return cmd_baseline(argv[2], argv[3])
         if argv[1:2] == ['check'] and len(argv) in (5, 6):

@@ -14,22 +14,29 @@ V1_REGS = ('VDP1_TVMR', 'VDP1_FBCR', 'PTMR', 'EDSR', 'FBDrawWhich', 'VDP1_SysCli
 FB_W, FB_H = 512, 256
 
 
-def sections(buf):
-    """{section: {var: bytes}} of a savestate buffer."""
+def var_offsets(buf):
+    """{(section, var): (offset, size)} of a savestate buffer."""
     p, out = 32, {}
     while p + 36 <= len(buf):
         name = buf[p:p + 32].split(b'\0')[0].decode('latin1')
         size = struct.unpack_from('<I', buf, p + 32)[0]
         p += 36
-        end, var = p + size, {}
+        end = p + size
         while p < end:
             n = buf[p]
             key = buf[p + 1:p + 1 + n].decode('latin1')
             sz = struct.unpack_from('<I', buf, p + 1 + n)[0]
             p += 5 + n
-            var[key] = buf[p:p + sz]
+            out[(name, key)] = (p, sz)
             p += sz
-        out[name] = var
+    return out
+
+
+def sections(buf):
+    """{section: {var: bytes}} of a savestate buffer."""
+    out = {}
+    for (sec, var), (p, sz) in var_offsets(buf).items():
+        out.setdefault(sec, {})[var] = buf[p:p + sz]
     return out
 
 
