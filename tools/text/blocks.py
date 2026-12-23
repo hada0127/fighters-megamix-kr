@@ -59,6 +59,7 @@ class Block:
         self.cels = Stream(chunk_data, src - self.base, self.size)
         self.map_pointers = {}                         # map offset -> file offset of its pointer in the executable
         self.maps = {}                                 # map offset -> Stream
+        self.widths = {}                               # offset -> width of a table taken in by add_table
         self.tables = {}                               # offset -> pointer of the map list entries that are no maps
         for i in range(ident >> 16):
             pointer = map_list - EXE_BASE + 4 * i
@@ -71,8 +72,10 @@ class Block:
                     self.tables[offset] = pointer
         self.cells = vdp2.decode_cells(self.cels.raw[:self.size], 4)
 
-    def add_table(self, chunk_data, offset, entries):
-        """Treat a glyph table (map entries without a {w, h} header) as a map of one row."""
+    def add_table(self, chunk_data, offset, entries, width):
+        """Treat a glyph table (map entries without a {w, h} header) as a map `width` cells wide: glyphs of that width
+        lie below each other."""
+        self.widths[offset] = width
         self.map_pointers[offset] = self.tables[offset]
         self.maps[offset] = Stream(chunk_data, offset, entries * 2)
 
@@ -80,7 +83,7 @@ class Block:
         """(w, h, [map entries])."""
         raw = self.maps[offset].raw
         if offset in self.tables:
-            return len(raw) // 2, 1, struct.unpack(f'>{len(raw) // 2}H', raw)
+            return self.widths[offset], len(raw) // 2 // self.widths[offset], struct.unpack(f'>{len(raw) // 2}H', raw)
         w, h = struct.unpack_from('>HH', raw)
         return w, h, struct.unpack_from(f'>{w * h}H', raw, 4)
 
