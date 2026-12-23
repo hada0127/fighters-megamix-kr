@@ -37,7 +37,8 @@ Options of a map = [insert] < [insert.block."<block_id>"] < [insert.map."<chunk>
   colours  {"<style index>" = map index} when the block's palette order differs from the style's; 0 = not drawn
   tables   (of a block) {"<offset>" = entries} glyph tables of the game that use the same cels; they are kept
   drop     part of the Korean text that stays original artwork and is not painted
-Original fill = dots the erase step changed. Outline dots outside the map are cut; fill dots outside it are an error."""
+Original fill = dots the erase step changed; the whole map when it held no text (a new text is placed by x and y).
+Outline dots outside the map are cut; fill dots outside it are an error."""
 import argparse
 import csv
 import functools
@@ -187,6 +188,7 @@ def compose(block, rows, insert):
         how = boxes or opts.get('erase', 'clear')
         siblings = [block.image(o) for o in how['with']] if isinstance(how, dict) else ()
         new, removed = erase(image, how, siblings)
+        removed = removed or {(x, y) for y in range(len(image)) for x in range(len(image[0]))}
         if 'size' in opts:
             new = resized(new, fitted(by_map[offset][0], opts, len(image) // CELL)['size'])
         for row in by_map[offset]:

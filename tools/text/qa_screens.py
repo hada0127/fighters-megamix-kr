@@ -21,6 +21,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blocks  # noqa: E402
 import insert  # noqa: E402
+import training_moves  # noqa: E402
 from blocks import CELL, ROOT, vdp2  # noqa: E402
 
 LOOPS = 0x6E7B8         # work RAM high: word that counts the passes of the main loop that ended before the next frame
@@ -32,9 +33,18 @@ def cell_maps(cels, maps):
     out = {}
     for offset, raw in maps.items():
         w, h = raw[1], raw[3]
-        cells = [(int.from_bytes(raw[4 + 2 * i:6 + 2 * i], 'big') & 0x3FF) * 32 for i in range(w * h)]
+        cells = [(int.from_bytes(raw[4 + 2 * i:6 + 2 * i], 'big') & 0xFFF) * 32 for i in range(w * h)]
         out[offset] = [[bytes(cels[c:c + 32]) for c in cells[y * w:y * w + w]] for y in range(h)]
     return out
+
+
+def added_text(old, new):
+    """(old, new) cells of a map; when the old one is one repeated cel, no old cells and the part with the new text."""
+    if len({c for row in old for c in row}) > 1:
+        return old, new
+    changed = [(x, y) for y, row in enumerate(new) for x, c in enumerate(row) if c != old[0][0]]
+    (x0, x1), (y0, y1) = ((min(v), max(v) + 1) for v in zip(*changed))
+    return [], [row[x0:x1] for row in new[y0:y1]]
 
 
 def inserted_maps(files):
@@ -44,7 +54,25 @@ def inserted_maps(files):
         cels, maps = insert.to_cells(block, images)
         old = cell_maps(block.cels.raw, {o: s.raw for o, s in block.maps.items() if o not in block.tables})
         new = cell_maps(cels, {o: raw for o, raw in maps.items() if o not in block.tables})
-        out += [(f'{block.id}/{o}', old[o], new[o]) for o, (_, changed) in images.items() if changed]
+        out += [(f'{block.id}/{o}', *added_text(old[o], new[o])) for o, (_, changed) in images.items() if changed]
+    return out
+
+
+def split_maps(cels, maps, header):
+    """{number: [[cel content]]} of maps that lie one after the other without the size header."""
+    size = 2 * header[1] * header[3]
+    return cell_maps(cels, {n: header + maps[n * size:(n + 1) * size] for n in range(len(maps) // size)})
+
+
+def training_maps(files):
+    """[(name, old cells, new cells)] of the move names and conditions of the training mode."""
+    out = []
+    for game, built in training_moves.lists_of(files):
+        for part, (cels, maps, width) in built.items():
+            old, header = game[part], struct.pack('>2H', width, training_moves.ROWS)
+            before = split_maps(game['data'][old['tiles']:], game['data'][old['maps']:][:len(maps)], header)
+            after = split_maps(cels, maps, header)
+            out += [(f"{game['name']} {part} {n}", before[n], after[n]) for n in before]
     return out
 
 
@@ -118,8 +146,11 @@ def located(state, maps, fonts, which, dx=0):
         layer = layer_cells(state, n, dx)
         if layer:
             grid, rect = layer
+            shown = {c for row in grid for c in row}
             for m in maps:
                 cells = m[which]
+                if not any(c in shown and any(c) for row in cells for c in row):
+                    continue
                 out.setdefault(m[0], []).extend(rect(x, y, len(cells[0]), len(cells)) for x, y in find(grid, cells))
             for f in fonts:
                 cels = {c for row in grid for c in row if c in f[which]}
@@ -229,7 +260,7 @@ def main():
     ap.add_argument('--drift', type=int, default=12)
     a = ap.parse_args()
     files, bad = blocks.load_files(a.files), 0
-    maps, fonts = inserted_maps(files), glyph_cells(files)
+    maps, fonts = inserted_maps(files) + training_maps(files), glyph_cells(files)
     for scenario in a.scenario:
         name = os.path.splitext(os.path.basename(scenario))[0]
         rows = compare(scenario, a.korean, a.control, os.path.join(a.out, name), maps, fonts, a.drift)

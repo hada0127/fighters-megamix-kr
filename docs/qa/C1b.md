@@ -97,4 +97,4 @@ pair reads 5 + 6 sectors; the largest pair (DURAL, KUMACHAN: 7 + 7) was not meas
 - `text/movelist/sanman.csv` and `movelist_terms.csv` still say 샌맨, but DECISIONS (2026-12-23) says 산만. Both files and
   the glossary have to change together; not done here (the terms file belongs to T4).
 - Navigation is by page; the one-line scrolling of C1a is gone.
-- The pause menu does not say that A opens the list (labels: T4). The training mode's own list stays English.
+- Closed in [C2](C2.md): the hint "A 기술표" in the pause box, and Korean names in the training mode's own list.

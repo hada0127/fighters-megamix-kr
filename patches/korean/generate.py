@@ -4,8 +4,9 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'text'))
 import insert  # noqa: E402
+import training_moves  # noqa: E402
 
 
 def generate(files):
     """files = {disc file name: original bytes}; called by build.py."""
-    return insert.writes(files)
+    return insert.writes(files) + training_moves.writes(files)

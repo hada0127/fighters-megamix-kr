@@ -49,6 +49,15 @@ class BlockTests(unittest.TestCase):
         self.assertIsNone(blocks.split_source('exe:names'))
 
 
+class ComposeTests(unittest.TestCase):
+    def test_new_text_in_a_map_without_text(self):
+        block = types.SimpleNamespace(id='G-1-0', chunk=1, maps={0: None}, image=lambda offset: grid(8, 4))
+        image, changed = insert.compose(block, [ROW], {'align': 'right', 'x': 60, 'y': 8})[0]
+        dots = {(x, y) for y, row in enumerate(image) for x, v in enumerate(row) if v}
+        self.assertTrue(changed)
+        self.assertEqual(max(x for x, y in dots if image[y][x] != insert.style('records_item', 1).get('outline')), 59)
+
+
 class EraseTests(unittest.TestCase):
     def test_row_and_rect(self):
         image = grid(2, 1, 9)
@@ -172,6 +181,12 @@ class MissingTests(unittest.TestCase):
         old = {'WINS': [[0, 0, 9, 9]], 'same': [[0, 0, 9, 9]], 'part': [[1, 1, 5, 5]], 'gone': [[20, 0, 29, 9]]}
         self.assertEqual(qa_screens.missing(old, {'WINS': [[0, 0, 5, 9]]}), ['gone'])
         self.assertEqual(qa_screens.missing(old, {}), ['WINS', 'gone', 'same'])
+
+    def test_text_added_to_an_empty_map(self):
+        old = [[b'.'] * 4 for _ in range(3)]
+        new = [[b'.'] * 4, [b'.', b'a', b'.', b'b'], [b'.'] * 4]
+        self.assertEqual(qa_screens.added_text(old, new), ([], [[b'a', b'.', b'b']]))
+        self.assertEqual(qa_screens.added_text(new, old), (new, old))
 
 
 if __name__ == '__main__':

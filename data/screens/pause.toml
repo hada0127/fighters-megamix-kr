@@ -12,6 +12,12 @@ erase = "pattern"
 align = "left"
 y = 5
 
+[insert.map."340:66186"]        # the box: hint below the three lines, white with the black outline of the selected line
+align = "right"
+x = 376
+y = 189
+colours = {"2" = 3}
+
 [insert.redraw."G-341-0"]       # "1P PAUSE": letters A U S E (codes 14-1f, two cels each, three codes per letter) -> syllables
 rows = ["F-hud-pause"]
 word = "일시정지"
