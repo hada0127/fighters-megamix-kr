@@ -1,10 +1,15 @@
-# Consumer limits for FMM_DATA.DAT edits (task A1; addresses and reasoning in docs/qa/A1.md).
+# Consumer limits for FMM_DATA.DAT edits (task A1, menu entries task A1b; addresses and reasoning in
+# docs/qa/A1.md and docs/qa/A1b.md).
 #
 # A limit field of 0 grants no growth: either the bound is unknown or the entry does not cover
 # that dimension. Growth above the original size is allowed only by a "confirmed" entry whose
 # chunks list contains the chunk. A chunk with gzip streams that no entry lists is treated as
 # unresolved. max_compressed = bytes the loader reads for the whole chunk (sectors * 2048),
 # max_decompressed = inflate output of one stream, max_upload = bytes copied to VRAM per stream.
+# Menu cel streams (A1b): the VRAM upload is the descriptor size field (desc+4), not the stream length, so a
+# grown stream also needs that field patched. max_upload = min over every (screen, bank) that holds one of the
+# chunk's gzip streams of (bank free gap + smallest such stream there), so one stream at max_upload grows by at
+# most its bank's gap. Streams sharing a bank on one screen share that gap (per-bank table in docs/qa/A1b.md).
 
 [chunk_table]
 status = "confirmed"
@@ -21,42 +26,42 @@ evidence = "loader entry 0x0602DF54 (survey 0x0602DF58 is inside its prologue): 
 [[consumer]]
 name = "menu_lwram_340"
 chunks = [340]
-max_compressed = 110592
+max_compressed = 237568
 max_decompressed = 0
 max_upload = 0
 stream_align = 2
 status = "confirmed"
-evidence = "call 0x0602EA00 loads chunk 0x154 to 0x00200000; limit = original 54 sectors (same bytes, same range). Growth past the original sector count unresolved: next live LWRAM user not established (0x00224000 is a loader destination, candidate)"
+evidence = "call 0x0602EA00 loads chunk 0x154 to 0x00200000. A1b: read bound 0x0023A000 (116 sectors) = fight texture inflate buffer (0x0602E648, A1). Canary 0xA5 in LWRAM 0x0021B000-0x0023A000 after the 340 load (f3370) and 0x0021F000-0x0023A000 from f800: intact through 1P char select, course select, fight and pause (only 344's own load wrote 0x0021F000-0x00222FFF), screenshots identical. Inflate growth stays forbidden (menu_inflate_dest: HUD streams inflate to 0x060A7000 over live fight data). Pause cels are raw (no inflate): upload = desc size 0x06084CE0 (0x1BA0), VRAM gap after it 0x1440 on the measured 1P fight"
 
 [[consumer]]
 name = "menu_lwram_341"
 chunks = [341]
-max_compressed = 124928
-max_decompressed = 0
-max_upload = 0
+max_compressed = 237568
+max_decompressed = 98368
+max_upload = 109056
 stream_align = 2
 status = "confirmed"
-evidence = "call 0x0602E9C4 loads chunk 0x155 to 0x00200000; limit = original 61 sectors. Growth past it unresolved"
+evidence = "call 0x0602E9C4 loads chunk 0x155 to 0x00200000. A1b: read bound 0x0023A000 (LWRAM canary 0x0021F000-0x0023A000 from f800 intact through title, mode select, options, records, survival char select; fight texture buffer starts 0x0023A000). Walker 0x0603994C inflates to staging *(0x06094CFC) then copies desc size: 341 screens use staging 0x060B7000 (free to 0x060E1000, canary from 0x060BAE00 intact, only the load table 0x060BB000-0x060BB0E9 written) or 0x060A7000 (free to 0x060E1000); the title load is bounded by its own original 98368-byte inflate (0x060B7000-0x060CF040), so max_decompressed = 98368. PoC 341@9124 15872->24064 B with desc 0x06084608 = 0x5E00: allocator moved 341@16108 to VRAM 0x7600, maps follow, frames identical to original shifted 2 frames. max_upload: mode select bank2 gap 0x19E80 + 341@16108 0xB80"
 
 [[consumer]]
 name = "menu_vdp1_342"
 chunks = [342]
 max_compressed = 98304
-max_decompressed = 0
-max_upload = 0
+max_decompressed = 172032
+max_upload = 16384
 stream_align = 2
 status = "confirmed"
-evidence = "call 0x0602E9E4 loads chunk 0x156 to 0x05C63000 (VDP1 VRAM; resident through mode/option/character select, savestates). Limit = original 48 sectors, ends 0x05C7B000. Hardware ceiling 0x05C80000 (118784 bytes); use of 0x05C7B000-0x05C7FFFF not established, so growth unresolved"
+evidence = "call 0x0602E9E4 loads chunk 0x156 to 0x05C63000 (VDP1 VRAM; resident through mode/option/character select, savestates). Limit = original 48 sectors, ends 0x05C7B000. A1b: VDP1 0x05C7C000-0x05C7EFFF written at f870 (code-like data), 0x05C7FC00 at f690, 0x05C7F000 in fights, so no growth past 0x05C7B000. Inflate: 342 streams go through staging 0x060B7000 (options) or 0x060A7000 (character select), both free to 0x060E1000 (canary), so max_decompressed = 0x2A000. max_upload: bank1 at VRAM 0x3C000 (records, team, character select) gap 0x3D80 + 342@56676 0x280"
 
 [[consumer]]
 name = "menu_lwram_344"
 chunks = [344]
-max_compressed = 143360
-max_decompressed = 0
-max_upload = 0
+max_compressed = 237568
+max_decompressed = 172032
+max_upload = 58528
 stream_align = 2
 status = "confirmed"
-evidence = "call 0x0602EA38 loads chunk 0x158 to 0x00200000; limit = original 70 sectors (ends 0x00223000). Growth past it unresolved"
+evidence = "call 0x0602EA38 loads chunk 0x158 to 0x00200000 (team game type, team/1P character select, course select). A1b: read bound 0x0023A000 (LWRAM canary from f800 overwritten only by 344's own load up to 0x00223000, intact through team and 1P paths into the fight). Inflate staging 0x060B7000 (team) or 0x060A7000 (1P character/course select), free to 0x060E1000 (canary), max_decompressed = 0x2A000. max_upload: team bank2 gap 0xD040 + 344@0 0x1460"
 
 [[consumer]]
 name = "menu_lwram_349"
@@ -112,12 +117,12 @@ evidence = "texture chunk u16@(0x06081CA8+28c+2k) loaded by call 0x0602E60A to 0
 
 [[consumer]]
 name = "menu_inflate_dest"
-chunks = [340, 341, 342, 344, 349, 351]
+chunks = [340, 349, 351]
 max_compressed = 0
 max_decompressed = 0
 max_upload = 0
 status = "unresolved"
-evidence = "descriptor walker 0x0603994C: u16 magic check needs an even src (mov.w 0x0603994E); gzip -> inflate to VDP2 address *(r9)+table 0x06095A60, or to staging *(0x06094CFC) then memcpy descriptor size @(4,desc) bytes; non-gzip -> raw memcpy of that size. Inflate has no output bound and what follows each destination is not established. Impact: decompressed size must stay <= original"
+evidence = "descriptor walker 0x0603994C: u16 magic check needs an even src (mov.w 0x0603994E); gzip -> inflate to staging *(0x06094CFC) then memcpy desc size @(4,desc) (direct VRAM only when staging is 0); non-gzip -> raw memcpy of that size. A1b resolved 341/342/344 (their entries). Still open: 340 HUD streams inflate to staging 0x060A7000 during the fight, where stage data is live (fight writes 0x060A0000-0x060BB000); 349 (character-name screen) and 351 (staff roll, descriptors inside the chunk) were not reached at runtime. Impact: decompressed size must stay <= original"
 
 [[consumer]]
 name = "stage_inflate_dest"
