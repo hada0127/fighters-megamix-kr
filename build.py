@@ -8,12 +8,11 @@ usage: build.py [--rom DIR] [--work DIR] [--out DIR] [--components NAME ...]
 Every change is an Expected Write {writer, file, offset, expect_sha256, data}. The whole set is
 checked against the unmodified source first, then applied once. Overlapping writes, an expectation
 mismatch, a write into a protected range of data/codecave.toml or any final difference outside the
-registered ranges fail the build with no output.
+registered ranges fail the build. The disc folder is changed only by a finished build (track, cue, links to the audio
+tracks and build.json together); a failed one keeps the earlier result. The source folder is never an output.
 FMM:<chunk>:<stream offset> writes edit a decompressed gzip member; tools/fmm/archive.py
 re-packs it and its file changes are registered as derived writes of writer "fmm". Such a write may
-add `move = true` to relocate the stream even when it fits its slot (exercises the pointer path).
-build.json lists every re-packed stream under cold_boot_required: the inflate work area is
-unresolved (data/fmm_limits.toml), so each one needs a cold-boot check of the product disc."""
+add `move = true` to relocate the stream even when it fits its slot (exercises the pointer path)."""
 import argparse
 import hashlib
 import importlib.util
@@ -26,8 +25,10 @@ import tomllib
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'disc'))
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'fmm'))
+sys.path.insert(0, os.path.join(ROOT, 'tools', 'patch'))
 import archive  # noqa: E402
 import verify_source  # noqa: E402
+from apply_patch import check_separate, staged  # noqa: E402
 from discfs import SEC, TRACK01, USR, listing, read_user  # noqa: E402
 from rebuild import rebuild  # noqa: E402
 
@@ -194,54 +195,50 @@ def track_ranges(entries, ranges):
 
 def build(rom, work, out, components, patches_dir=os.path.join(ROOT, 'patches')):
     """Build Track 01 and the disc folder; return the manifest dict."""
-    err = verify_source.check(rom, verify_source.load_sums(verify_source.SUMS))
+    sums = verify_source.load_sums(verify_source.SUMS)
+    err = verify_source.check(rom, sums)
     if err:
         raise ValueError('source ' + err)
     track = os.path.join(rom, TRACK01)
+    src_dir, disc, files_dir = os.path.dirname(track), os.path.join(out, 'disc'), os.path.join(work, 'build', 'files')
+    check_separate(src_dir, disc)
+    check_separate(src_dir, files_dir)
     with open(track, 'rb') as f:
         entries = listing(f)
         files = {name: read_user(f, l, (size + USR - 1) // USR)[:size]
                  for name, l, size, isdir, _ in entries if not isdir}
     writes = load_writes(patches_dir, components, files)
     new, ranges = plan_and_apply(writes, files)
-    files_dir = os.path.join(work, 'build', 'files')
     os.makedirs(files_dir, exist_ok=True)
     for name, data in files.items():
         with open(os.path.join(files_dir, name), 'wb') as f:
             f.write(new.get(name, data))
-    disc = os.path.join(out, 'disc')
-    target = os.path.join(disc, os.path.basename(TRACK01))
-    tmp = target + '.tmp'
-    rebuild(track, files_dir, tmp)
-    with open(track, 'rb') as a, open(tmp, 'rb') as b:
-        src, img = a.read(), b.read()
-    tr = track_ranges(entries, ranges)
-    allowed = {s // SEC for s, _ in tr}  # each track range lies inside one sector
-    changed = {i for i in range(len(src) // SEC) if src[i * SEC:(i + 1) * SEC] != img[i * SEC:(i + 1) * SEC]}
-    if changed - allowed:
-        os.remove(tmp)
-        raise ValueError(f'unregistered sector change {sorted(changed - allowed)[:5]}')
-    os.replace(tmp, target)
-    src_dir = os.path.dirname(track)
-    for name in sorted(os.listdir(src_dir)):
-        link = os.path.join(disc, name)
-        if name == os.path.basename(TRACK01):
-            continue
-        if name.endswith('.cue'):
-            shutil.copyfile(os.path.join(src_dir, name), link)
-        elif not os.path.lexists(link):
-            os.symlink(os.path.abspath(os.path.join(src_dir, name)), link)
-    manifest = {
-        'track': os.path.basename(TRACK01),
-        'source_sha256': sha256(src),
-        'result_sha256': sha256(img),
-        'components': list(components),
-        'writes': [{'writer': w, 'file': f, 'offset': s, 'size': e - s} for w, f, s, e in sorted(ranges, key=lambda r: (r[1], r[2]))],
-        'track_ranges': tr,
-        'cold_boot_required': sorted({w['file'] for w in writes if w['file'].startswith('FMM:')}),
-    }
-    with open(os.path.join(disc, 'build.json'), 'w') as f:
-        json.dump(manifest, f, indent=1)
+    with staged(disc) as stage:
+        target = os.path.join(stage, os.path.basename(TRACK01))
+        rebuild(track, files_dir, target)
+        with open(track, 'rb') as a, open(target, 'rb') as b:
+            src, img = a.read(), b.read()
+        tr = track_ranges(entries, ranges)
+        allowed = {s // SEC for s, _ in tr}  # each track range lies inside one sector
+        changed = {i for i in range(len(src) // SEC) if src[i * SEC:(i + 1) * SEC] != img[i * SEC:(i + 1) * SEC]}
+        if changed - allowed:
+            raise ValueError(f'unregistered sector change {sorted(changed - allowed)[:5]}')
+        for name in sorted(os.path.basename(n) for _, n in sums if n != TRACK01):
+            if name.endswith('.cue'):
+                shutil.copyfile(os.path.join(src_dir, name), os.path.join(stage, name))
+            else:
+                os.symlink(os.path.abspath(os.path.join(src_dir, name)), os.path.join(stage, name))
+        manifest = {
+            'track': os.path.basename(TRACK01),
+            'source_sha256': sha256(src),
+            'result_sha256': sha256(img),
+            'components': list(components),
+            'writes': [{'writer': w, 'file': f, 'offset': s, 'size': e - s}
+                       for w, f, s, e in sorted(ranges, key=lambda r: (r[1], r[2]))],
+            'track_ranges': tr,
+        }
+        with open(os.path.join(stage, 'build.json'), 'w') as f:
+            json.dump(manifest, f, indent=1)
     return manifest
 
 
@@ -257,8 +254,6 @@ def main():
         os.path.join(patches, 'release.txt')).read().split()
     m = build(a.rom, a.work, a.out, comps)
     print(f"components {m['components']} writes {len(m['writes'])} sha256 {m['result_sha256']}")
-    if m['cold_boot_required']:
-        print(f"note: cold-boot check required for {' '.join(m['cold_boot_required'])}")
 
 
 if __name__ == '__main__':

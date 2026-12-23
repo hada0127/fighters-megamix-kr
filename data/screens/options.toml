@@ -18,6 +18,8 @@ blocks = [
   "F-exe-soundtest",
   "F-exe-bgmnames",
   "F-exe-extra",
+  "F-sel-utility",
+  "F-sel-debug",
 ]
 
 # Layout of the Korean text (tools/text/insert.py).
@@ -43,16 +45,33 @@ colours = {"2" = 5, "3" = 6}
 y = 1
 colours = {"2" = 8, "3" = 9}
 
-# Sound test, stage names and the EXTRA OPTIONS menu with its pages, drawn letter by letter with 1x2 cells per character (2x horizontal zoom).
+# Sound test, stage names, the EXTRA OPTIONS menu with its pages and the backup utility, drawn letter by letter with 1x2 cells per character (2x horizontal zoom).
 [insert.font."G-342-85850"]
 glyphs = 64
 cell = [1, 2]
 base = 0x20
-rows = ["F-exe-soundtest", "F-exe-bgmnames", "F-exe-extra"]
+rows = ["F-exe-soundtest", "F-exe-bgmnames", "F-exe-extra", "F-sel-utility"]
 strings = [[0x06035570, 0x06035577], [0x0603D8F8, 0x0603DCF0], [0x06045A60, 0x06045C64],
-           [0x06036238, 0x0603675E], [0x060371BC, 0x060371CA]]
+           [0x06036238, 0x0603675E], [0x060371BC, 0x060371CA],
+           [0x05C7CD50, 0x05C7CD68], [0x05C7CED0, 0x05C7CED7], [0x05C7D0F0, 0x05C7D0F6], [0x05C7D570, 0x05C7D5D4]]
+centre = [0x05C7D5C4]
 style = "system_glyph"
 zoom = 2
 align = "left"
 x = 0
 y = 3
+
+# BACKUP DEBUGGER, the only screen that uses this font. "@" is its space. The strings between the ranges are number formats.
+[insert.font."G-341-6178"]
+glyphs = 75
+cell = [1, 2]
+base = 0x30
+alias = {"@" = " "}
+rows = ["F-sel-debug"]
+strings = [[0x05C7B800, 0x05C7B8CC], [0x05C7B8E0, 0x05C7B9C6], [0x05C7BBC8, 0x05C7BBD8]]
+centre = [0x05C7BBC8]
+style = "debug_glyph"
+zoom = 2
+align = "left"
+x = 0
+y = 2

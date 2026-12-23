@@ -1,0 +1,9 @@
+# Expected Writes of the soundreplay component (docs/qa/D1.md, section 8).
+
+# 0x06018390: assembled and disassembly-checked with tools/asm/sh2asm.py (soundreplay.s), in place, no new memory.
+[[write]]
+writer = "soundreplay"
+file = "1ST_READ.DAT"
+offset = 0x14390
+expect_sha256 = "7507d16cf0c9b4645707a8e19a22c2800cd8a2c786caae528aa93211847d1e3f"
+data = "002C7001C91C2100D009D10A42084208302C6206630664066506212211311142000B1153"

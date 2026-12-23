@@ -155,5 +155,20 @@ class VerifySourceTest(unittest.TestCase):
             self.assertEqual(verify_source.check(d, good + [['0' * 64, 'b.bin']]), 'missing: b.bin')
 
 
+class SourceTrackTests(unittest.TestCase):
+    def test_rebuild_never_writes_the_source_track(self):
+        with tempfile.TemporaryDirectory() as d:
+            src, link, files = (os.path.join(d, n) for n in ('src.bin', 'link.bin', 'files'))
+            with open(src, 'wb') as f:
+                f.write(build_track())
+            os.symlink(src, link)
+            discfs.extract(src, files)
+            for out in (src, link):
+                with self.assertRaisesRegex(ValueError, 'is the source track'):
+                    rebuild.rebuild(src, files, out)
+            with open(src, 'rb') as f:
+                self.assertEqual(f.read(), build_track())
+
+
 if __name__ == '__main__':
     unittest.main()

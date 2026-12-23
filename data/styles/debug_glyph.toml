@@ -1,0 +1,11 @@
+# Style spec "debug_glyph", written by hand: one syllable in a 1x2-cell character of the glyph font 341:6178
+# (BACKUP DEBUGGER), in the brightest index of that font's letters (3). No edge: the selected line shows it in white too.
+family = "debug_glyph"
+height = 11
+xscale = 2
+stroke = [2, 1]
+slant = 0.0
+spacing = 0
+fill_rows = [3]
+font = "Galmuri11-Condensed.bdf"
+body = 11

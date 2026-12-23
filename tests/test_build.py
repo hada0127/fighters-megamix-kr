@@ -2,12 +2,19 @@
 Run: python -m unittest discover -s tests"""
 import hashlib
 import importlib.util
+import os
 from pathlib import Path
+import sys
+import tempfile
 import unittest
+from unittest import mock
 
 spec = importlib.util.spec_from_file_location('build', Path(__file__).parents[1] / 'build.py')
 build = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build)
+sys.path.insert(0, str(Path(__file__).parent))
+import test_disc  # noqa: E402
+from test_patch import Disc, tree  # noqa: E402
 
 
 def write(file, offset, data, src, writer='t'):
@@ -111,6 +118,70 @@ class BuildTests(unittest.TestCase):
         finally:
             build.POINTERS = saved
             Path(f.name).unlink()
+
+
+class OutputTests(unittest.TestCase):
+    """build() on the synthetic disc set of test_patch.py with one component."""
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.disc, self.root = Disc(folder.name), Path(folder.name)
+        self.before = tree(self.disc.src)
+        self.component('a5')
+        sums = mock.patch.object(build.verify_source, 'SUMS', self.disc.sums)
+        sums.start()
+        self.addCleanup(sums.stop)
+
+    def component(self, byte):
+        folder = self.root / 'patches' / 'c'
+        folder.mkdir(parents=True, exist_ok=True)
+        expect = hashlib.sha256(test_disc.content('FILE1.DAT', 8)).hexdigest()
+        folder.joinpath('writes.toml').write_text(f'[[write]]\nwriter = "c"\nfile = "FILE1.DAT"\noffset = 0\n'
+                                                  f'expect_sha256 = "{expect}"\ndata = "{byte * 8}"\n')
+
+    def build(self, out='product', work='work'):
+        return build.build(self.root / 'rom', self.root / work, self.root / out, ['c'], self.root / 'patches')
+
+    def test_build_and_repeat(self):
+        disc = self.root / 'product' / 'disc'
+        self.disc.src.joinpath('notes.txt').write_text('not part of the disc')
+        self.build()
+        first = tree(disc)
+        self.assertEqual(first[self.disc.track], self.disc.product)
+        self.assertEqual(first.keys(), self.before.keys() | {'build.json'})
+        self.build()                                            # over its own links to the source
+        self.assertEqual(tree(disc), first)
+
+    def test_outputs_in_the_source_folder_are_refused(self):
+        self.root.joinpath('linked').mkdir()
+        self.root.joinpath('linked', 'disc').symlink_to(self.disc.src)
+        self.root.joinpath('worklink').mkdir()
+        self.root.joinpath('worklink', 'build').symlink_to(self.disc.src)
+        source = os.path.join('rom', self.disc.src.name)
+        for args in ({'out': 'linked'}, {'out': source}, {'work': 'worklink'}, {'work': source}):
+            with self.assertRaisesRegex(ValueError, 'inside the source'):
+                self.build(**args)
+        self.assertEqual(tree(self.disc.src), self.before)
+
+    def test_failures_keep_the_earlier_result(self):
+        disc = self.root / 'product' / 'disc'
+        faults = [mock.patch.object(build, 'rebuild', side_effect=OSError('fault')),
+                  mock.patch.object(build, 'track_ranges', return_value=[]),        # -> unregistered sector change
+                  mock.patch.object(build.shutil, 'copyfile', side_effect=OSError('fault')),
+                  mock.patch.object(build.os, 'symlink', side_effect=OSError('fault')),
+                  mock.patch.object(build.json, 'dump', side_effect=OSError('fault'))]
+        for earlier in (False, True):
+            if earlier:
+                self.component('a5')
+                self.build()
+                self.component('5a')                            # the next build would differ
+            had = tree(disc) if earlier else None
+            for fault in faults:
+                with fault, self.assertRaisesRegex((OSError, ValueError), 'fault|unregistered'):
+                    self.build()
+                self.assertEqual(tree(disc) if disc.exists() else None, had)
+        self.assertEqual(tree(self.disc.src), self.before)
 
 
 if __name__ == '__main__':

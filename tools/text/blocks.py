@@ -16,6 +16,7 @@ import vdp2  # noqa: E402
 
 EXE = '1ST_READ.DAT'
 EXE_BASE, LWRAM, VDP1 = 0x06004000, 0x00200000, 0x05C63000
+SEL, SEL_BASE = 'SEL_DATA.DAT', 0x05C7B800       # code overlay with the BACKUP UTILITY and BACKUP DEBUG screens, in VDP1 VRAM
 CELL = 8
 
 
@@ -104,11 +105,12 @@ def split_source(source):
 
 
 class Disc:
-    """The unmodified executable and FMM archive, with blocks read on demand."""
+    """The unmodified executable, code overlay and FMM archive, with blocks read on demand."""
 
     def __init__(self, files):
         self.exe, self.archive = files[EXE], files['FMM_DATA.DAT']
         self.spans = archive.chunks(self.exe, self.archive)
+        self.code = {EXE: (EXE_BASE, self.exe), SEL: (SEL_BASE, files[SEL])}   # files with strings: (address, bytes)
 
     def chunk(self, number):
         if number == 'exe':
@@ -122,9 +124,9 @@ class Disc:
 
 
 def load_files(files_dir):
-    """The two disc files a Disc needs, from an extracted folder."""
+    """The disc files a Disc needs, from an extracted folder."""
     out = {}
-    for name in (EXE, 'FMM_DATA.DAT'):
+    for name in (EXE, SEL, 'FMM_DATA.DAT'):
         with open(os.path.join(files_dir, name), 'rb') as f:
             out[name] = f.read()
     return out

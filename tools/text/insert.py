@@ -390,7 +390,7 @@ def extended_fonts(disc, screens):
     """[(block, cel bytes, maps, string changes)] of the fonts with an [insert.font] table (glyph_font.py)."""
     out = []
     for block, config, rows, paint in font_jobs(disc, screens, 'font'):
-        cells, maps, changes = glyph_font.extend(block, disc.exe, disc.chunk(block.chunk), config, rows, paint)
+        cells, maps, changes = glyph_font.extend(block, disc.code, disc.chunk(block.chunk), config, rows, paint)
         out.append((block, vdp2.encode_cells(cells, 4), maps, changes))
     return out
 
@@ -460,7 +460,7 @@ def writes(files, names=(), report=lambda text: None):
     streams = [(b, *to_cells(b, images)) for b, images in changed_blocks(disc, screens)]
     for block, cels, maps, changes in extended_fonts(disc, screens):
         streams.append((block, cels, maps))
-        out += [direct_write(EXE, at, old, new) for at, old, new in changes]
+        out += [direct_write(*change) for change in changes]
     for block, cels, changes in redrawn_fonts(disc, screens):
         at = disc.spans[block.chunk][0] + block.cels.offset
         out.append(direct_write('FMM_DATA.DAT', at, block.cels.raw, cels))

@@ -89,6 +89,8 @@ def rebuild(orig, files_dir, out):
                 struct.pack_into('>I', d, doff + 14, len(new))
                 _write_user(img, dlba, bytes(d))
             changed.append(name)
+    if os.path.exists(out) and os.path.samefile(orig, out):
+        raise ValueError(f'{out} is the source track')
     os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     with open(out, 'wb') as o:
         o.write(img)
