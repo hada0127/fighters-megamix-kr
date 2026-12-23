@@ -25,7 +25,8 @@ python3 tools/disc/verify_source.py                 # 원본 43파일 sha256 확
 python3 build.py                                     # patches/*/writes.toml 전부 → out/disc/ (Track 01 + cue + 오디오 링크, build.json)
 python3 build.py --components                        # 변경 0 빌드 (결과 = 원본)
 python3 tools/patch/make_patch.py                    # out/patch/fighters-megamix-kr.xdelta + .json, literal 구간 검사
-python3 -m unittest discover -s tests                # 합성 데이터 단위 테스트
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s tests        # 합성 데이터 단위 테스트 (capstone 필요)
 ```
 
 - 모든 변경은 `patches/<구성요소>/writes.toml` 의 Expected Write(`writer, file, offset, expect_sha256, data`)로만 넣는다. 원본 대조 불일치·쓰기 겹침·등록 안 된 변경이 있으면 빌드가 실패하고 산출물을 남기지 않는다.
