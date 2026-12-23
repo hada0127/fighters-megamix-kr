@@ -1,0 +1,27 @@
+{
+ "_doc": "Gate G2 scenario (task P1). Frames are original-disc frames; run.py shifts every frame from fight_entry on by the patched build's offset. box/edge are VDP1 framebuffer coordinates in original 224-line units [x0, y0, x1, y1), fixed from original runs only (see docs/qa/P1.md).",
+ "fight_entry": 3357,
+ "stages": {
+  "roof": {
+   "presses": [[1250, 1262, 3], [1500, 1512, 3], [2431, 2441, 0], [3032, 3042, 0], [3302, 3312, 0], [3602, 3612, 0]],
+   "pause": 4150, "box": [200, 95, 290, 195], "edge_rows": [133, 145]
+  },
+  "vf": {
+   "presses": [[1250, 1262, 3], [1500, 1512, 3], [2431, 2441, 0], [3032, 3042, 0], [3222, 3234, 5], [3302, 3312, 0], [3602, 3612, 0]],
+   "pause": 4150, "box": [255, 85, 335, 210], "edge_rows": [140, 152]
+  },
+  "fvwall": {
+   "presses": [[1250, 1262, 3], [1500, 1512, 3], [2431, 2441, 0], [3032, 3042, 0], [3222, 3234, 5], [3252, 3264, 5], [3282, 3294, 5], [3392, 3402, 0], [3602, 3612, 0]],
+   "pause": 4000, "box": [65, 70, 160, 195], "edge_rows": [155, 180]
+  }
+ },
+ "pause_entry_delay": 2,
+ "pause_fields": [1, 2, 10, 60],
+ "still_field": 120,
+ "align_before_pause": 10,
+ "moving": {
+  "stage": "roof",
+  "scenes": {"replay": [5600, [145, 55, 245, 140]], "lose_pose": [7700, [120, 50, 225, 190]]},
+  "comb_frames": [4400, 8]
+ }
+}
