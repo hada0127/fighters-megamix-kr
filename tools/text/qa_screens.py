@@ -208,6 +208,7 @@ def compare(scenario, korean, control, out, maps, fonts, drift):
                      for x0, y0, x1, y1 in rects]
             tries.update({(d, dx): outside(shot, picture(os.path.join(out, 'ctl'), n + d), boxes) for d in near})
         best = min(tries, key=lambda k: (tries[k][0], abs(k[0]), k[1]))
+        old = {name: [r for r in rects if r not in kept.get(name, [])] for name, rects in old.items()}
         rows.append({'frame': n, 'maps': sorted(new), 'missing': missing(old, new),
                      'outside': tries[best][0], 'bbox': tries[best][1], 'drift': best[0],
                      'loops': [passed[k] - last.get(k, passed[k]) for k in passed]})
