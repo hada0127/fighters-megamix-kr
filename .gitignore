@@ -1,0 +1,17 @@
+# Never commit game data: source disc, BIOS, extracted or rebuilt game files
+/rom/
+/work/
+/build/
+/out/
+*.bin
+*.cue
+*.iso
+*.chd
+*.img
+*.ccd
+*.sub
+*.mds
+*.mdf
+# Original-derived image assets (extracted / AI-regenerated) stay local; ship via patch only
+/assets-local/
+__pycache__/
