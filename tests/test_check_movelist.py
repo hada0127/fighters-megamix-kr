@@ -51,6 +51,13 @@ class CheckMovelist(unittest.TestCase):
         for f in files:
             self.assertEqual(cm.check_text(cm.read_csv(f, cm.FIELDS), terms, conditions), [], f.name)
 
+    def test_japanese_terms_follow_pronunciation(self):
+        terms = cm.read_terms(ROOT / 'text/movelist_terms.csv')
+        for term, ko in {'Kage': '카게', 'Toukyaku': '토캬쿠', 'Choushitai': '초시타이', 'Chuusui': '추스이',
+                         'Kenhaisui': '켄하이스이', 'Chisentai': '치센타이', 'Hashitsutai': '하시츠타이',
+                         'Gekihousui': '게키호스이', 'Kumachan': '쿠마짱'}.items():
+            self.assertEqual(terms[term], ko)
+
 
 if __name__ == '__main__':
     unittest.main()

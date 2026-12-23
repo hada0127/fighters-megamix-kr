@@ -1,33 +1,33 @@
 move_id,source_name,ko_name,input,condition,condition_ko,source,state
-lion-000,Tousui,도스이,72,,,game,draft
-lion-001,Katousui,가토스이,6a 72,,,game,draft
+lion-000,Tousui,토스이,72,,,game,draft
+lion-001,Katousui,카토스이,6a 72,,,game,draft
 lion-002,Senshintai,센신타이,73,,,game,draft
 lion-003,Dantai,단타이,63 73,,,game,draft
-lion-004,Atsutai,아쓰타이,62 73,,,game,draft
+lion-004,Atsutai,아츠타이,62 73,,,game,draft
 lion-005,Senshou Haiten,센쇼 하이텐,64 64 72,,,game,draft
-lion-006,Koushuutai,고슈타이,64 64 73,,,game,draft
-lion-007,Kasentai Haiten,가센타이 하이텐,64 64 73 71 74,,,game,draft
+lion-006,Koushuutai,코슈타이,64 64 73,,,game,draft
+lion-007,Kasentai Haiten,카센타이 하이텐,64 64 73 71 74,,,game,draft
 lion-008,Hairen Senshou,하이렌 센쇼,72,opponent behind,상대가 등 뒤,game,draft
 lion-009,Haiho Soushuu,하이호 소슈,62 72,opponent behind,상대가 등 뒤,game,draft
-lion-010,Touhai Senshou,도하이 센쇼,6a 72,opponent behind,상대가 등 뒤,game,draft
-lion-011,Kousenkyaku,고센캬쿠,73,opponent behind,상대가 등 뒤,game,draft
-lion-012,Kaikakyaku,가이카캬쿠,6a 73,opponent behind,상대가 등 뒤,game,draft
+lion-010,Touhai Senshou,토하이 센쇼,6a 72,opponent behind,상대가 등 뒤,game,draft
+lion-011,Kousenkyaku,코센캬쿠,73,opponent behind,상대가 등 뒤,game,draft
+lion-012,Kaikakyaku,카이카캬쿠,6a 73,opponent behind,상대가 등 뒤,game,draft
 lion-013,Rakusenshu,라쿠센슈,63 72,opponent down,상대 다운 중,game,draft
 lion-014,Rakushoukyaku,라쿠쇼캬쿠,67 72,opponent down,상대 다운 중,game,draft
 lion-015,Hitenrakutai,히텐라쿠타이,6f 72,opponent down,상대 다운 중,game,draft
-lion-016,Toukuu Gekishou,도쿠 게키쇼,68 71 72,,,game,draft
-lion-017,Rakuho Tousui,라쿠호 도스이,67 72,,,game,draft
-lion-018,Toukuu Haigekishou,도쿠 하이게키쇼,66 71 72,,,game,draft
-lion-019,Toukuu Shoukyaku,도쿠 쇼캬쿠,67 73,,,game,draft
-lion-020,Chisou Shoukyaku,지소 쇼캬쿠,67 73,before landing,착지 직전,game,draft
-lion-021,Chouhi Dantai,조히 단타이,6f 71 73,,,game,draft
+lion-016,Toukuu Gekishou,토쿠 게키쇼,68 71 72,,,game,draft
+lion-017,Rakuho Tousui,라쿠호 토스이,67 72,,,game,draft
+lion-018,Toukuu Haigekishou,토쿠 하이게키쇼,66 71 72,,,game,draft
+lion-019,Toukuu Shoukyaku,토쿠 쇼캬쿠,67 73,,,game,draft
+lion-020,Chisou Shoukyaku,치소 쇼캬쿠,67 73,before landing,착지 직전,game,draft
+lion-021,Chouhi Dantai,초히 단타이,6f 71 73,,,game,draft
 lion-022,Hichuu Sentai,히추 센타이,6f 73,,,game,draft
-lion-023,Toukuuraku Sousui,도쿠라쿠 소스이,6f 65 72,,,game,draft
-lion-024,Toukuuraku Soutai,도쿠라쿠 소타이,6f 65 73,,,game,draft
-lion-025,Toukuuraku Haitai,도쿠라쿠 하이타이,6f 64 73,,,game,draft
+lion-023,Toukuuraku Sousui,토쿠라쿠 소스이,6f 65 72,,,game,draft
+lion-024,Toukuuraku Soutai,토쿠라쿠 소타이,6f 65 73,,,game,draft
+lion-025,Toukuuraku Haitai,토쿠라쿠 하이타이,6f 64 73,,,game,draft
 lion-026,Rakufujintai,라쿠후진타이,6f 73,in mid-air,공중,game,draft
 lion-027,Rensuitai,렌스이타이,72 73,,,game,draft
-lion-028,Koushu Rensui,고슈 렌스이,72 72,,,game,draft
+lion-028,Koushu Rensui,코슈 렌스이,72 72,,,game,draft
 lion-029,Renkan Senshou,렌칸 센쇼,72 72 72,,,game,draft
 lion-030,Rensui Soushu,렌스이 소슈,72 72 62 72,,,game,draft
 lion-031,Banchuu,반추,65 72,,,game,draft
@@ -38,38 +38,38 @@ lion-035,Soukoushu,소코슈,6b 72,,,game,draft
 lion-036,Rensoukoushu,렌소코슈,6b 72 72,,,game,draft
 lion-037,Haitenkoushu,하이텐코슈,64 72,,,game,draft
 lion-038,Rensen Haikoushu,렌센 하이코슈,64 72 72,,,game,draft
-lion-039,Tenshin Tourou Renkyaku,덴신 도로 렌캬쿠,64 72 72 73,,,game,draft
-lion-040,Tougekisui,도게키스이,61 72,,,game,draft
-lion-041,Tougekirensui,도게키렌스이,69 72 72,,,game,draft
+lion-039,Tenshin Tourou Renkyaku,텐신 토로 렌캬쿠,64 72 72 73,,,game,draft
+lion-040,Tougekisui,토게키스이,61 72,,,game,draft
+lion-041,Tougekirensui,토게키렌스이,69 72 72,,,game,draft
 lion-042,Senshippo,센싯포,65 65 72,,,game,draft
-lion-043,Shinpo Tourou Soushu,신포 도로 소슈,64 63 72,,,game,draft
+lion-043,Shinpo Tourou Soushu,신포 토로 소슈,64 63 72,,,game,draft
 lion-044,Shippo Shousenshu,싯포 쇼센슈,6a 65 72,,,game,draft
 lion-045,Souji Senpuu,소지 센푸,65 72 71 73,,,game,draft
-lion-046,Touho Haisoushu,도호 하이소슈,63 72 71 73,,,game,draft
-lion-047,Touho Soushu,도호 소슈,62 72 71 73,,,game,draft
-lion-048,Taizan Soukoushu,다이잔 소코슈,64 72 71 73,,,game,draft
+lion-046,Touho Haisoushu,토호 하이소슈,63 72 71 73,,,game,draft
+lion-047,Touho Soushu,토호 소슈,62 72 71 73,,,game,draft
+lion-048,Taizan Soukoushu,타이잔 소코슈,64 72 71 73,,,game,draft
 lion-049,Juuchou Senshou,주초 센쇼,67 72 71 73,,,game,draft
 lion-050,Rensentai,렌센타이,73 73,,,game,draft
-lion-051,Koushu Teishitsu,고슈 데이시쓰,65 73,,,game,draft
+lion-051,Koushu Teishitsu,코슈 테이시츠,65 73,,,game,draft
 lion-052,Zensoutai,젠소타이,6a 73 73,,,game,draft
-lion-053,Tousentai,도센타이,62 73 73 71 74,,,game,draft
+lion-053,Tousentai,토센타이,62 73 73 71 74,,,game,draft
 lion-054,Senpuutai,센푸타이,67 71 73,,,game,draft
-lion-055,Katoutai,가토타이,67 71 73 73,,,game,draft
-lion-056,Jinten Kuukyaku,진텐 구캬쿠,68 73,,,game,draft
+lion-055,Katoutai,카토타이,67 71 73 73,,,game,draft
+lion-056,Jinten Kuukyaku,진텐 쿠캬쿠,68 73,,,game,draft
 lion-057,Senkyuutai,센큐타이,61 73,,,game,draft
 lion-058,Fujinkyaku,후진캬쿠,65 65 73,,,game,draft
 lion-059,Fujin Rentankyaku,후진 렌탄캬쿠,65 65 73 73,,,game,draft
 lion-060,Shichi Soutai,시치 소타이,63 73 71 74,,,game,draft
-lion-061,Kousoutai,고소타이,6a 73 71 74,,,game,draft
-lion-062,Tenshin Ryouinkyaku,덴신 료인캬쿠,65 65 73 71 74,,,game,draft
+lion-061,Kousoutai,코소타이,6a 73 71 74,,,game,draft
+lion-062,Tenshin Ryouinkyaku,텐신 료인캬쿠,65 65 73 71 74,,,game,draft
 lion-063,Hatoushu Shuutai,하토슈 슈타이,72 71 74,close range,근접,game,draft
-lion-064,Honshin Teishitsu,혼신 데이시쓰,72 71 74,close range to side,상대 측면 근접,game,draft
+lion-064,Honshin Teishitsu,혼신 테이시츠,72 71 74,close range to side,상대 측면 근접,game,draft
 lion-065,Renkoushu Haishuu,렌코슈 하이슈,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
 lion-066,Haika Senten,하이카 센텐,63 72 71 74,close range,근접,game,draft
-lion-067,Shichisei Tenbunshuu,시치세이 덴분슈,64 72 71 74,close range,근접,game,draft
-lion-068,Shichisei Chouhihozen,시치세이 조히호젠,68 72 71 74,close range,근접,game,draft
-lion-069,Shichi Chouhihozen,시치 조히호젠,68 72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+lion-067,Shichisei Tenbunshuu,시치세이 텐분슈,64 72 71 74,close range,근접,game,draft
+lion-068,Shichisei Chouhihozen,시치세이 초히호젠,68 72 71 74,close range,근접,game,draft
+lion-069,Shichi Chouhihozen,시치 초히호젠,68 72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
 lion-070,Saishuu Houkou,사이슈 호코,65 65 72 71 74,close range,근접,game,draft
-lion-071,Hitensou Kuukyaku,히텐소 구캬쿠,64 65 72 71 74,close range,근접,game,draft
-lion-072,Touzan Honshakyaku,도잔 혼샤캬쿠,6a 65 72 71 74,close range,근접,game,draft
-lion-073,Tenshin Soukoushu,덴신 소코슈,65 63 62 61 64 72 71 74,close range,근접,game,draft
+lion-071,Hitensou Kuukyaku,히텐소 쿠캬쿠,64 65 72 71 74,close range,근접,game,draft
+lion-072,Touzan Honshakyaku,토잔 혼샤캬쿠,6a 65 72 71 74,close range,근접,game,draft
+lion-073,Tenshin Soukoushu,텐신 소코슈,65 63 62 61 64 72 71 74,close range,근접,game,draft
