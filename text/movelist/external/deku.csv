@@ -1,19 +1,19 @@
 move_id,source_name,ko_name,input,condition,condition_ko,source,state
 deku-000,,펀치,72,,,gamefaqs 5168,verified
 deku-001,,펀치,65 72,,,gamefaqs 5168,verified
-deku-002,Sanman Upper,샌맨 어퍼,63 72,,,sanman.csv,verified
+deku-002,Sanman Upper,산만 어퍼,63 72,,,sanman.csv,verified
 deku-003,Double Upper,더블 어퍼,63 72 72,,,sanman.csv,verified
 deku-004,Low Punch,로 펀치,62 72,,,sanman.csv,verified
 deku-005,,펀치,64 72,,,gamefaqs 5168,verified
 deku-006,,킥,73,,,gamefaqs 5168,verified
 deku-007,,킥,65 73,,,gamefaqs 5168,verified
-deku-008,Middle Sanman Kick,미들 샌맨 킥,63 73,,,sanman.csv,verified
+deku-008,Middle Sanman Kick,미들 산만 킥,63 73,,,sanman.csv,verified
 deku-009,,앉아 킥,62 73,,,gamefaqs 5168,verified
 deku-010,,점프 킥,66 73,,,gamefaqs 5168,verified
 deku-011,,킥,73 71 74,,,gamefaqs 5168,verified
 deku-012,,펀치,72 71 73,,,gamefaqs 5168,unverified
 deku-013,Power Hammer,파워 해머,62 72 71 73 71 74,,,sanman.csv,verified
-deku-014,Sanman Ten Pin,샌맨 텐 핀,72 71 74,close range,근접,sanman.csv,verified
+deku-014,Sanman Ten Pin,산만 텐 핀,72 71 74,close range,근접,sanman.csv,verified
 deku-015,,잡기,65 64 72 71 74,close range,근접,gamefaqs 5168,verified
 deku-016,,벽 잡기,72 71 74,"close range, facing wall","근접, 벽을 향한 상태",gamefaqs 5168,unverified
 deku-017,,벽 잡기,72 71 74,"close range, back to wall","근접, 벽을 등진 상태",gamefaqs 5168,unverified
@@ -23,7 +23,7 @@ deku-020,Front Air Kick,프런트 에어 킥,6f 65 73,,,sanman.csv,verified
 deku-021,Back Air Kick,백 에어 킥,6f 64 73,,,sanman.csv,verified
 deku-022,Rider Kick,라이더 킥,6f 62 73,before landing,착지 직전,sanman.csv,verified
 deku-023,Rider Toe,라이더 토,6f 73,before landing,착지 직전,sanman.csv,verified
-deku-024,Sanman Hammer,샌맨 해머,67 71 72,,,sanman.csv,verified
+deku-024,Sanman Hammer,산만 해머,67 71 72,,,sanman.csv,verified
 deku-025,Rolling Sawbutt,롤링 소벗,67 71 73,,,sanman.csv,verified
 deku-026,Hopping Kick,호핑 킥,67 73,,,sanman.csv,verified
 deku-027,Leg Breaker,레그 브레이커,67 62 73,before landing,착지 직전,sanman.csv,verified
