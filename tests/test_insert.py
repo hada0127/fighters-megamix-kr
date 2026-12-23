@@ -58,6 +58,12 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(max(x for x, y in dots if image[y][x] != insert.style('records_item', 1).get('outline')), 59)
 
 
+    def test_map_without_text_grows_by_repeating_itself(self):
+        block = types.SimpleNamespace(id='G-1-0', chunk=1, maps={0: None}, image=lambda offset: [[1, 2] * 4] * 8)
+        self.assertEqual(insert.compose(block, [], {})[0], ([[1, 2] * 4] * 8, False))
+        self.assertEqual(insert.compose(block, [], {'map': {'1:0': {'size': [2, 3]}}})[0], ([[1, 2] * 8] * 24, True))
+
+
 class EraseTests(unittest.TestCase):
     def test_row_and_rect(self):
         image = grid(2, 1, 9)
@@ -128,6 +134,25 @@ class StoreTests(unittest.TestCase):
         cells = vdp2.decode_cells(cels, 4)
         self.assertEqual([cells[c][0] for c in struct.unpack('>3H', maps[len(chunk)])], [2, 0, 1])
 
+    def test_new_map_and_pointer_list(self):
+        block, exe, chunk, o = fake_block(gz=False)
+        block.move_list(blocks.EXE_BASE + 0x60, [o[1], 1, o[2]])
+        self.assertEqual(block.image(1), block.image(o[1]))
+        cels, maps = insert.to_cells(block, {o[1]: (block.image(o[1]), False), 1: (grid(4, 2, 1), True),
+                                             o[2]: (grid(4, 2, 2), True)})
+        chunk += bytes(64)
+        block.maps[o[2]].size += 40                                     # room for the new map
+        disc = types.SimpleNamespace(exe=bytes(exe), chunk=lambda n: chunk, spans={1: (0, len(chunk))})
+        with mock.patch.object(insert, 'check_stream'):
+            out, _ = insert.store(disc, 1, [(block, cels, maps)])
+        exe, new = bytearray(exe), bytearray(chunk)
+        for w in out:
+            (exe if w['file'] == blocks.EXE else new)[w['offset']:w['offset'] + len(w['data'])] = w['data']
+        for i, offset in enumerate([o[1], 1, o[2]]):                    # each pointer of the new list, moved or not
+            at = blocks.u32(exe, 0x60 + 4 * i) - blocks.LWRAM
+            self.assertEqual(bytes(new[at:at + len(maps[offset])]), maps[offset])
+        self.assertEqual(exe[0x10:0x18], disc.exe[0x10:0x18])
+
     def test_pack_overflow_is_exact(self):
         block, _, chunk, _ = fake_block(gz=False)
         items = [insert.Item(block.cels, bytes(200), 0x2C, 'cels')]
@@ -187,6 +212,7 @@ class MissingTests(unittest.TestCase):
         new = [[b'.'] * 4, [b'.', b'a', b'.', b'b'], [b'.'] * 4]
         self.assertEqual(qa_screens.added_text(old, new), ([], [[b'a', b'.', b'b']]))
         self.assertEqual(qa_screens.added_text(new, old), (new, old))
+        self.assertEqual(qa_screens.added_text(old, old * 2), ([[b'.']], [[b'.']]))
 
 
 if __name__ == '__main__':

@@ -39,9 +39,12 @@ def cell_maps(cels, maps):
 
 
 def added_text(old, new):
-    """(old, new) cells of a map; when the old one is one repeated cel, no old cells and the part with the new text."""
+    """(old, new) cells of a map; when the old one is one repeated cel, no old cells and the part with the new text, or that
+    cel (each place counts, other maps lie on top) when the new one repeats it too."""
     if len({c for row in old for c in row}) > 1:
         return old, new
+    if {c for row in new for c in row} == {old[0][0]}:
+        return [[old[0][0]]], [[old[0][0]]]
     changed = [(x, y) for y, row in enumerate(new) for x, c in enumerate(row) if c != old[0][0]]
     (x0, x1), (y0, y1) = ((min(v), max(v) + 1) for v in zip(*changed))
     return [], [row[x0:x1] for row in new[y0:y1]]

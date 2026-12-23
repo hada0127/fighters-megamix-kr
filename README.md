@@ -15,14 +15,15 @@ Fighters Megamix (USA, Sega Saturn) 한글화·개조 프로젝트. 대상은 Re
 완성된 패치는 [Releases](https://github.com/hada0127/fighters-megamix-kr/releases) 에서 받는다. 적용 방법은 아래 「패치 적용」.
 
 ## 커맨드 리스트 조작
-대전 중 START 로 일시정지한 플레이어의 기술표가 열린다.
+대전 중 START 로 일시정지하고 메뉴 둘째 줄 「기술표 보기」를 고르면 일시정지한 플레이어의 기술표가 열린다. 닫으면 일시정지 메뉴로 돌아온다.
 
 | 동작 | 새턴 버튼 | RetroArch(RetroPad) 버튼 |
 |---|---|---|
 | 일시정지 | START | START |
-| 기술표 열기 | B | A |
+| 메뉴 줄 이동 | 방향키 상하 | 십자키 상하 |
+| 메뉴 결정(기술표 보기에서는 기술표 열기) | A 또는 C | B 또는 R |
 | 쪽 넘김 | 방향키 좌우 또는 상하 | 십자키 좌우 또는 상하 |
-| 기술표 닫기(일시정지는 유지) | B 또는 START | A 또는 START |
+| 기술표 닫기(일시정지는 유지) | A, B, C, START | B, A, R, START |
 
 코어의 기본 배치에서는 새턴 A·B·C 가 RetroPad B·A·R, 새턴 X·Y·Z 가 RetroPad Y·X·L 이다.
 
