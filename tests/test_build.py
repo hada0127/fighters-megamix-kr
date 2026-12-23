@@ -32,6 +32,13 @@ class BuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'overlap'):
             build.plan_and_apply([write('A.DAT', 10, b'xx', a, 'w1'), write('A.DAT', 11, b'yy', a, 'w2')], self.files)
 
+    def test_write_into_extra_options_code_fails(self):
+        exe = bytes(0x40000)
+        for offset in (0x3275E, 0x33587, 0x1C9CC):
+            with self.assertRaisesRegex(ValueError, 'protected'):
+                build.plan_and_apply([write('1ST_READ.DAT', offset, b'x', exe)], {'1ST_READ.DAT': exe})
+        build.plan_and_apply([write('1ST_READ.DAT', 0x33588, b'x', exe)], {'1ST_READ.DAT': exe})
+
     def test_adjacent_writes_pass(self):
         a = self.files['A.DAT']
         new, _ = build.plan_and_apply([write('A.DAT', 10, b'xx', a), write('A.DAT', 12, b'yy', a)], self.files)

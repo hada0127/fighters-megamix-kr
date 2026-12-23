@@ -18,12 +18,12 @@ offset = 0x3EFDC
 expect_sha256 = "5f705d46c912e5395c37321c36759e025d4fadea28cbd331380d0e48060c19dd"  # e400
 data = "E401"
 
-# 0x060367a0: hires code cave: guard-band routines chk4/chk1/chkr (x +-b, y +-2b)
+# 0x06006510: hires code cave: guard-band routines chk4/chk1/chkr (x +-b, y +-2b)
 [[write]]
 writer = "hires"
 file = "1ST_READ.DAT"
-offset = 0x327A0
-expect_sha256 = "391dd416f3ab1ed4b238fbb4d90594fe77abda5c116f13f7356ab8e1617b22da"
+offset = 0x2510
+expect_sha256 = "9a43db8a5831db2e8e90defb410400fe47f1093ed15b563bcec3f28b924206f9"
 data = "621B855031078B2530278B23856031078B2030278B1E857031078B1B30278B19858031078B1630278B1441004200855131078B0F30278B0D856131078B0A30278B08857131078B0530278B03858131078B003027000B0009621B859031078B0730278B0541004200859131078B003027000B0009E00140186C0B30378B0633C78B0440004C0030A78B003AC7000B0009"
 
 # 0x06020c28: guard-band check -> call into the cave routine
@@ -32,7 +32,7 @@ writer = "hires"
 file = "1ST_READ.DAT"
 offset = 0x1CC28
 expect_sha256 = "0dc2a9772048cb1c6ed3fee0cc8c8f185cda3868ef3eae6a637176ee688e5478"
-data = "D002400B00098BE1AFCE0009060367A0"
+data = "D002400B00098BE1AFCE000906006510"
 
 # 0x06020d32: guard-band check -> call into the cave routine
 [[write]]
@@ -40,7 +40,7 @@ writer = "hires"
 file = "1ST_READ.DAT"
 offset = 0x1CD32
 expect_sha256 = "13a81c6ab95914c632889be91a22a81c4acdebd616b2a02b1e1c4fa043335f14"
-data = "D003400B00098BE8AFCF00090009060367A0"
+data = "D003400B00098BE8AFCF0009000906006510"
 
 # 0x06021f78: guard-band check -> call into the cave routine
 [[write]]
@@ -48,7 +48,7 @@ writer = "hires"
 file = "1ST_READ.DAT"
 offset = 0x1DF78
 expect_sha256 = "262298c50acbd46d14cb6ddcf5ba0de5892af781a0060fd7c0a14ed033b54362"
-data = "D002400B00098B36A0230009060367A0"
+data = "D002400B00098B36A023000906006510"
 
 # 0x060220e8: guard-band check -> call into the cave routine
 [[write]]
@@ -56,7 +56,7 @@ writer = "hires"
 file = "1ST_READ.DAT"
 offset = 0x1E0E8
 expect_sha256 = "8daa5030882672d26ab840315cecfb02c42eae4614ff397c438edc0b7b4d0479"
-data = "D002400B00098B3BA0230009060367A0"
+data = "D002400B00098B3BA023000906006510"
 
 # 0x0602183e: guard-band check -> call into the cave routine
 [[write]]
@@ -64,7 +64,7 @@ writer = "hires"
 file = "1ST_READ.DAT"
 offset = 0x1D83E
 expect_sha256 = "4c840b43900b8213a4b2b92f3bb34670ad716253bcd0daf8bf9fda7a6f355210"
-data = "D003400B00098B21A00500090009060367F8"
+data = "D003400B00098B21A0050009000906006568"
 
 # 0x0602190a: guard-band check -> call into the cave routine
 [[write]]
@@ -72,7 +72,7 @@ writer = "hires"
 file = "1ST_READ.DAT"
 offset = 0x1D90A
 expect_sha256 = "14a2b7d6ae78a8feb08503b5a4361791a18ea65421db92035d5701fe8f767f50"
-data = "D003400B00098B27A00500090009060367F8"
+data = "D003400B00098B27A0050009000906006568"
 
 # 0x06021ba6: guard-band check -> call into the cave routine
 [[write]]
@@ -80,7 +80,7 @@ writer = "hires"
 file = "1ST_READ.DAT"
 offset = 0x1DBA6
 expect_sha256 = "706dea1eed485b5fc8ba48db1cc63a226dc8ac706bb78b760cb6544fb382af9d"
-data = "D003400B00098B2CA0040009000906036814"
+data = "D003400B00098B2CA0040009000906006584"
 
 # 0x06021cb6: guard-band check -> call into the cave routine
 [[write]]
@@ -88,4 +88,4 @@ writer = "hires"
 file = "1ST_READ.DAT"
 offset = 0x1DCB6
 expect_sha256 = "ff34cb5bb557c09637db646f664f96065714e45400b564cb1ab1bdef36887203"
-data = "D003400B00098B33A0040009000906036814"
+data = "D003400B00098B33A0040009000906006584"

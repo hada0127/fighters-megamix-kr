@@ -22,7 +22,11 @@
 ; One slice or 4 lines per frame, so no paused frame overruns (a lost main-loop pass would shift the game's
 ; per-frame random number, docs/qa/C1a.md).
 ; Scratch: LWRAM 0x00246B00 colours (0x40), 0x00246C00 characters (0x9000), 0x00250000 maps (2 x 0x1C00).
-.org 0x060369A0
+; Two segments: a small resident part in the executable (data/codecave.toml) that owns the hooks and the state, and
+; the body, one more block on the disc, which load_hook reads to LWRAM 0x00234000 (behind the two list slots, same
+; proof of being dead during fights) before the lists. Outside a fight that memory belongs to other scenes, so
+; pause_hook runs the body only when its first long word is there and never in training.
+.org 0x060063D0
 load_hook:                 ; r4 = P1 char, r6 = P2 char (args of 0x0602E338, passed through)
 sts.l pr,@-r15
 mov.l r6,@-r15
@@ -33,31 +37,36 @@ nop
 mov.l @L_vars0,r1
 mov #0,r0
 mov.b r0,@(4,r1)           ; closed
-mov.l @r15+,r4
-mov.l @L_slot0,r5
-bsr loadlist
+mov.l @L_bodyblock,r2
+mov.l @L_body,r5
+bsr readblock
+nop
+bsr purge                  ; the read is a DMA: no old line of an earlier use may be executed
 nop
 mov.l @r15+,r4
-mov.l @L_slot1,r5
-bsr loadlist
+mov.l @r15+,r6
+mov.l @L_loadlists,r0
+jsr @r0                    ; both lists
 nop
-lds.l @r15+,pr
+lds.l @r15+,pr             ; falls into purge: the lists are read by DMA too
+
+purge:                     ; empty the CPU cache (CCR bit 4)
+mov.w @W_ccr,r1
+mov.b @r1,r0
+or #0x10,r0
+mov.b r0,@r1
 rts
 nop
 
-loadlist:                  ; r4 = char, r5 = slot
+readblock:                 ; r2 = {u16 sectors, u16 first sector}, r5 = destination
 sts.l pr,@-r15
-extu.b r4,r4
-shll2 r4
-mov.l @L_blocks,r0
-mov.l @(r0,r4),r2          ; {u16 sectors, u16 start} of the character's block
 mov.l @L_chunktab,r1
 mov.l @r1,r3
 mov.l r3,@-r15
 mov.l r2,@r1               ; borrow chunk table entry 0 for this read
 mov #0,r4
 mov.l @L_readchunk,r0
-jsr @r0                    ; 0x0602DF54(chunk 0, slot)
+jsr @r0                    ; 0x0602DF54(chunk 0, destination)
 nop
 mov.l @L_chunktab,r1
 mov.l @r15+,r3
@@ -66,11 +75,94 @@ lds.l @r15+,pr
 rts
 nop
 
-pause_hook:                ; called every paused frame instead of the pause menu handler
+pause_hook:                ; called every paused frame instead of the pause menu handler, PR untouched
 mov.l @L_mode,r1
 mov.b @r1,r0
 cmp/eq #5,r0
-bt orig                    ; training keeps its own list
+bt ph_orig                 ; training keeps its own list
+mov.l @L_body,r1
+mov.l @r1,r2
+mov.l @L_magic,r3
+cmp/eq r2,r3
+bf ph_orig
+mov.l @L_pausebody,r0
+jmp @r0
+nop
+ph_orig:
+mov.l @L_orig,r0
+jmp @r0                    ; original pause menu handler
+nop
+
+start_gate:                ; stands in for 0x06020144 (START toggles the pause, args kept): while the list is
+mov.l @L_vars0,r1          ; open or the stage graphics are being put back, START does not unpause (it closes
+mov.b @(4,r1),r0           ; the list instead, see is_open), so the game never resumes with borrowed VRAM
+tst r0,r0
+bf gate_shut
+mov.l @L_toggle,r0
+jmp @r0                    ; original toggle, PR untouched
+nop
+gate_shut:
+rts
+nop
+
+W_ccr:
+.word 0xFE92               ; sign-extended: 0xFFFFFE92
+.align4
+L_fightload:
+.long 0x0602E338
+L_readchunk:
+.long 0x0602DF54
+L_chunktab:
+.long 0x06081670
+L_mode:
+.long 0x060E1002           ; 1 arcade, 2 survival, 3 VS, 4 team, 5 training
+L_orig:
+.long 0x06042E28
+L_toggle:
+.long 0x06020144
+L_magic:
+.long 0x46414D43           ; "FAMC"
+L_body:
+.long body
+L_loadlists:
+.long loadlists
+L_pausebody:
+.long pausebody
+L_vars0:
+.long vars
+L_bodyblock:
+.long 0                    ; {u16 sectors, u16 first sector} of the body, filled in by the build
+vars:
+.long 0                    ; block of the open list
+.word 0                    ; byte 0 closed / 1 open / 2 closing, byte page
+.word 0                    ; byte pages, byte next line (13 = page done)
+.word 0                    ; byte slices done, byte slices
+.word 0                    ; BGON to restore
+.long 0                    ; line offset table
+
+.org 0x00234000
+body:
+.long 0x46414D43           ; "FAMC", tested by pause_hook
+loadlists:                 ; r4 = P1 char, r6 = P2 char
+sts.l pr,@-r15
+mov.l r6,@-r15
+mov.l @L_slot0,r5
+bsr loadlist
+nop
+mov.l @r15+,r4
+lds.l @r15+,pr
+mov.l @L_slot1,r5          ; falls into loadlist
+
+loadlist:                  ; r4 = char, r5 = slot
+extu.b r4,r4
+shll2 r4
+mov.l @L_blocks,r0
+mov.l @(r0,r4),r2          ; {u16 sectors, u16 start} of the character's block
+mov.l @L_readblock,r0
+jmp @r0                    ; returns to the caller
+nop
+
+pausebody:                 ; pause_hook jumps here
 mov.l @L_pauser,r1
 mov.b @r1,r0
 extu.b r0,r0
@@ -85,7 +177,7 @@ bt pad1
 add #24,r1                 ; 2P pad 0x0609492C
 pad1:
 mov.w @r1,r2               ; newly pressed buttons of the pausing player
-mov.l @L_vars0,r3
+mov.l @L_vars1,r3
 mov.b @(4,r3),r0
 cmp/eq #1,r0
 bt is_open
@@ -97,7 +189,7 @@ bt orig
 bra open                   ; PR untouched: open returns to the pause frame
 nop
 orig:
-mov.l @L_orig,r0
+mov.l @L_orig1,r0
 jmp @r0                    ; original pause menu handler, PR untouched
 nop
 is_closing:
@@ -158,18 +250,6 @@ lds.l @r15+,pr
 rts
 nop
 
-start_gate:                ; stands in for 0x06020144 (START toggles the pause, args kept): while the list is
-mov.l @L_vars0,r1          ; open or the stage graphics are being put back, START does not unpause (it closes
-mov.b @(4,r1),r0           ; the list instead, see is_open), so the game never resumes with borrowed VRAM
-tst r0,r0
-bf gate_shut
-mov.l @L_toggle,r0
-jmp @r0                    ; original toggle, PR untouched
-nop
-gate_shut:
-rts
-nop
-
 W_trig:
 .word 0x0100               ; libretro A (Saturn B): open the list
 W_shut:
@@ -179,30 +259,22 @@ W_prev:
 W_next:
 .word 0xA000               ; down, right
 .align4
-L_fightload:
-.long 0x0602E338
-L_readchunk:
-.long 0x0602DF54
-L_chunktab:
-.long 0x06081670
+L_readblock:
+.long readblock
 L_slot0:
 .long 0x00224000
 L_slot1:
 .long 0x0022C000
 L_blocks:
 .long blocks
-L_vars0:
+L_vars1:
 .long vars
-L_mode:
-.long 0x060E1002           ; 1 arcade, 2 survival, 3 VS, 4 team, 5 training
 L_pauser:
 .long 0x060E1007
 L_newpad:
 .long 0x06094914
-L_orig:
+L_orig1:
 .long 0x06042E28
-L_toggle:
-.long 0x06020144
 
 open:                      ; r3 = vars, r5 = player who paused
 mov.l @L_chars,r2
@@ -664,13 +736,6 @@ spread:                    ; nibble -> 4 dots of 4 bits
 .word 0x1101
 .word 0x1110
 .word 0x1111
-vars:
-.long 0                    ; block of the open list
-.word 0                    ; byte 0 closed / 1 open / 2 closing, byte page
-.word 0                    ; byte pages, byte next line (13 = page done)
-.word 0                    ; byte slices done, byte slices
-.word 0                    ; BGON to restore
-.long 0                    ; line offset table
 blocks:                    ; {u16 sectors, u16 start} per character, filled in by the build
 .long 0
 .long 0

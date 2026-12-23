@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Expected Writes of the pausecmd component: cave code, three hooks and the 32 list blocks (docs/qa/C1b.md).
+"""Expected Writes of the pausecmd component: resident code, three hooks, the body and the 32 list blocks (docs/qa/D1.md).
 
 usage: mkwrites.py [--files DIR]     write patches/pausecmd/writes.toml (git-ignored: it holds rendered text and
                                      icon data) for a build.py that does not call patches/pausecmd/generate.py
@@ -20,22 +20,24 @@ import sh2asm  # noqa: E402
 import sh2enc  # noqa: E402
 
 EXE, ARCHIVE = '1ST_READ.DAT', 'FMM_DATA.DAT'
-CAVE, CAVE_SIZE = 0x060369A0, 3048                  # data/codecave.toml, owner pausecmd
+CAVE, CAVE_SIZE = 0x060063D0, 0x140                 # resident code: data/codecave.toml, owner pausecmd
+BODY = 0x00234000                                   # LWRAM of the body, one sector on the disc
 SLOT_BYTES = 0x8000                                 # LWRAM per fighter (0x00224000 / 0x0022C000)
 MAP_SLOTS, SECTOR = 120, movelist.SECTOR
 HOOKS = ((0x060433E8, 0x0602E338, 'load_hook'), (0x06042E24, 0x06042E28, 'pause_hook'),
          (0x06042E10, 0x06020144, 'start_gate'))    # (literal address, original target, cave routine)
 
 
-def cave(table):
-    """(cave bytes with the block table filled in, labels)."""
-    source = (ROOT / 'tools/pausecmd/pausecmd.src').read_text().splitlines()
-    listing, labels = sh2enc.assemble(source)
-    [(start, code)] = sh2asm.assemble('\n'.join(listing))
-    at = labels['blocks'] - start
-    if start != CAVE or at + len(table) != len(code) or len(code) > CAVE_SIZE:
-        raise ValueError(f'cave of {len(code)} bytes at {start:#x}, block table at {at:#x}')
-    return code[:at] + table, labels
+def code(table, body_block):
+    """(resident bytes, body bytes, labels) with the list block table and the {sectors, first} of the body filled in."""
+    listing, labels = sh2enc.assemble((ROOT / 'tools/pausecmd/pausecmd.src').read_text().splitlines())
+    [(cave, resident), (start, body)] = sh2asm.assemble('\n'.join(listing))
+    at, slot = labels['blocks'] - start, labels['L_bodyblock'] - cave
+    if (cave, start) != (CAVE, BODY) or at + len(table) != len(body):
+        raise ValueError(f'segments at {cave:#x} and {start:#x}, block table at {at:#x}')
+    if len(resident) > CAVE_SIZE or len(body) > SECTOR:
+        raise ValueError(f'resident code {len(resident)} of {CAVE_SIZE} bytes, body {len(body)} of {SECTOR}')
+    return resident[:slot] + body_block + resident[slot + 4:], body[:at] + table, labels
 
 
 def free_sectors(exe, archive):
@@ -75,9 +77,10 @@ def writes(files):
     blocks = lists.blocks(exe, archive)
     if max(map(len, blocks)) > SLOT_BYTES:
         raise ValueError('list block larger than its slot')
-    spots = place(blocks, free_sectors(exe, archive))
-    code, labels = cave(b''.join(struct.pack('>HH', n, first) for first, n in spots))
-    out = [(EXE, CAVE - movelist.BASE, code)]
+    *spots, body_spot = place([*blocks, bytes(SECTOR)], free_sectors(exe, archive))
+    entries = [struct.pack('>HH', n, first) for first, n in (*spots, body_spot)]
+    resident, body, labels = code(b''.join(entries[:-1]), entries[-1])
+    out = [(EXE, CAVE - movelist.BASE, resident), (ARCHIVE, body_spot[0] * SECTOR, body)]
     for literal, target, routine in HOOKS:
         if movelist.u32(exe, literal) != target:
             raise ValueError(f'hook literal {literal:#x} does not hold {target:#x}')

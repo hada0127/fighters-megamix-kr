@@ -133,7 +133,7 @@ def main():
     lo, _, hi = a.cells.partition('-')
     exe, archive = ((a.files / n).read_bytes() for n in (mkwrites.EXE, mkwrites.ARCHIVE))
     blocks = lists.blocks(exe, archive)
-    vars_addr = mkwrites.cave(bytes(4 * len(blocks)))[1]['vars']
+    vars_addr = mkwrites.code(bytes(4 * len(blocks)), bytes(4))[2]['vars']
     with ThreadPoolExecutor(a.jobs) as pool:
         rows = list(pool.map(lambda c: run_cell(a, c, blocks, vars_addr), range(int(lo), int(hi or lo) + 1)))
     (a.out / 'summary.json').write_text(json.dumps(rows, indent=1))

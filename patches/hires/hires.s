@@ -30,83 +30,83 @@ e401  mov #1,r4
 ; so x culling stays as in the original. Every hooked function saves PR in its prologue (address in
 ; the site comment), so jsr is safe; r0 is free at every site (the old check loaded it first); the
 ; routines clobber only the registers the old inline checks clobbered. The rest of each old block
-; after the new code is unreachable. Cave: hires range 0x060367A0-0x0603699F (data/codecave.toml).
+; after the new code is unreachable. Cave: hires range 0x06006510-0x0600664F (data/codecave.toml).
 
-.org 0x060367a0         ; chk4 (emitters with 4-vertex polygons): in r1 = bound b, r5..r8 = vertex
+.org 0x06006510         ; chk4 (emitters with 4-vertex polygons): in r1 = bound b, r5..r8 = vertex
 ;                           pointers; T=1 when every |x| < b and every |y| < 2b. Clobbers r0 r1 r2.
 621b  neg r1,r2                   ; r2 = -b
 8550  mov.w @(0,r5),r0            ; x of vertex 0
 3107  cmp/gt r0,r1
-8b25  bf 0x60367f4
+8b25  bf 0x6006564
 3027  cmp/gt r2,r0
-8b23  bf 0x60367f4
+8b23  bf 0x6006564
 8560  mov.w @(0,r6),r0            ; x of vertex 1
 3107  cmp/gt r0,r1
-8b20  bf 0x60367f4
+8b20  bf 0x6006564
 3027  cmp/gt r2,r0
-8b1e  bf 0x60367f4
+8b1e  bf 0x6006564
 8570  mov.w @(0,r7),r0            ; x of vertex 2
 3107  cmp/gt r0,r1
-8b1b  bf 0x60367f4
+8b1b  bf 0x6006564
 3027  cmp/gt r2,r0
-8b19  bf 0x60367f4
+8b19  bf 0x6006564
 8580  mov.w @(0,r8),r0            ; x of vertex 3
 3107  cmp/gt r0,r1
-8b16  bf 0x60367f4
+8b16  bf 0x6006564
 3027  cmp/gt r2,r0
-8b14  bf 0x60367f4
+8b14  bf 0x6006564
 4100  shll r1                     ; bound for y = 2b
 4200  shll r2
 8551  mov.w @(2,r5),r0            ; y of vertex 0
 3107  cmp/gt r0,r1
-8b0f  bf 0x60367f4
+8b0f  bf 0x6006564
 3027  cmp/gt r2,r0
-8b0d  bf 0x60367f4
+8b0d  bf 0x6006564
 8561  mov.w @(2,r6),r0            ; y of vertex 1
 3107  cmp/gt r0,r1
-8b0a  bf 0x60367f4
+8b0a  bf 0x6006564
 3027  cmp/gt r2,r0
-8b08  bf 0x60367f4
+8b08  bf 0x6006564
 8571  mov.w @(2,r7),r0            ; y of vertex 2
 3107  cmp/gt r0,r1
-8b05  bf 0x60367f4
+8b05  bf 0x6006564
 3027  cmp/gt r2,r0
-8b03  bf 0x60367f4
+8b03  bf 0x6006564
 8581  mov.w @(2,r8),r0            ; y of vertex 3
 3107  cmp/gt r0,r1
-8b00  bf 0x60367f4
+8b00  bf 0x6006564
 3027  cmp/gt r2,r0
 000b  rts
 0009  nop
-; chk1 (0x060367f8, point emitters): in r1 = b, r9 -> projected point; T=1 when |x| < b and
+; chk1 (0x06006568, point emitters): in r1 = b, r9 -> projected point; T=1 when |x| < b and
 ;   |y| < 2b. Clobbers r0 r1 r2.
 621b  neg r1,r2                   ; r2 = -b
 8590  mov.w @(0,r9),r0            ; x
 3107  cmp/gt r0,r1
-8b07  bf 0x6036810
+8b07  bf 0x6006580
 3027  cmp/gt r2,r0
-8b05  bf 0x6036810
+8b05  bf 0x6006580
 4100  shll r1                     ; bound for y = 2b
 4200  shll r2
 8591  mov.w @(2,r9),r0            ; y
 3107  cmp/gt r0,r1
-8b00  bf 0x6036810
+8b00  bf 0x6006580
 3027  cmp/gt r2,r0
 000b  rts
 0009  nop
-; chkr (0x06036814, sprite emitters): in r3 = x, r10 = y; T=1 when |x| < 0x100 and |y| < 0x200.
+; chkr (0x06006584, sprite emitters): in r3 = x, r10 = y; T=1 when |x| < 0x100 and |y| < 0x200.
 ;   Clobbers r0 r12 (as the original inline check did).
 e001  mov #1,r0                   ; r0 = 0x100 (the original literal)
 4018  shll8 r0
 6c0b  neg r0,r12                  ; r12 = -0x100
 3037  cmp/gt r3,r0
-8b06  bf 0x603682c
+8b06  bf 0x600659c
 33c7  cmp/gt r12,r3
-8b04  bf 0x603682c
+8b04  bf 0x600659c
 4000  shll r0                     ; bound for y = 0x200
 4c00  shll r12
 30a7  cmp/gt r10,r0
-8b00  bf 0x603682c
+8b00  bf 0x600659c
 3ac7  cmp/gt r12,r10
 000b  rts
 0009  nop
@@ -118,7 +118,7 @@ d002  mov.l 0x6020c34,r0
 8be1  bf 0x6020bf4                ; reject the polygon
 afce  bra 0x6020bd0               ; accept
 0009  nop
-.long 0x060367a0
+.long 0x06006510
 
 .org 0x06020d32          ; 4-vertex emitter 0x06020C7C (PR saved at 0x06020C92): r1 = 0xE0 from 0x06020CD0
 d003  mov.l 0x6020d40,r0
@@ -128,7 +128,7 @@ d003  mov.l 0x6020d40,r0
 afcf  bra 0x6020cdc               ; accept
 0009  nop
 0009  nop                         ; padding before the literal
-.long 0x060367a0
+.long 0x06006510
 
 .org 0x06021f78          ; 4-vertex emitter (PR saved at 0x06021ED6): r1 = 0xE0 from 0x06021F76
 d002  mov.l 0x6021f84,r0
@@ -137,7 +137,7 @@ d002  mov.l 0x6021f84,r0
 8b36  bf 0x6021fee                ; reject the polygon
 a023  bra 0x6021fca               ; accept
 0009  nop
-.long 0x060367a0
+.long 0x06006510
 
 .org 0x060220e8          ; 4-vertex emitter (PR saved at 0x06022046): r1 = 0xE0 from 0x060220E6
 d002  mov.l 0x60220f4,r0
@@ -146,7 +146,7 @@ d002  mov.l 0x60220f4,r0
 8b3b  bf 0x6022168                ; reject the polygon
 a023  bra 0x602213a               ; accept
 0009  nop
-.long 0x060367a0
+.long 0x06006510
 
 .org 0x0602183e          ; point emitter (PR saved at 0x0602181A): r1 = 0x100 from 0x0602183C
 d003  mov.l 0x602184c,r0
@@ -156,7 +156,7 @@ d003  mov.l 0x602184c,r0
 a005  bra 0x6021854               ; accept
 0009  nop
 0009  nop                         ; padding before the literal
-.long 0x060367f8
+.long 0x06006568
 
 .org 0x0602190a          ; point emitter (PR saved at 0x060218E6): r1 = 0x100 from 0x06021908
 d003  mov.l 0x6021918,r0
@@ -166,7 +166,7 @@ d003  mov.l 0x6021918,r0
 a005  bra 0x6021920               ; accept
 0009  nop
 0009  nop                         ; padding before the literal
-.long 0x060367f8
+.long 0x06006568
 
 .org 0x06021ba6          ; sprite emitter (PR saved at 0x06021B2A): replaces mov.w 0x6021c38,r0 (0x100)
 d003  mov.l 0x6021bb4,r0
@@ -176,7 +176,7 @@ d003  mov.l 0x6021bb4,r0
 a004  bra 0x6021bba               ; accept
 0009  nop
 0009  nop                         ; padding before the literal
-.long 0x06036814
+.long 0x06006584
 
 .org 0x06021cb6          ; sprite emitter (PR saved at 0x06021C4E): replaces mov.w 0x6021d46,r0 (0x100)
 d003  mov.l 0x6021cc4,r0
@@ -186,4 +186,4 @@ d003  mov.l 0x6021cc4,r0
 a004  bra 0x6021cca               ; accept
 0009  nop
 0009  nop                         ; padding before the literal
-.long 0x06036814
+.long 0x06006584
