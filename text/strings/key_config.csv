@@ -1,0 +1,57 @@
+block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
+G-342-87342,342:87568,KEY CONFIG,키 설정,draft,28,1,2,28x3,2,options_item,
+G-342-87672,342:89958,PRESS START WHEN DONE,끝나면 스타트 누르세요,draft,20,1,2,20x1,2,options_item,LAYOUT: 원본 1행. 위아래로 1행 넓힘
+G-342-87672,342:90192,EDIT 1,편집 1,draft,8,1,2,8x1,2,options_item,LAYOUT: 원본 1행. 위아래로 1행 넓힘
+G-342-87672,342:90244,EDIT 2,편집 2,draft,8,1,2,8x1,2,options_item,LAYOUT: 원본 1행. 위아래로 1행 넓힘
+G-342-87672,342:90296,EDIT 3,편집 3,draft,8,1,2,8x1,2,options_item,LAYOUT: 원본 1행. 위아래로 1행 넓힘
+G-342-87672,342:90348,EDIT 4,편집 4,draft,8,1,2,8x1,2,options_item,LAYOUT: 원본 1행. 위아래로 1행 넓힘
+G-342-87672,342:90400,V.STICK,V스틱,draft,8,1,2,8x1,2,options_item,LAYOUT: 원본 1행. 위아래로 1행 넓힘
+G-342-87672,342:90452,V.STICK2,V스틱2,draft,8,1,2,8x1,2,options_item,LAYOUT: 원본 1행. 위아래로 1행 넓힘
+G-342-87672,342:90504,TYPE A,타입 A,draft,8,1,2,8x1,2,options_item,LAYOUT: 원본 1행. 위아래로 1행 넓힘
+G-342-87672,342:90556,TYPE B,타입 B,draft,8,1,2,8x1,2,options_item,LAYOUT: 원본 1행. 위아래로 1행 넓힘
+G-342-87672,342:90028,1P,1P,draft,,,,,,keep,1P/2P/CPU 표기 유지
+G-342-87672,342:90072,2P,2P,draft,,,,,,keep,1P/2P/CPU 표기 유지
+G-342-90962,342:91790,ESCAPE,회피,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:91790,DEFENSE,방어,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:91790,PUNCH,펀치,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:91790,KICK,킥,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:91790,L R X Y Z A B C P+D K+D P+K+D,L R X Y Z A B C P+D K+D P+K+D,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:92474,ESCAPE,회피,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:92474,DEFENSE,방어,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:92474,PUNCH,펀치,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:92474,KICK,킥,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:92474,L R X Y Z A B C P+D K+D P+K+D,L R X Y Z A B C P+D K+D P+K+D,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:93158,ESCAPE,회피,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:93158,KICK,킥,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:93158,PUNCH,펀치,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:93158,DEFENSE,방어,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:93158,L R X Y Z A B C P+D K+D P+K+D,L R X Y Z A B C P+D K+D P+K+D,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:93842,DEFENSE,방어,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:93842,PUNCH,펀치,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:93842,KICK,킥,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:93842,ESCAPE,회피,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-90962,342:93842,L R X Y Z A B C P+D K+D P+K+D,L R X Y Z A B C P+D K+D P+K+D,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:94526,L R X Y Z A B C,L R X Y Z A B C,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:95210,NO USE,미사용,draft,6,1,2,6x2,2,options_item,
+G-342-90962,342:95238,DEFENSE,방어,draft,6,1,2,6x2,2,options_item,
+G-342-90962,342:95266,PUNCH,펀치,draft,6,1,2,6x2,2,options_item,
+G-342-90962,342:95294,KICK,킥,draft,6,1,2,6x2,2,options_item,
+G-342-90962,342:95322,P+D,P+D,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:95350,K+D,K+D,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:95378,P+K,P+K,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:95406,P+K+D,P+K+D,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:95434,ESCAPE,회피,draft,6,1,2,6x2,2,options_item,
+G-342-90962,342:95462,A,A,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:95470,B,B,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:95478,C,C,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:95486,X,X,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:95494,Y,Y,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:95502,Z,Z,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:95510,L,L,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-90962,342:95518,R,R,draft,,,,,,keep,버튼·입력 기호 유지
+G-342-95868,342:96418,ESCAPE,회피,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-95868,342:96418,KICK,킥,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-95868,342:96418,PUNCH,펀치,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-95868,342:96418,GUARD,가드,draft,6,1,2,17x20,2,options_item,배치도 안의 기능 이름
+G-342-95868,342:96418,L R Z Y X A B C,L R Z Y X A B C,draft,,,,,,keep,버튼 이름 유지
+G-342-96698,342:96838,V.PRO,V프로,draft,8,1,2,8x1,2,options_item,LAYOUT: 원본 1행. 위아래로 1행 넓힘

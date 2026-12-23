@@ -1,0 +1,4 @@
+block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
+G-340-76544,340:80760,NEXT,다음,draft,45,1,10,88x56,1,pause_line,원본은 80줄 안팎의 대형 글자. 전용 대형 스타일 필요(여기서는 최소 크기만 측정)
+G-340-76544,340:80760,VS,VS,draft,,,,,,keep,대전 표시 기호로 유지
+G-340-76544,340:80760,MATCH,경기,draft,69,1,11,88x56,1,pause_line,원본은 80줄 안팎의 대형 글자. 전용 대형 스타일 필요(여기서는 최소 크기만 측정)

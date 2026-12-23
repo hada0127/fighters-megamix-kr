@@ -1,0 +1,8 @@
+block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
+G-344-126084,344:137060,RESULT,결과,draft,22,1,2,22x3,1,heading_italic,
+G-344-126084,344:139416,CPU TEAM,CPU 팀,draft,34,1,2,34x3,1,heading_italic,
+G-344-126084,344:139624,1P TEAM,1P 팀,draft,34,1,2,34x3,1,heading_italic,
+G-344-126084,344:139832,2P TEAM,2P 팀,draft,34,1,2,34x3,1,heading_italic,
+G-344-126084,344:139204,WINNER,승자,draft,34,1,2,34x2,1,heading_italic,
+G-344-126084,344:140082,WIN,승,draft,10,1,2,10x3,1,heading_italic,
+G-344-126084,344:140146,WINS,승,draft,10,1,2,10x3,1,heading_italic,

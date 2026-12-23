@@ -1,0 +1,151 @@
+block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
+G-342-76862,342:77618,VERY EASY,매우 쉬움,draft,10,1,2,10x2,2,options_item,
+G-342-76862,342:77684,EASY,쉬움,draft,10,1,2,10x2,2,options_item,
+G-342-76862,342:77748,NORMAL,보통,draft,10,1,2,10x2,2,options_item,
+G-342-76862,342:77818,HARD,어려움,draft,10,1,2,10x2,2,options_item,
+G-342-76862,342:77884,VERY HARD,매우 어려움,draft,10,1,2,10x2,2,options_item,
+G-342-77958,342:78322,PLAYER 1,플레이어 1,draft,10,1,2,10x1,2,options_item,LAYOUT: 원본 1행. PLAYER n 과 LIFE+게이지가 8줄 간격이라 두 줄 모두 2행으로 벌려야 함
+G-342-77958,342:78376,PLAYER 2,플레이어 2,draft,10,1,2,10x1,2,options_item,LAYOUT: 원본 1행. PLAYER n 과 LIFE+게이지가 8줄 간격이라 두 줄 모두 2행으로 벌려야 함
+G-342-78484,342:78952,10 SEC.,10초,draft,10,1,2,10x2,2,options_item,
+G-342-78484,342:79016,30 SEC.,30초,draft,10,1,2,10x2,2,options_item,
+G-342-78484,342:79082,45 SEC.,45초,draft,10,1,2,10x2,2,options_item,
+G-342-78484,342:79150,60 SEC.,60초,draft,10,1,2,10x2,2,options_item,
+G-342-78484,342:79218,NO LIMIT,제한 없음,draft,10,1,2,10x2,2,options_item,
+G-342-74832,342:75962,DIFFICULTY,난이도,draft,10,1,2,10x2,2,options_item,
+G-342-74832,342:76028,MATCH POINT,선취 라운드,draft,11,1,2,11x2,2,options_item,
+G-342-74832,342:76100,TIME LIMIT,제한 시간,draft,9,1,2,9x2,2,options_item,
+G-342-74832,342:76168,STAGE (W/ WALL),스테이지 (벽 있음),draft,17,1,2,17x2,2,options_item,
+G-342-74832,342:76258,STAGE (W/O WALL),스테이지 (벽 없음),draft,17,1,2,17x2,2,options_item,
+G-342-74832,342:76348,LIFE,체력,draft,5,1,2,5x1,2,options_item,LAYOUT: 원본 1행. PLAYER n 과 LIFE+게이지가 8줄 간격이라 두 줄 모두 2행으로 벌려야 함
+G-342-74832,342:76394,KEY CONFIG,키 설정,draft,10,1,2,10x2,2,options_item,
+G-342-76464,342:76750,DEFAULT,기본값,draft,8,1,2,8x2,2,options_item,
+G-342-76464,342:76810,EXIT,종료,draft,4,1,2,4x2,2,options_item,
+G-342-79286,font,0-9,0-9,draft,,,,,,keep,
+G-342-85850,font,"(8x8 font: digits, A-Z)","(8x8 font: digits, A-Z)",draft,,,,,,keep,글꼴. 옵션 값
+G-342-79686,342:81592,1P MODE OPTIONS,1P 모드 옵션,draft,56,1,2,56x3,1,heading_box,
+G-342-79686,342:81790,VS MODE OPTIONS,대전 모드 옵션,draft,56,1,2,56x3,1,heading_box,
+G-342-79686,342:81996,TEAM BATTLE OPTIONS,팀 배틀 옵션,draft,56,1,2,56x3,1,heading_box,
+G-342-79686,342:82238,OPTIONS,옵션,draft,56,1,2,56x3,1,heading_box,
+G-342-82364,342:82588,IN ORDER,순서대로,draft,13,1,2,13x2,2,options_item,
+G-342-82820,342:83950,L,L,draft,,,,,,keep,버튼 이름
+G-342-82820,342:83992,KEY CONFIG,키 설정,draft,10,1,2,10x2,2,options_item,
+G-342-82820,342:84062,DEFAULT,기본값,draft,8,1,2,8x2,2,options_item,
+G-342-82820,342:84128,EXIT,종료,draft,4,1,2,4x2,2,options_item,
+G-342-82820,342:84180,AUDIO,오디오,draft,5,1,2,5x2,2,options_item,
+G-342-82820,342:84236,GAME TYPE,게임 타입,draft,10,1,2,10x2,2,options_item,
+G-342-82820,342:84308,SE TEST,효과음,draft,7,1,2,7x2,2,options_item,
+G-342-82820,342:84372,VOICE TEST,음성,draft,10,1,2,10x2,2,options_item,
+G-342-82820,342:84446,BGM TEST,배경음,draft,9,1,2,9x2,2,options_item,
+G-342-82820,342:84518,EXTRA OPTIONS,추가 옵션,draft,13,1,2,13x2,2,options_item,
+G-342-84600,342:85472,STEREO,스테레오,draft,9,1,2,9x2,2,options_item,
+G-342-84600,342:85536,MONAURAL,모노,draft,9,1,2,9x2,2,options_item,
+G-342-84600,342:85604,FIGHTING VIPERS,파이팅 바이퍼즈,draft,14,1,2,14x2,2,options_item,
+G-342-84600,342:85684,VIRTUA FIGHTER,버추어 파이터,draft,14,1,2,14x2,2,options_item,
+G-342-84600,342:85762,L,L,draft,,,,,,keep,버튼 이름
+G-342-84600,342:85806,R,R,draft,,,,,,keep,버튼 이름
+G-342-86842,342:87220,OPTIONS,옵션,draft,44,1,2,44x3,1,heading_box,
+F-exe-soundtest,exe,EFFECT,효과음,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,ANNOUNCER,아나운서,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,GRACE,그레이스,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,BAHN,반,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,RAXEL,랙셀,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,TOKIO,토키오,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,SANMAN,샌맨,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,JANE,제인,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,CANDY,캔디,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,PICKY,피키,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,MAHLER,말러,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,DEKU,데쿠,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,KUMACHAN,쿠마짱,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,BEAN,빈,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,BARK,바크,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,URABAHN,우라반,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,HORNET,호넷,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,B.M.,비엠,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,AKIRA,아키라,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,PAI,파이,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,LAU,라우,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,WOLF,울프,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,JEFFRY,제프리,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,KAGE,카게,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,SARAH,사라,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,JACKY,재키,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,SHUN,슌,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,LION,리온,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,DURAL,듀랄,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,KIDS AKIRA,키즈 아키라,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,KIDS SARAH,키즈 사라,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,SIBA,시바,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,RENTAHERO,렌타히어로,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-soundtest,exe,JANET,재닛,draft,10,1,2,10x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,YOU WIN 1,승리 1,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,YOU WIN 2,승리 2,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,YOU WIN 3,승리 3,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,YOU WIN 4,승리 4,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,YOU LOSE,패배,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,CONTINUE,컨티뉴,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,SELECTOR,선택 화면,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,LAST WAVE,라스트 웨이브,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,AB2 CITY202,AB2 시티 202,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,FV BAHN,FV 반,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,FV GRACE,FV 그레이스,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,FV PICKY,FV 피키,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,FV TOKIO,FV 토키오,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,FV SANMAN,FV 샌맨,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,FV CANDY,FV 캔디,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,FV RAXEL,FV 랙셀,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,FV JANE,FV 제인,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,FV B.M.,FV 비엠,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF1 SARAH,VF1 사라,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF1 KAGE,VF1 카게,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF1 DURAL,VF1 듀랄,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 LAU,VF2 라우,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 SARAH,VF2 사라,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 SHUN,VF2 슌,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 PAI,VF2 파이,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 LION,VF2 리온,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 JEFFRY,VF2 제프리,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 KAGE,VF2 카게,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 JACKY,VF2 재키,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 WOLF,VF2 울프,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 AKIRA,VF2 아키라,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 DURAL,VF2 듀랄,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 CHICAGO,VF2 시카고,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF3 JEFFRY,VF3 제프리,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF3 ADVERTISE,VF3 데모,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,KIDS AKIRA,키즈 아키라,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,SONIC STAGE1,소닉 스테이지 1,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,SONIC STAGE2,소닉 스테이지 2,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VIRTUA CITY,버추어 시티,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,ROLLING START,롤링 스타트,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,RENT A HERO,렌타히어로,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,DUMMY,더미,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,ENDING A,엔딩 A,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,ENDING B,엔딩 B,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,ENDING C,엔딩 C,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,ENDING D,엔딩 D,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,ENDING E,엔딩 E,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,ENDING F,엔딩 F,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,ENDING G,엔딩 G,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,ENDING H,엔딩 H,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,ENDING I,엔딩 I,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,DESERT,사막,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,WILDERNESS,황야,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,ICEFIELD,빙원,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,CIRCUIT,서킷,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,TRAINING,트레이닝,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VIRTUA COP,버추어 캅,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,SOUTH ISLAND,사우스 아일랜드,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VIPERS B.M.,바이퍼즈 비엠,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VIPERS JANE,바이퍼즈 제인,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VIPERS RAXEL,바이퍼즈 랙셀,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VIPERS CANDY,바이퍼즈 캔디,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VIPERS SANMAN,바이퍼즈 샌맨,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VIPERS TOKIO,바이퍼즈 토키오,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VIPERS PICKY,바이퍼즈 피키,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VIPERS GRACE,바이퍼즈 그레이스,draft,14,1,2,13x2,2,options_item,LAYOUT: 13셀 슬롯보다 1셀 넓음(224 dot). 사전 렌더라 14셀 맵으로
+F-exe-bgmnames,exe,VIPERS BAHN,바이퍼즈 반,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF SARAH,VF 사라,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF KAGE,VF 카게,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF DURAL,VF 듀랄,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
+F-exe-bgmnames,exe,VF2 BRYANT,VF2 브라이언트,draft,13,1,2,13x2,2,options_item,"글꼴 341:0, 1자 = 1셀(가로 2배). 사전 렌더 단어 필요"
