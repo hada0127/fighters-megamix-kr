@@ -21,6 +21,8 @@ import blocks  # noqa: E402
 import insert  # noqa: E402
 from blocks import CELL, ROOT, vdp2  # noqa: E402
 
+LETTER_CELS = 2         # different cels of a font on screen that count as its letters (one alone can be a frame line)
+
 
 def cell_maps(cels, maps):
     """{map offset: [[cel bytes per column] per row]}."""
@@ -37,18 +39,19 @@ def inserted_maps(files):
     out = []
     for block, images in insert.changed_blocks(blocks.Disc(files), insert.load_screens()):
         cels, maps = insert.to_cells(block, images)
-        old = cell_maps(block.cels.raw, {o: s.raw for o, s in block.maps.items()})
-        new = cell_maps(cels, maps)
+        old = cell_maps(block.cels.raw, {o: s.raw for o, s in block.maps.items() if o not in block.tables})
+        new = cell_maps(cels, {o: raw for o, raw in maps.items() if o not in block.tables})
         out += [(f'{block.id}/{o}', old[o], new[o]) for o, (_, changed) in images.items() if changed]
     return out
 
 
 def glyph_cells(files):
-    """[(name, old cel contents, new cel contents)] of the fonts of letter-by-letter text (blank cels left out)."""
+    """[(name, old cel contents, new cel contents)] of the fonts of letter-by-letter text (one-colour cels left out)."""
     out = []
     disc, screens = blocks.Disc(files), insert.load_screens()
     for block, cels, *_ in insert.extended_fonts(disc, screens) + insert.redrawn_fonts(disc, screens):
-        old, new = ({bytes(c[i:i + 32]) for i in range(0, len(c) - 31, 32)} - {bytes(32)} for c in (block.cels.raw, cels))
+        old, new = ({cel for cel in (bytes(c[i:i + 32]) for i in range(0, len(c) - 31, 32)) if len(set(cel)) > 1}
+                    for c in (block.cels.raw, cels))
         out.append((block.id + '/letters', old, new - old))
     return out
 
@@ -108,8 +111,10 @@ def located(state, maps, fonts, which, dx=0):
                 cells = m[which]
                 out.setdefault(m[0], []).extend(rect(x, y, len(cells[0]), len(cells)) for x, y in find(grid, cells))
             for f in fonts:
-                out.setdefault(f[0], []).extend(rect(x, y, 1, 1) for y, row in enumerate(grid)
-                                                for x, c in enumerate(row) if c in f[which])
+                cels = {c for row in grid for c in row if c in f[which]}
+                if len(cels) >= LETTER_CELS:
+                    out.setdefault(f[0], []).extend(rect(x, y, 1, 1) for y, row in enumerate(grid)
+                                                    for x, c in enumerate(row) if c in cels)
     return {k: v for k, v in out.items() if v}
 
 

@@ -56,5 +56,29 @@ blocks = [
   "G-340-103098",
   "G-340-104054",
   "G-340-105078",
-  "F-hud-pause",
 ]
+
+[insert]
+size = "fit"            # the plate of the right fighter starts at a column of the tables below
+y = 1
+
+[[insert.right]]
+columns = 0x06083A08    # one byte per fighter
+screen = 0x06086080
+count = 34
+
+[[insert.right]]        # KUMACHAN, PANDACHAN, Mr.MEAT, PALM TREE
+columns = 0x06083A2C
+screen = 0x06086198
+count = 4
+
+[[insert.right]]        # JOHN: low byte of mov #66,r4
+columns = 0x06032453
+screen = 0x060861B8
+count = 1
+
+[insert.block."G-340-35830"]     # WIN / WINS: highlight 1, fill 2, outline 3
+size = [6, 2]
+align = "left"
+x = 5
+colours = {"6" = 1, "1" = 3}

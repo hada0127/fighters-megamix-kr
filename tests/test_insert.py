@@ -4,6 +4,7 @@ import struct
 import sys
 import types
 import unittest
+from unittest import mock
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'text'))
@@ -92,6 +93,13 @@ class PlaceTests(unittest.TestCase):
         self.assertTrue(any(image[8]) and any(image[24]))
 
 
+class FitTests(unittest.TestCase):
+    def test_width_follows_the_text(self):
+        opts = insert.fitted(ROW, {'size': 'fit', 'y': 1}, 2)
+        self.assertEqual((opts['size'][1], opts['x'] * 2, opts['align']), (2, opts['size'][0] * 8, 'center'))
+        self.assertEqual(insert.fitted(ROW, {'size': [3, 1]}, 2), {'size': [3, 1]})
+
+
 class StoreTests(unittest.TestCase):
     def test_cells_shared_and_palette_kept(self):
         block, _, _, o = fake_block(gz=False)
@@ -100,11 +108,50 @@ class StoreTests(unittest.TestCase):
         self.assertEqual(len(cels) // 32, 3)
         self.assertEqual(struct.unpack_from('>H', maps[o[1]], 4)[0], 0x2000)
 
+    def test_glyph_table_kept(self):
+        block, _, chunk, o = fake_block(gz=False)
+        table = struct.pack('>3H', 2, 0, 1)
+        block.tables = {len(chunk): 0x18}
+        block.add_table(chunk + table, len(chunk), 3)
+        image = grid(4, 2, 3)
+        cels, maps = insert.to_cells(block, {o[1]: (image, True), len(chunk): (block.image(len(chunk)), False)})
+        cells = vdp2.decode_cells(cels, 4)
+        self.assertEqual([cells[c][0] for c in struct.unpack('>3H', maps[len(chunk)])], [2, 0, 1])
+
     def test_pack_overflow_is_exact(self):
         block, _, chunk, _ = fake_block(gz=False)
         items = [insert.Item(block.cels, bytes(200), 0x2C, 'cels')]
         with self.assertRaisesRegex(ValueError, r'200 bytes for 96 bytes of room \(\+104\)'):
             insert.pack(1, chunk, items)
+
+    def test_first_stream_stays_at_the_chunk_start(self):
+        chunk = bytes(100)
+        items = [insert.Item(types.SimpleNamespace(offset=o, size=n, raw=b'', gzip=False), b'x' * m, 0, str(o))
+                 for o, n, m in ((0, 40, 10), (40, 60, 30))]
+        insert.pack(1, chunk, items)
+        self.assertEqual([i.new_offset for i in items], [0, 10])
+
+    def test_shared_font_descriptor(self):
+        font, exe, chunk, _ = fake_block(gz=False)
+        exe[0x40:0x54] = exe[0x20:0x34]                                 # the English font's descriptor
+        disc = types.SimpleNamespace(exe=bytes(exe), spans={1: (1000, 0)}, chunk=lambda n: chunk)
+        english = types.SimpleNamespace(address=blocks.EXE_BASE + 0x40, chunk=1, id='E')
+        moved = insert.direct_write(blocks.EXE, 0x24, exe[0x24:0x28], (0x500).to_bytes(4, 'big'))
+        config = {'palette': [7] * 16, 'palette_offset': 4}
+        with mock.patch.object(insert, 'shares', lambda *a: [(english, font, config)]):
+            words, palette = insert.shared_fonts(disc, {}, [moved])
+            self.assertEqual(insert.shared_sizes(disc, {}, [(font, 40)]), [(english, 40)])
+        self.assertEqual((words['offset'], words['data']), (0x44, (0x500).to_bytes(4, 'big') + bytes(exe[0x28:0x30])))
+        self.assertEqual((palette['offset'], palette['data']), (1004, b'\0\7' * 16))
+
+    def test_right_edge_kept(self):
+        block, exe, _, o = fake_block(gz=False)
+        exe[0x60:0x62] = [70, 9]
+        struct.pack_into('>4I', exe, 0x70, block.address, 0, 0x06004123, 0)
+        screens = {'s': {'insert': {'right': [{'columns': 0x06004060, 'screen': 0x06004070, 'count': 2}]}}}
+        maps = {o[1]: struct.pack('>2H4H', 2, 2, 0, 0, 0, 0)}
+        self.assertEqual([(w['offset'], w['data']) for w in insert.moved_columns(bytes(exe), [(block, b'', maps)], screens)],
+                         [(0x60, bytes([72, 9]))])
 
     def test_budget(self):
         exe = bytearray(0x200)

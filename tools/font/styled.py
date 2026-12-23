@@ -188,8 +188,8 @@ def paint_style(text, style):
         raise RenderError('style palette index not in 1..15')
     ox, oy = style['outline_size'] if style.get('outline') else (0, 0)
     sdx, sdy = style.get('shadow_offset') or (0, 0)
-    left = ox + max(0, _round(-style['slant'] * m['descent']))
-    top = oy + m['ascent']
+    left = ox + max(0, _round(-style['slant'] * m['descent'])) + max(0, -sdx)
+    top = oy + m['ascent'] + max(0, -sdy)
     body = {(x + left, top - y): fill_index(style, m, y) for x, y in text_body(text, style, m)}
     ring = {(x + dx, y + dy) for x, y in body for dx in range(-ox, ox + 1) for dy in range(-oy, oy + 1)}
     out = {}
@@ -198,7 +198,7 @@ def paint_style(text, style):
     if style.get('outline'):
         out.update({p: style['outline'] for p in ring})
     out.update(body)
-    lines = m['ascent'] - m['descent'] + 1 + 2 * oy + max(0, sdy)
+    lines = m['ascent'] - m['descent'] + 1 + 2 * oy + abs(sdy)
     return out, {**m, 'lines': lines, 'baseline': top}
 
 

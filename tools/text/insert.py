@@ -19,16 +19,24 @@ has an [insert] table; each non-`keep` row of text/strings/<screen>.csv with a m
             and the pointers and the size word of the descriptor follow; cels added to a VRAM bank of a
               screen must fit the free gap in patches/korean/vram_budget.toml
 
+[[insert.right]] keeps the right edge of resized maps: `columns` = address of one column byte per map, `screen` = address
+of the {descriptor, bank} pairs in the same order, `count` = entries.
+
+[insert.share."<block_id>"] draws an English font's texts with an extended one: `font` = block id of that font (the game
+reads the same strings for both), `palette` = 16 new colours at `palette_offset` of the English font's chunk.
+
 Options of a map = [insert] < [insert.block."<block_id>"] < [insert.map."<chunk>:<offset>"] <
 [insert.map."<chunk>:<offset>".text."<source_text>"] (one text of a map that holds several), later ones win:
   erase    above
   boxes    [[x0, y0, x1, y1], ...] places of the text in the map; it is erased (rows as above) and painted in each
   align    left | center (default) | right, of the original fill
   x, y     left/centre/right dot by align, first body line; dy moves the default y
-  size     [w, h] cells, a new map size
+  size     [w, h] cells, a new map size; "fit" = as wide as the text needs, which is then centred (name plates that the
+           game places by their width)
   pitch    lines between two lines of one text (default body + 5)
   colours  {"<style index>" = map index} when the block's palette order differs from the style's; 0 = not drawn
-  drop     end of the Korean text that stays original artwork and is not painted
+  tables   (of a block) {"<offset>" = entries} glyph tables of the game that use the same cels; they are kept
+  drop     part of the Korean text that stays original artwork and is not painted
 Original fill = dots the erase step changed. Outline dots outside the map are cut; fill dots outside it are an error."""
 import argparse
 import csv
@@ -117,7 +125,7 @@ def erase(image, how, siblings=()):
 def place(image, removed, row, opts):
     """Paint one strings row into image (in place). removed: dots of the original text it replaces."""
     where = f"{row['block_id']} {row['map']} {row['source_text']!r}"
-    lines = row['ko'].removesuffix(opts.get('drop', '')).split('\\n')
+    lines = row['ko'].replace(opts.get('drop', ''), '', 1).split('\\n')
     parts = [painted(t, row['style'], int(row['zoom'])) for t in lines]
     body = parts[0][2]
     pitch = opts.get('pitch', body + 5)
@@ -143,6 +151,15 @@ def resized(image, size):
     w, h = size[0] * CELL, size[1] * CELL
     out = [(row + [row[-1]] * (w - len(row)))[:w] for row in image[:h]]
     return out + [[0] * w for _ in range(h - len(out))]
+
+
+def fitted(row, opts, height):
+    """The options with size "fit" worked out for the text of a strings row."""
+    if opts.get('size') != 'fit':
+        return opts
+    dots = [x for x, _ in painted(row['ko'], row['style'], int(row['zoom']))[0]]
+    w = -(-(max(dots) - min(dots) + 1) // CELL)
+    return {**opts, 'size': [w, height], 'align': 'center', 'x': w * CELL / 2}
 
 
 def map_options(insert, block, offset):
@@ -172,9 +189,9 @@ def compose(block, rows, insert):
         siblings = [block.image(o) for o in how['with']] if isinstance(how, dict) else ()
         new, removed = erase(image, how, siblings)
         if 'size' in opts:
-            new = resized(new, opts['size'])
+            new = resized(new, fitted(by_map[offset][0], opts, len(image) // CELL)['size'])
         for row in by_map[offset]:
-            own = of_text(row['source_text'])
+            own = fitted(row, of_text(row['source_text']), len(image) // CELL)
             for x0, y0, x1, y1 in own.get('boxes', [[0, 0, len(image[0]), len(image)]]):
                 place(new, {(x, y) for x, y in removed if x0 <= x < x1 and y0 <= y < y1}, row, own)
         out[offset] = new, True
@@ -196,7 +213,8 @@ def to_cells(block, images):
                     cels.append(list(cel))
                 palette = old[cy * w0 + cx] & 0xF000 if cx < w0 and cy < h0 else old[0] & 0xF000
                 entries.append(index[cel] | palette)
-        maps[offset] = b''.join(v.to_bytes(2, 'big') for v in [w, h] + entries)
+        header = [] if offset in block.tables else [w, h]
+        maps[offset] = b''.join(v.to_bytes(2, 'big') for v in header + entries)
     if len(cels) > 0x400:
         raise ValueError(f'{block.id}: {len(cels)} cels, a map entry reaches 1024')
     return vdp2.encode_cells(cels, 4), maps
@@ -239,14 +257,15 @@ def free_runs(items):
 
 
 def pack(chunk_id, chunk, items, align=2):
-    """Give every item a new offset inside the items' old places (largest first, tightest run)."""
+    """Give every item a new offset inside the items' old places (largest first, tightest run). An item at the start of
+    the chunk stays there: its confirmed pointer is the chunk table, not a word of the executable."""
     runs = free_runs(items)
     room = sum(e - s for s, e in runs)
     need = sum(-(-len(i.bytes_of(chunk)) // align) * align for i in items)
     left = []
-    for item in sorted(items, key=lambda i: -len(i.bytes_of(chunk))):
+    for item in sorted(items, key=lambda i: (i.old.offset > 0, -len(i.bytes_of(chunk)))):
         size = len(item.bytes_of(chunk))
-        fits = [r for r in runs if -(-r[0] // align) * align + size <= r[1]]
+        fits = [r for r in (runs if item.old.offset else runs[:1]) if -(-r[0] // align) * align + size <= r[1]]
         if not fits:
             left.append(item)
             continue
@@ -263,7 +282,9 @@ def check_stream(chunk_id, chunk, item, rows, entries):
     """Pointer record and consumer limits of a stream whose place or size changes (data/fmm_pointers.csv, fmm_limits.toml)."""
     if item.old.gzip and item.data is not None:
         kind, file, offset = archive.pointer_for(rows, chunk_id, item.old.offset)
-        if kind not in ('abs_lwram', 'abs_vdp1') or (file, offset) != (EXE, item.pointer):
+        if item.old.offset == 0 and kind == 'chunk_table':
+            pass                                        # pack() leaves it at the start of the chunk
+        elif kind not in ('abs_lwram', 'abs_vdp1') or (file, offset) != (EXE, item.pointer):
             raise ValueError(f'{item.name}: pointer {item.pointer:#x} is not the confirmed one')
         archive.check_limits(entries, chunk_id, len(chunk), item.old.size, len(item.data), len(item.old.raw), len(item.raw))
 
@@ -344,6 +365,11 @@ def changed_blocks(disc, screens):
         for block_id, rows in by_block.items():
             if any(r['ko'] != r['source_text'] for r in rows):
                 block = disc.block(block_id, sources[block_id])
+                sizes = data['insert'].get('block', {}).get(block_id, {}).get('tables', {})
+                if {str(o) for o in block.tables} != sizes.keys():
+                    raise ValueError(f'{block_id}: glyph tables {sorted(block.tables)} are not the listed `tables`')
+                for offset, entries in sizes.items():
+                    block.add_table(disc.chunk(block.chunk), int(offset), entries)
                 out.append((block, compose(block, rows, data['insert'])))
     return out
 
@@ -389,6 +415,54 @@ def redrawn_fonts(disc, screens):
     return out
 
 
+def shares(disc, screens):
+    """(English font, the font it is drawn with, configuration) of every [insert.share] table."""
+    sources = {r['block_id']: r['source'] for r in read_csv(os.path.join(ROOT, 'text', 'catalog.csv'))}
+    for data in screens.values():
+        for block_id, config in data['insert'].get('share', {}).items():
+            yield *(disc.block(b, sources[b]) for b in (block_id, config['font'])), config
+
+
+def shared_sizes(disc, screens, sizes):
+    """check_budget entries of the shared fonts."""
+    cels = {b.id: n for b, n in sizes}
+    return [(block, cels.get(font.id, font.size // 32)) for block, font, _ in shares(disc, screens)]
+
+
+def shared_fonts(disc, screens, out):
+    """Expected Writes of the [insert.share] tables: a descriptor of an English font gets the size, character table and
+    cels of the font that was extended (`out` = the writes that already move that one) and its own new palette."""
+    found = []
+    for block, font, config in shares(disc, screens):
+        at, source = block.address - blocks.EXE_BASE + 4, font.address - blocks.EXE_BASE + 4
+        words = bytearray(disc.exe[source:source + 12])         # size, character table, cels
+        for w in out:
+            if w['file'] == EXE and source <= w['offset'] < source + 12:
+                words[w['offset'] - source:w['offset'] - source + 4] = w['data']
+        found.append(direct_write(EXE, at, disc.exe[at:at + 12], bytes(words)))
+        start, chunk = config['palette_offset'], disc.chunk(block.chunk)
+        found.append(direct_write('FMM_DATA.DAT', disc.spans[block.chunk][0] + start, chunk[start:start + 32],
+                                  b''.join(c.to_bytes(2, 'big') for c in config['palette'])))
+    return found
+
+
+def moved_columns(exe, streams, screens):
+    """Expected Writes of the column tables in [[insert.right]]: a map that became narrower starts further right."""
+    widths = {}
+    for block, _, maps in streams:
+        offset = min(block.maps)
+        widths[block.address] = block.maps[offset].raw[1] - maps[offset][1]
+    out = []
+    for data in screens.values():
+        for table in data['insert'].get('right', []):
+            at, pairs = table['columns'] - blocks.EXE_BASE, table['screen'] - blocks.EXE_BASE
+            old = exe[at:at + table['count']]
+            new = bytes(c + widths.get(blocks.u32(exe, pairs + 8 * i), 0) for i, c in enumerate(old))
+            if new != old:
+                out.append(direct_write(EXE, at, old, new))
+    return out
+
+
 def writes(files, names=(), report=lambda text: None):
     """Every Expected Write of the inserted screens."""
     disc, work, out, screens = blocks.Disc(files), {}, [], load_screens(names)
@@ -400,16 +474,18 @@ def writes(files, names=(), report=lambda text: None):
         at = disc.spans[block.chunk][0] + block.cels.offset
         out.append(direct_write('FMM_DATA.DAT', at, block.cels.raw, cels))
         out += [direct_write(EXE, at, old, new) for at, old, new in changes]
+    out += moved_columns(disc.exe, streams, screens)
     for block, cels, maps in streams:
         report(f'{block.id}: cels {block.size // 32} -> {len(cels) // 32}')
         work.setdefault(block.chunk, []).append((block, cels, maps))
     with open(BUDGET, 'rb') as f:
-        check_budget(disc.exe, [(b, len(c) // 32) for part in work.values() for b, c, _ in part], tomllib.load(f)['bank'])
+        sizes = [(b, len(c) // 32) for part in work.values() for b, c, _ in part]
+        check_budget(disc.exe, sizes + shared_sizes(disc, screens, sizes), tomllib.load(f)['bank'])
     for chunk_id, entries in work.items():
         found, spare = store(disc, chunk_id, entries)
         report(f'chunk {chunk_id}: {spare} bytes free')
         out += found
-    return out
+    return out + shared_fonts(disc, screens, out)
 
 
 def preview(files, names, folder):
