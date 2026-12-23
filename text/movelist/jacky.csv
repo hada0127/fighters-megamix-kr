@@ -1,0 +1,94 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+jacky-000,Straight Lead,스트레이트 리드,72,,,game,draft
+jacky-001,Squat Straight,스쾃 스트레이트,6a 72,,,game,draft
+jacky-002,Vertical Hook Kick,버티컬 훅 킥,73,,,game,draft
+jacky-003,Middle Kick,미들 킥,63 73,,,game,draft
+jacky-004,Toe Kick,토 킥,62 73,,,game,draft
+jacky-005,Low Kick,로 킥,6a 73,,,game,draft
+jacky-006,Side Hook Turn,사이드 훅 턴,64 64 72,,,game,draft
+jacky-007,Spinning Kick Turn,스피닝 킥 턴,64 64 73,,,game,draft
+jacky-008,Turn Knuckle,턴 너클,72,opponent behind,상대가 등 뒤,game,draft
+jacky-009,Turn Knuckle Side Kick,턴 너클 사이드 킥,72 73,"opponent behind, left foot forward","상대가 등 뒤, 왼발 앞",game,draft
+jacky-010,Turn Knuckle Spinning Kick,턴 너클 스피닝 킥,72 73,"opponent behind, right foot forward","상대가 등 뒤, 오른발 앞",game,draft
+jacky-011,Turn Knuckle Low Spin Kick,턴 너클 로 스핀 킥,72 62 73,opponent behind,상대가 등 뒤,game,draft
+jacky-012,Turn Slant Back Knuckle,턴 슬랜트 백 너클,62 72,opponent behind,상대가 등 뒤,game,draft
+jacky-013,Turn Slant Low Spin Kick,턴 슬랜트 로 스핀 킥,6a 72 73,opponent behind,상대가 등 뒤,game,draft
+jacky-014,Turn Kick,턴 킥,73,opponent behind,상대가 등 뒤,game,draft
+jacky-015,Turn Low Spin Kick,턴 로 스핀 킥,62 73,opponent behind,상대가 등 뒤,game,draft
+jacky-016,Soccer Ball Kick,사커 볼 킥,63 73,opponent down,상대 다운 중,game,draft
+jacky-017,Jumping Knee Stomp,점핑 니 스톰프,67 72,opponent down,상대 다운 중,game,draft
+jacky-018,High Jump Knee Stomp,하이 점프 니 스톰프,6f 72,opponent down,상대 다운 중,game,draft
+jacky-019,Elbow,엘보,67 71 72,,,game,draft
+jacky-020,Step Straight,스텝 스트레이트,67 72,,,game,draft
+jacky-021,Step Hook Kick,스텝 훅 킥,67 73,,,game,draft
+jacky-022,Step Heel Kick,스텝 힐 킥,67 73,before landing,착지 직전,game,draft
+jacky-023,High Jump Kick,하이 점프 킥,6f 71 73,,,game,draft
+jacky-024,High Jump Middle Kick,하이 점프 미들 킥,6f 73,,,game,draft
+jacky-025,Jumping Hook Knuckle,점핑 훅 너클,6f 65 72,,,game,draft
+jacky-026,High Jump Drop Kick,하이 점프 드롭 킥,6f 65 73,,,game,draft
+jacky-027,Jump Over Kick,점프 오버 킥,6f 64 73,,,game,draft
+jacky-028,High Jump Heel Kick,하이 점프 힐 킥,6f 73,in mid-air,공중,game,draft
+jacky-029,Punch Spin Kick,펀치 스핀 킥,72 73,right foot forward,오른발 앞,game,draft
+jacky-030,Punch Side Kick,펀치 사이드 킥,72 73,left foot forward,왼발 앞,game,draft
+jacky-031,Punch Low Spin Kick,펀치 로 스핀 킥,72 62 73,,,game,draft
+jacky-032,Jab Straight,잽 스트레이트,72 72,,,game,draft
+jacky-033,Double Punch Snap Kick,더블 펀치 스냅 킥,72 72 73,,,game,draft
+jacky-034,Double Punch Knee Kick,더블 펀치 니 킥,72 72 65 73,,,game,draft
+jacky-035,Double Punch Low Spin Kick,더블 펀치 로 스핀 킥,72 72 62 73,,,game,draft
+jacky-036,Flash Piston Punch,플래시 피스톤 펀치,72 72 72,,,game,draft
+jacky-037,Combo Elbow,콤보 엘보,72 72 65 72,,,game,draft
+jacky-038,Combo Elbow Spin Kick,콤보 엘보 스핀 킥,72 72 65 72 73,,,game,draft
+jacky-039,Jab Straight Back Knuckle,잽 스트레이트 백 너클,72 72 64 72,,,game,draft
+jacky-040,Combo Back Knuckle Spin,콤보 백 너클 스핀,72 72 64 72 73,,,game,draft
+jacky-041,Jab Double Straight,잽 더블 스트레이트,72 72 67 72,,,game,draft
+jacky-042,Rising Elbow,라이징 엘보,65 72,,,game,draft
+jacky-043,Elbow Spin Kick,엘보 스핀 킥,65 72 73,,,game,draft
+jacky-044,Elbow Back Knuckle,엘보 백 너클,65 72 72,,,game,draft
+jacky-045,Elbow Knuckle Spin Kick,엘보 너클 스핀 킥,65 72 72 73,,,game,draft
+jacky-046,Elbow Knuckle Low Spin Kick,엘보 너클 로 스핀 킥,65 72 72 62 73,,,game,draft
+jacky-047,Spinning Back Knuckle,스피닝 백 너클,64 72,,,game,draft
+jacky-048,Double Spin Knuckle,더블 스핀 너클,6c 72 72,,,game,draft
+jacky-049,Spinning Slant Back Knuckle,스피닝 슬랜트 백 너클,64 72 61 72,,,game,draft
+jacky-050,Spinning Arm Kick,스피닝 암 킥,64 72 73,,,game,draft
+jacky-051,Spinning Low Spin Kick,스피닝 로 스핀 킥,64 72 62 73,,,game,draft
+jacky-052,Smash Hook,스매시 훅,63 72,,,game,draft
+jacky-053,Hook Combo 2,훅 콤보 2,63 72 72,,,game,draft
+jacky-054,Triple Hook,트리플 훅,63 72 72 72,,,game,draft
+jacky-055,Lightning Straight,라이트닝 스트레이트,63 72 72 65 72,,,game,draft
+jacky-056,Lightning Hook,라이트닝 훅,63 72 72 72 72,,,game,draft
+jacky-057,Slant Back Knuckle,슬랜트 백 너클,61 72,,,game,draft
+jacky-058,Slant Low Spin Kick,슬랜트 로 스핀 킥,69 72 73,,,game,draft
+jacky-059,Punch High Kick,펀치 하이 킥,6d 72 73,,,game,draft
+jacky-060,Combo Elbow Knuckle Spin Kick,콤보 엘보 너클 스핀 킥,6d 72 72 65 72 72 73,from a distance,원거리,game,draft
+jacky-061,Combo Elbow Knuckle Low Kick,콤보 엘보 너클 로 킥,6d 72 72 65 72 72 62 73,from a distance,원거리,game,draft
+jacky-062,Beat Knuckle,비트 너클,72 71 73,,,game,draft
+jacky-063,Beat & Back Knuckle,비트 & 백 너클,72 71 73 73,,,game,draft
+jacky-064,Beat Combo Back Knuckle,비트 콤보 백 너클,72 71 73 72,,,game,draft
+jacky-065,Beat & Knuckle Spin,비트 & 너클 스핀,72 71 73 72 73,,,game,draft
+jacky-066,Beat & Knuckle Low Spin,비트 & 너클 로 스핀,72 71 73 72 62 73,,,game,draft
+jacky-067,Kick Back Knuckle,킥 백 너클,73 72,,,game,draft
+jacky-068,Combo Knuckle Spin Kick,콤보 너클 스핀 킥,73 72 73,,,game,draft
+jacky-069,Combo Knuckle Low Spin,콤보 너클 로 스핀,73 72 62 73,,,game,draft
+jacky-070,Double Spinning Kick,더블 스피닝 킥,73 73,,,game,draft
+jacky-071,2-Way Spin Kick,2웨이 스핀 킥,73 62 73,,,game,draft
+jacky-072,Knee Kick,니 킥,65 73,,,game,draft
+jacky-073,Dash Hammer Kick,대시 해머 킥,65 65 73,,,game,draft
+jacky-074,Side Hook Kick,사이드 훅 킥,64 73,,,game,draft
+jacky-075,Double Middle Kick,더블 미들 킥,6b 73 73,,,game,draft
+jacky-076,Double Low Kick,더블 로 킥,6a 73 73,,,game,draft
+jacky-077,Somersault Kick,서머솔트 킥,66 73,,,game,draft
+jacky-078,Spinning Kick,스피닝 킥,73 71 74,,,game,draft
+jacky-079,Spinning Kick•Low Spin Kick,스피닝 킥•로 스핀 킥,73 71 74 62 73 71 74,,,game,draft
+jacky-080,Leg Slicer,레그 슬라이서,62 73 71 74,,,game,draft
+jacky-081,Spin Heel Sword,스핀 힐 소드,64 73 71 74,,,game,draft
+jacky-082,Middle Spin Kick,미들 스핀 킥,64 65 73 71 74,,,game,draft
+jacky-083,Lightning Kick,라이트닝 킥,62 72 71 73 73 73 73 73,,,game,draft
+jacky-084,Lightning Storm,라이트닝 스톰,61 72 71 73 73 73 73 73,,,game,draft
+jacky-085,Lightning Glow,라이트닝 글로,61 72 71 73 73 73 73 62 73,,,game,draft
+jacky-086,Northern Light Bomb,노던 라이트 봄,72 71 74,close range,근접,game,draft
+jacky-087,Neck Slashing,넥 슬래싱,72 71 74,close range to side,상대 측면 근접,game,draft
+jacky-088,Face Crusher,페이스 크러셔,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+jacky-089,Neck Breaker Drop,넥 브레이커 드롭,65 65 72 71 74,close range,근접,game,draft
+jacky-090,Knee Strike,니 스트라이크,65 64 72 71 74,close range,근접,game,draft
+jacky-091,Sadistic Hanging Knee,사디스틱 행잉 니,63 63 72 71 74,close range,근접,game,draft
+jacky-092,Switch Step,스위치 스텝,62 62,,,game,draft

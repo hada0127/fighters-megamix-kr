@@ -1,0 +1,86 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+shun-000,Chougeki,초게키,72,,,game,draft
+shun-001,Fukuchougeki,후쿠초게키,6a 72,,,game,draft
+shun-002,Koushuutai,코슈타이,73,,,game,draft
+shun-003,Sokutankyaku,소쿠탄캬쿠,63 73,,,game,draft
+shun-004,Kyousentai,쿄센타이,6a 73,,,game,draft
+shun-005,Chougeki Haiten,초게키 하이텐,64 64 72,,,game,draft
+shun-006,Asen Kaikyaku,아센 카이캬쿠,64 64 73,,,game,draft
+shun-007,Haihanshou,하이한쇼,72,opponent behind,상대가 등 뒤,game,draft
+shun-008,Haika Hanshou,하이카 한쇼,62 72,opponent behind,상대가 등 뒤,game,draft
+shun-009,Haihanshou,하이한쇼,6a 72,opponent behind,상대가 등 뒤,game,draft
+shun-010,Haisentai,하이센타이,73,opponent behind,상대가 등 뒤,game,draft
+shun-011,Teitoukyaku,테이토캬쿠,62 73,opponent behind,상대가 등 뒤,game,draft
+shun-012,Rasen Suichuu,라센 스이추,63 72,opponent down,상대 다운 중,game,draft
+shun-013,Chuubu Soutenkyaku,추부 소텐캬쿠,73,while running,달리는 중,game,draft
+shun-014,Touchihan Soushou,토치한 소쇼,67 71 72,,,game,draft
+shun-015,Rakuho Chougeki,라쿠호 초게키,67 72,,,game,draft
+shun-016,Saikatai,사이카타이,67 73,,,game,draft
+shun-017,Jigentai,지겐타이,67 73,before landing,착지 직전,game,draft
+shun-018,Toukikyaku,토키캬쿠,6f 71 73,,,game,draft
+shun-019,Kuuhi Tankyaku,쿠히 탄캬쿠,6f 73,,,game,draft
+shun-020,Soushou Tourakugeki,소쇼 토라쿠게키,6f 65 72,,,game,draft
+shun-021,Soutai Rakushuu,소타이 라쿠슈,6f 65 73,,,game,draft
+shun-022,Haisoutai Rakushuu,하이소타이 라쿠슈,6f 64 73,,,game,draft
+shun-023,Rakuhi Shoutai,라쿠히 쇼타이,6f 73,in mid-air,공중,game,draft
+shun-024,Gekiten Sentai,게키텐 센타이,72 73,,,game,draft
+shun-025,Rengeki,렌게키,72 72,,,game,draft
+shun-026,Rengeki Kashuu,렌게키 카슈,72 72 62 73,after 4 drinks,4잔 마신 후,game,draft
+shun-027,Rengekikou Kashuutai,렌게키코 카슈타이,72 72 62 73 73,after 4 drinks,4잔 마신 후,game,draft
+shun-028,Saishu Renkangeki,사이슈 렌칸게키,72 72 72,,,game,draft
+shun-029,Nansenshuu,난센슈,65 72 73,,,game,draft
+shun-030,Nansenshuu,난센슈,65 72 72 73,,,game,draft
+shun-031,Nansenshuu,난센슈,65 72 72 72 73,,,game,draft
+shun-032,Gyouin Haishu,교인 하이슈,63 72,,,game,draft
+shun-033,Gyouin Senshu,교인 센슈,63 72 72 71 73,after 5 drinks,5잔 마신 후,game,draft
+shun-034,Gyouin Renkan Tankyaku,교인 렌칸 탄캬쿠,63 72 72 71 73 73,after 5 drinks,5잔 마신 후,game,draft
+shun-035,Getsugasaigeki,게츠가사이게키,6b 72,,,game,draft
+shun-036,Ousougeki,오소게키,64 72,,,game,draft
+shun-037,Haisenchuu,하이센추,61 72,,,game,draft
+shun-038,Haisenchuu Kaikakyaku,하이센추 카이카캬쿠,69 72 73,,,game,draft
+shun-039,Shinpo Suikoushu,신포 스이코슈,64 63 72,,,game,draft
+shun-040,Chouwan Ryouken,초완 료켄,62 63 65 72,,,game,draft
+shun-041,Chouwan Saishu,초완 사이슈,62 63 65 72 64 72,after 3 drinks,3잔 마신 후,game,draft
+shun-042,Tenshin Souchuushou,텐신 소추쇼,72 71 73,adds 3 drinks,3잔 추가,game,draft
+shun-043,Hiten Hougeki,히텐 호게키,68 72,,,game,draft
+shun-044,Zensen Soutai,젠센 소타이,62 72 71 73,after 1 drink,1잔 마신 후,game,draft
+shun-045,Renzensen Soutai,렌젠센 소타이,6a 72 71 73 73,after 2 drinks,2잔 마신 후,game,draft
+shun-046,Renkan Zensen Soutai,렌칸 젠센 소타이,6a 72 71 73 73 73,after 3 drinks,3잔 마신 후,game,draft
+shun-047,Toukuu Hitenhou,토쿠 히텐호,65 65 72 71 73,after 6 drinks,6잔 마신 후,game,draft
+shun-048,Renho Chougeki,렌호 초게키,73 73,,,game,draft
+shun-049,Renshuu Kaishu,렌슈 카이슈,73 73 72,,,game,draft
+shun-050,Renshuu Haikashou,렌슈 하이카쇼,73 73 62 72,,,game,draft
+shun-051,Gyoushin Toutai,교신 토타이,64 73,,,game,draft
+shun-052,Koushuu Katai,코슈 카타이,61 73,,,game,draft
+shun-053,Koushuu Rentai,코슈 렌타이,61 73 73,,,game,draft
+shun-054,Ryuubikyaku,류비캬쿠,67 73,,,game,draft
+shun-055,Chuubu Soutenkyaku,추부 소텐캬쿠,65 65 73,,,game,draft
+shun-056,Tanhi Chougeki,탄히 초게키,73 71 74,,,game,draft
+shun-057,Ousoushu,오소슈,73 71 74 72,,,game,draft
+shun-058,Toukyaku,토캬쿠,62 73 71 74,,,game,draft
+shun-059,Senpuu Soutai,센푸 소타이,6a 73 71 74,,,game,draft
+shun-060,Haitou Rensenkyaku,하이토 렌센캬쿠,61 73 71 74,,,game,draft
+shun-061,Honshin Rensenkyaku,혼신 렌센캬쿠,64 73 71 74,,,game,draft
+shun-062,Zabantetsu,자반테츠,62 62,,,game,draft
+shun-063,Chuubu Rakusenkyaku,추부 라쿠센캬쿠,73,after Zabantetsu,자반테츠 후,game,draft
+shun-064,Gyoutentai,교텐타이,62 73,after Zabantetsu,자반테츠 후,game,draft
+shun-065,Zainshu,자인슈,72 71 73 71 74,after Zabantetsu,자반테츠 후,game,draft
+shun-066,Tentouritsu,텐토리츠,64,after Zabantetsu,자반테츠 후,game,draft
+shun-067,Oushin,오신,62 62,after Zabantetsu,자반테츠 후,game,draft
+shun-068,Oushin,오신,64 61 62 63 65,,,game,draft
+shun-069,Nehansenkyaku,네한센캬쿠,73,after Oushin,오신 후,game,draft
+shun-070,Nehanshuusui,네한슈스이,73 72,after Oushin,오신 후,game,draft
+shun-071,Gyoushin Toutai,교신 토타이,73 72 73,after Oushin,오신 후,game,draft
+shun-072,Rengeki Kashuu,렌게키 카슈,73 72 62 73,after Oushin & 6 drinks,"오신 후, 6잔 마신 상태",game,draft
+shun-073,Nehan Rengeki Katai,네한 렌게키 카타이,73 72 62 73 73,after Oushin & 6 drinks,"오신 후, 6잔 마신 상태",game,draft
+shun-074,Nehan Sousoukyaku,네한 소소캬쿠,6d 73,after Oushin,오신 후,game,draft
+shun-075,Nehan Soukyaku,네한 소캬쿠,62 73,after Oushin,오신 후,game,draft
+shun-076,Tentouritsu,텐토리츠,65 63 62 61 64,get up quickly,빠른 기상,game,draft
+shun-077,Toushin Renkyaku,토신 렌캬쿠,73,after Tentouritsu,텐토리츠 후,game,draft
+shun-078,Tenshin Suishukou,텐신 스이슈코,72 71 73,after Tentouritsu,텐토리츠 후,game,draft
+shun-079,Soushoutai,소쇼타이,73 71 74,after Tentouritsu,텐토리츠 후,game,draft
+shun-080,Honshin Sousentai,혼신 소센타이,72 71 74,"close range, after Tentouritsu","근접, 텐토리츠 후",game,draft
+shun-081,Suiho Tenshinchuu,스이호 텐신추,72 71 74,"close range, adds 3 drinks","근접, 3잔 추가",game,draft
+shun-082,Tenshin Toushuu Richuu,텐신 토슈 리추,72 71 74,close range to side,상대 측면 근접,game,draft
+shun-083,Tenshin Souko,텐신 소코,63 72 71 74,close range,근접,game,draft
+shun-084,Gyouinshu,교인슈,62 72 71 73 71 74,adds 1 drinks,1잔 추가,game,draft

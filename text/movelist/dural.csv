@@ -1,0 +1,100 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+dural-000,Danken,단켄,72,,,game,draft
+dural-001,Renshou,렌쇼,72 72,,,game,draft
+dural-002,Renkan Senshou,렌칸 센쇼,72 72 72,,,game,draft
+dural-003,Hagasane,하가사네,72 73,,,game,draft
+dural-004,Punch Side Kick,펀치 사이드 킥,72 62 73,,,game,draft
+dural-005,Combo Elbow,콤보 엘보,72 72 65 72,,,game,draft
+dural-006,Combo Elbow Somersault,콤보 엘보 서머솔트,72 72 65 72 66 73,,,game,draft
+dural-007,Jab Straight Back Knuckle,잽 스트레이트 백 너클,72 72 64 72,,,game,draft
+dural-008,Combo Back Knuckle Spin,콤보 백 너클 스핀,72 72 64 72 73,,,game,draft
+dural-009,Jisuridan,지스리단,6a 72,,,game,draft
+dural-010,Shakashou,샤카쇼,63 72,,,game,draft
+dural-011,Shakasoushou,샤카소쇼,6b 72,,,game,draft
+dural-012,Rising Elbow,라이징 엘보,65 72,,,game,draft
+dural-013,Elbow Hammer,엘보 해머,65 72 64 72,,,game,draft
+dural-014,Double-joint Butt,더블조인트 벗,6d 72 73,,,game,draft
+dural-015,Hanchuu Renkanshou,한추 렌칸쇼,6d 72 72,,,game,draft
+dural-016,Elbow Somersault,엘보 서머솔트,65 72 66 73,,,game,draft
+dural-017,Level Back Chop,레벨 백 촙,64 72,,,game,draft
+dural-018,Slant Back Knuckle,슬랜트 백 너클,61 72,,,game,draft
+dural-019,Slant Low Spin Kick,슬랜트 로 스핀 킥,69 72 73,,,game,draft
+dural-020,Chouho Chouchuu,초호 초추,65 65 72,,,game,draft
+dural-021,Shoulder Attack,숄더 어택,64 65 72,,,game,draft
+dural-022,Double Hammer Down,더블 해머 다운,64 63 72,,,game,draft
+dural-023,Rising Hammer,라이징 해머,64 63 72 72,,,game,draft
+dural-024,Chouwan Ryouken,초완 료켄,62 63 65 72,,,game,draft
+dural-025,Dragon Upper,드래곤 어퍼,65 62 63 72,after 1 drink,1잔 마신 후,game,draft
+dural-026,Double Dragon Upper,더블 드래곤 어퍼,65 62 63 72 65 62 63 72,after 2 drinks,2잔 마신 후,game,draft
+dural-027,Koushuutai,코슈타이,73,,,game,draft
+dural-028,Kouen Rokyaku,코엔 로캬쿠,73 73,,,game,draft
+dural-029,Knee Kick,니 킥,65 73,,,game,draft
+dural-030,Renkantai,렌칸타이,65 65 73 73,,,game,draft
+dural-031,Dantai,단타이,63 73,,,game,draft
+dural-032,Surigeri,스리게리,6a 73,,,game,draft
+dural-033,Jack-Knife Kick,잭나이프 킥,62 73,,,game,draft
+dural-034,Jack-Knife Side Kick,잭나이프 사이드 킥,62 73 73,,,game,draft
+dural-035,Chisoutai,치소타이,65 62 73,,,game,draft
+dural-036,Haitou Rensenkyaku,하이토 렌센캬쿠,61 61 73,,,game,draft
+dural-037,Gyoushin Toutai,교신 토타이,64 73,,,game,draft
+dural-038,Asen Kaikyaku,아센 카이캬쿠,64 64 73,,,game,draft
+dural-039,Taitou Risenkyaku,타이토 리센캬쿠,73,rising from crouch,앉았다 일어서는 중,game,draft
+dural-040,Rising Knee,라이징 니,65 73,rising from crouch,앉았다 일어서는 중,game,draft
+dural-041,Tanhi Chougeki,탄히 초게키,73 71 74,,,game,draft
+dural-042,Ousoushu,오소슈,73 71 74 72,,,game,draft
+dural-043,Sawbutt,소벗,65 73 71 74,,,game,draft
+dural-044,Genyou,겐요,64 73 71 74,,,game,draft
+dural-045,Side Hook Kick,사이드 훅 킥,61 73 71 74,,,game,draft
+dural-046,Shichi Soutai,시치 소타이,63 73 71 74,,,game,draft
+dural-047,Ensenshuu,엔센슈,62 73 71 74,,,game,draft
+dural-048,Suishageri,스이샤게리,66 73 71 74,,,game,draft
+dural-049,Tobizengeri,토비젠게리,67 73 71 74,,,game,draft
+dural-050,Yousenryuu,요센류,65 65 73 71 74,,,game,draft
+dural-051,Fushin Renkyaku,후신 렌캬쿠,65 65 65 73 71 74,,,game,draft
+dural-052,Beat Knuckle,비트 너클,72 71 73,,,game,draft
+dural-053,Hell Stomp,헬 스톰프,62 72 71 73,,,game,draft
+dural-054,Rikenchuu,리켄추,64 72 71 73,,,game,draft
+dural-055,Stomach Crush,스터먹 크러시,61 65 72 71 73,,,game,draft
+dural-056,Tetsuzankou,테츠잔코,64 65 65 72 71 73,,,game,draft
+dural-057,Rakusenjin,라쿠센진,65 72 71 73,rising from crouch,앉았다 일어서는 중,game,draft
+dural-058,Rakusenjin Kaeshi,라쿠센진 카에시,65 72 71 73 72 71 73,rising from crouch,앉았다 일어서는 중,game,draft
+dural-059,Rairyuu Hishoukyaku,라이류 히쇼캬쿠,65 65 72 71 73 71 74,,,game,draft
+dural-060,Back Knuckle Turn,백 너클 턴,64 64 72,,,game,draft
+dural-061,Ryuubisen,류비센,64 64 73 71 74,,,game,draft
+dural-062,Haihakushou,하이하쿠쇼,62 72,opponent behind,상대가 등 뒤,game,draft
+dural-063,Touhai Senshou,토하이 센쇼,6a 72,opponent behind,상대가 등 뒤,game,draft
+dural-064,Hairen Senshou,하이렌 센쇼,72,opponent behind,상대가 등 뒤,game,draft
+dural-065,Back Drop Kick,백 드롭 킥,62 73,opponent behind,상대가 등 뒤,game,draft
+dural-066,Jisentai,지센타이,6a 73,opponent behind,상대가 등 뒤,game,draft
+dural-067,Turn Kick,턴 킥,73,opponent behind,상대가 등 뒤,game,draft
+dural-068,Hairyuusou,하이류소,67 73,opponent behind,상대가 등 뒤,game,draft
+dural-069,Toukuu Shashou,토쿠 샤쇼,67 71 72,,,game,draft
+dural-070,Toukuu Chuuken,토쿠 추켄,67 72,,,game,draft
+dural-071,Hiten Hougeki,히텐 호게키,68 72,,,game,draft
+dural-072,Roundhouse Kick,라운드하우스 킥,67 71 73,,,game,draft
+dural-073,Choushitai,초시타이,67 73,,,game,draft
+dural-074,Jisen,지센,67 73,in mid-air,공중,game,draft
+dural-075,Hien Youshuu,히엔 요슈,68 73,,,game,draft
+dural-076,Hien Rekkyaku,히엔 렛캬쿠,68 73 73,,,game,draft
+dural-077,Kokyaku Haiten,코캬쿠 하이텐,66 73,,,game,draft
+dural-078,Toukyaku,토캬쿠,6f 71 73,,,game,draft
+dural-079,High Jump Kick 1,하이 점프 킥 1,6f 73,,,game,draft
+dural-080,High Jump Kick 2,하이 점프 킥 2,6f 73,before landing,착지 직전,game,draft
+dural-081,High Jump Kick 3,하이 점프 킥 3,6f 64 73,,,game,draft
+dural-082,High Jump Kick 4,하이 점프 킥 4,6f 65 73,,,game,draft
+dural-083,Rakuyou Senpuudan,라쿠요 센푸단,70 71 73,from a distance,원거리,game,draft
+dural-084,Suiho Tenshinchuu,스이호 텐신추,72 71 74,close range,근접,game,draft
+dural-085,Tougasumi,토가스미,63 72 71 74,close range,근접,game,draft
+dural-086,Kouenraku,코엔라쿠,64 72 71 74,close range,근접,game,draft
+dural-087,Neckbreaker Drop,넥브레이커 드롭,65 65 72 71 74,close range,근접,game,draft
+dural-088,Giant Swing,자이언트 스윙,64 61 62 63 65 72 71 74,close range,근접,game,draft
+dural-089,Backbreaker,백브레이커,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+dural-090,Enpuu Senrin,엔푸 센린,65 72 71 73 71 74,"close range, opponent crouching","근접, 상대 앉은 상태",game,draft
+dural-091,Machine Gun Lift,머신 건 리프트,62 65 72 71 73 71 74,close range,근접,game,draft
+dural-092,Backbreaker,백브레이커,72 71 73 71 74,"close behind opp., opponent crouching","상대 등 뒤 근접, 상대 앉은 상태",game,draft
+dural-093,Body Press,보디 프레스,67 72,opponent down,상대 다운 중,game,draft
+dural-094,Kousou Renshuu,코소 렌슈,6f 72,opponent down,상대 다운 중,game,draft
+dural-095,Soccer Ball Kick,사커 볼 킥,63 73,opponent down,상대 다운 중,game,draft
+dural-096,Somersault Drop,서머솔트 드롭,67 73,opponent down,상대 다운 중,game,draft
+dural-097,Ensen Hairyuu,엔센 하이류,64 72 71 73,vs. high P,상대 상단 P에 대응,game,draft
+dural-098,Rasen Anshou,라센 안쇼,64 72 71 73,vs. high K,상대 상단 K에 대응,game,draft

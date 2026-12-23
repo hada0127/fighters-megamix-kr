@@ -1,0 +1,91 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+tokio-000,Justice Jab,저스티스 잽,72,,,game,draft
+tokio-001,Open Chest,오픈 체스트,72 72,,,game,draft
+tokio-002,Open Arm,오픈 암,72 72 72,,,game,draft
+tokio-003,Open Roll,오픈 롤,72 72 73,,,game,draft
+tokio-004,Open Spin,오픈 스핀,72 73,,,game,draft
+tokio-005,Sit Jab,싯 잽,6a 72,,,game,draft
+tokio-006,Open Upper,오픈 어퍼,63 72,,,game,draft
+tokio-007,Open Elbow,오픈 엘보,65 72,,,game,draft
+tokio-008,Elbow Blow,엘보 블로,65 72 72,,,game,draft
+tokio-009,Lightning Arrow,라이트닝 애로,65 72 72 62 65 72,,,game,draft
+tokio-010,Open Arm Blow,오픈 암 블로,65 72 72 72,,,game,draft
+tokio-011,Roll Kick,롤 킥,73,,,game,draft
+tokio-012,Reactor,리액터,73 72,,,game,draft
+tokio-013,Combo Reactor,콤보 리액터,73 72 72,,,game,draft
+tokio-014,Combo Reactor Plus,콤보 리액터 플러스,73 72 72 72,,,game,draft
+tokio-015,Combo Edge,콤보 에지,73 72 73,,,game,draft
+tokio-016,Combo Maxi Edge,콤보 맥시 에지,73 72 72 73,,,game,draft
+tokio-017,Combo Tricks,콤보 트릭스,73 72 72 66 73,,,game,draft
+tokio-018,Combo Beat Edge,콤보 비트 에지,73 72 72 72 73,,,game,draft
+tokio-019,Combo Reactor Cossack,콤보 리액터 코사크,73 72 72 72 62 73,,,game,draft
+tokio-020,Combo Tricks Pro,콤보 트릭스 프로,73 72 72 72 66 73,,,game,draft
+tokio-021,Snap Knee,스냅 니,65 73,,,game,draft
+tokio-022,Blockbuster,블록버스터,64 73,,,game,draft
+tokio-023,Low Kick,로 킥,6a 73,,,game,draft
+tokio-024,Long Roll Kick,롱 롤 킥,6d 73,,,game,draft
+tokio-025,Middle Kick,미들 킥,63 73,,,game,draft
+tokio-026,Clutch Step,클러치 스텝,63 73 73,,,game,draft
+tokio-027,Double Clutch Step,더블 클러치 스텝,63 73 73 65 73,,,game,draft
+tokio-028,Standing Toe Kick,스탠딩 토 킥,73,rising from crouch,앉았다 일어서는 중,game,draft
+tokio-029,Heel Drop,힐 드롭,6f 71 74 6a 73,,,game,draft
+tokio-030,Spin-off Kick,스핀오프 킥,73 71 74,,,game,draft
+tokio-031,Spin-off Sunrise,스핀오프 선라이즈,73 71 74 73,,,game,draft
+tokio-032,Spin Float,스핀 플로트,73 71 74 73 73,,,game,draft
+tokio-033,Spin Cossack,스핀 코사크,73 71 74 62 73,,,game,draft
+tokio-034,Catapult Kick,캐터펄트 킥,65 73 71 74,,,game,draft
+tokio-035,Catapult High,캐터펄트 하이,65 73 71 74 73,,,game,draft
+tokio-036,Catapult Mid,캐터펄트 미드,65 73 71 74 63 73,,,game,draft
+tokio-037,Catapult Low,캐터펄트 로,65 73 71 74 62 73,,,game,draft
+tokio-038,Pro Dancer,프로 댄서,63 73 71 74,,,game,draft
+tokio-039,Starlight Dancer,스타라이트 댄서,63 73 71 74 65 73,,,game,draft
+tokio-040,Low Spin Kick,로 스핀 킥,62 73 71 74,,,game,draft
+tokio-041,Low Spin Punch,로 스핀 펀치,62 73 71 74 72,,,game,draft
+tokio-042,Low Spin High,로 스핀 하이,62 73 71 74 73,,,game,draft
+tokio-043,Low Spin Low,로 스핀 로,62 73 71 74 62 73,,,game,draft
+tokio-044,Triple Low Spin,트리플 로 스핀,62 73 71 74 62 73 73,,,game,draft
+tokio-045,Belly Flop,벨리 플롭,65 62 72 71 73 71 74,,,game,draft
+tokio-046,Belly Flop Punch,벨리 플롭 펀치,65 62 72 71 73 71 74 72,,,game,draft
+tokio-047,Belly Flop Kick,벨리 플롭 킥,65 62 72 71 73 71 74 73,,,game,draft
+tokio-048,Thrust Punch Air,스러스트 펀치 에어,6f 71 72,,,game,draft
+tokio-049,Jump Hammer,점프 해머,6f 72,,,game,draft
+tokio-050,Jump Toe,점프 토,6f 71 73,,,game,draft
+tokio-051,Front Jump Toe,프런트 점프 토,70 71 73,,,game,draft
+tokio-052,Air Rolling Sawbutt,에어 롤링 소벗,6f 73,,,game,draft
+tokio-053,Air Dive,에어 다이브,6f 62 73,,,game,draft
+tokio-054,Front Air Kick,프런트 에어 킥,6f 65 73,,,game,draft
+tokio-055,Back Air Kick,백 에어 킥,6f 64 73,,,game,draft
+tokio-056,Flare Toe,플레어 토,6f 73,before landing,착지 직전,game,draft
+tokio-057,Flare Kick,플레어 킥,6f 62 73,before landing,착지 직전,game,draft
+tokio-058,Jump Hammer,점프 해머,67 71 72,,,game,draft
+tokio-059,Tricks,트릭스,66 73,,,game,draft
+tokio-060,Rolling Sawbutt,롤링 소벗,67 71 73,,,game,draft
+tokio-061,Hopping Kick,호핑 킥,67 73,,,game,draft
+tokio-062,Low Cut Kick,로 컷 킥,67 62 73,before landing,착지 직전,game,draft
+tokio-063,Middle Hop Spin Kick,미들 홉 스핀 킥,68 71 73,,,game,draft
+tokio-064,Wall Throw,월 스로,72 71 74,close range,근접,game,draft
+tokio-065,Snap Stole,스냅 스톨,64 72 71 74,close range,근접,game,draft
+tokio-066,Shoulder Throw,숄더 스로,65 64 72 71 74,close range,근접,game,draft
+tokio-067,Grand Axel,그랜드 악셀,65 64 72 71 73 71 74,close range,근접,game,draft
+tokio-068,Back Wall Rush,백 월 러시,72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+tokio-069,Dead End Double Knee,데드 엔드 더블 니,64 65 73,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+tokio-070,Tag Hand Wall Crush,태그 핸드 월 크러시,72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+tokio-071,Back Suplex,백 수플렉스,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+tokio-072,Eagle Landing,이글 랜딩,67 71 72,opponent down,상대 다운 중,game,draft
+tokio-073,Spit Kick,스핏 킥,62 73,opponent down,상대 다운 중,game,draft
+tokio-074,Turn Punch,턴 펀치,72,opponent behind,상대가 등 뒤,game,draft
+tokio-075,Turn Punch Jab,턴 펀치 잽,72 72,opponent behind,상대가 등 뒤,game,draft
+tokio-076,Turn Punch Roll Kick,턴 펀치 롤 킥,72 73,opponent behind,상대가 등 뒤,game,draft
+tokio-077,Turn Roll Kick,턴 롤 킥,73,opponent behind,상대가 등 뒤,game,draft
+tokio-078,Low Spin Kick Turn,로 스핀 킥 턴,73 72,opponent behind,상대가 등 뒤,game,draft
+tokio-079,Spin Kick Turn,스핀 킥 턴,67 71 73,opponent behind,상대가 등 뒤,game,draft
+tokio-080,Low Turn Punch,로 턴 펀치,62 72,opponent behind,상대가 등 뒤,game,draft
+tokio-081,Turn Low Spin Kick,턴 로 스핀 킥,62 73,opponent behind,상대가 등 뒤,game,draft
+tokio-082,Running Straight,러닝 스트레이트,72,while running,달리는 중,game,draft
+tokio-083,Fire Darts,파이어 다츠,73,while running,달리는 중,game,draft
+tokio-084,Running Tackle,러닝 태클,72 71 74,while running,달리는 중,game,draft
+tokio-085,Sliding Kick,슬라이딩 킥,62 73,while running,달리는 중,game,draft
+tokio-086,Running Tricks,러닝 트릭스,66 73,while running,달리는 중,game,draft
+tokio-087,Hop Spin Kick,홉 스핀 킥,67 71 73,while running,달리는 중,game,draft
+tokio-088,Running Jump Kick,러닝 점프 킥,68 71 73,while running,달리는 중,game,draft
+tokio-089,Neck Slashing,넥 슬래싱,72 71 74,close range to side,상대 측면 근접,game,draft

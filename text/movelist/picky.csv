@@ -1,0 +1,82 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+picky-000,Boarder Punch,보더 펀치,72,,,game,draft
+picky-001,Double Boarder Punch,더블 보더 펀치,72 72,,,game,draft
+picky-002,Punch Coin,펀치 코인,72 73,,,game,draft
+picky-003,Combo Tail Kick,콤보 테일 킥,72 62 73,,,game,draft
+picky-004,Board Bash,보드 배시,72 72 72,,,game,draft
+picky-005,Wall Squash,월 스쿼시,72 72 72,near wall,벽 근처,game,draft
+picky-006,One-Two Upper,원투 어퍼,72 72 65 72,,,game,draft
+picky-007,One-Two Coin,원투 코인,72 72 73,,,game,draft
+picky-008,One-Two Knee,원투 니,72 72 65 73,,,game,draft
+picky-009,Combo Skipping Knee,콤보 스키핑 니,72 72 65 73 73,,,game,draft
+picky-010,One-Two Kick,원투 킥,72 72 62 73,,,game,draft
+picky-011,Combo Toe & High Kick,콤보 토 & 하이 킥,72 72 62 73 73,,,game,draft
+picky-012,Low Punch,로 펀치,6a 72,,,game,draft
+picky-013,Low Punch Tail Kick,로 펀치 테일 킥,6a 72 73,,,game,draft
+picky-014,Block Upper,블록 어퍼,64 72,,,game,draft
+picky-015,Upper,어퍼,63 72,,,game,draft
+picky-016,Upper High Spin,어퍼 하이 스핀,63 72 73,,,game,draft
+picky-017,Upper Middle Spin,어퍼 미들 스핀,63 72 65 73,,,game,draft
+picky-018,Board Slap,보드 슬랩,64 65 65 72,,,game,draft
+picky-019,Overhead Board Bash,오버헤드 보드 배시,66 71 74 63 72,,,game,draft
+picky-020,Standing Knee,스탠딩 니,73,,,game,draft
+picky-021,Knee & High Spin,니 & 하이 스핀,73 73,,,game,draft
+picky-022,Tail Kick,테일 킥,6a 73,,,game,draft
+picky-023,Block Knee,블록 니,64 73,,,game,draft
+picky-024,Step Knee,스텝 니,65 73,,,game,draft
+picky-025,Toe Kick,토 킥,62 73,,,game,draft
+picky-026,Toe & High Kick,토 & 하이 킥,62 73 73,,,game,draft
+picky-027,Heel Drop,힐 드롭,62 73 73 71 74,,,game,draft
+picky-028,Low Spin Kick,로 스핀 킥,62 73 71 74,,,game,draft
+picky-029,Heel Drop 2,힐 드롭 2,6f 71 74 6a 73,,,game,draft
+picky-030,Middle Spin Kick,미들 스핀 킥,63 73,,,game,draft
+picky-031,High Spin Kick,하이 스핀 킥,62 63 65 73,,,game,draft
+picky-032,Rocket Missile,로켓 미사일,61 73,back to wall,벽을 등진 상태,game,draft
+picky-033,Hopping Knee,호핑 니,73 71 74,,,game,draft
+picky-034,Skipping Knee,스키핑 니,62 65 73 71 74,,,game,draft
+picky-035,Jump Hammer,점프 해머,6f 71 72,,,game,draft
+picky-036,Hopping Hammer,호핑 해머,6f 72,,,game,draft
+picky-037,Jump Toe,점프 토,6f 71 73,,,game,draft
+picky-038,Front Jump Toe,프런트 점프 토,70 71 73,,,game,draft
+picky-039,Air Rolling Sawbutt,에어 롤링 소벗,6f 73,,,game,draft
+picky-040,Front Air Kick,프런트 에어 킥,6f 65 73,,,game,draft
+picky-041,Back Air Kick,백 에어 킥,6f 64 73,,,game,draft
+picky-042,Hatch,해치,6f 62 73,,,game,draft
+picky-043,Flare Toe,플레어 토,6f 73,before landing,착지 직전,game,draft
+picky-044,Flare Kick,플레어 킥,6f 62 73,before landing,착지 직전,game,draft
+picky-045,Hopping Hammer,호핑 해머,67 71 72,,,game,draft
+picky-046,Coin,코인,67 71 73,,,game,draft
+picky-047,Hopping Kick,호핑 킥,67 73,,,game,draft
+picky-048,Flip Low Kick,플립 로 킥,72 71 73 71 74 62 73,while running,달리는 중,game,draft
+picky-049,Low Cut Kick,로 컷 킥,67 62 73,before landing,착지 직전,game,draft
+picky-050,Wall Throw,월 스로,72 71 74,close range,근접,game,draft
+picky-051,Overhead Cannon,오버헤드 캐넌,64 65 72 71 74,close range,근접,game,draft
+picky-052,Fork Through,포크 스루,62 72 71 73 71 74,close range,근접,game,draft
+picky-053,Fork Through Kick,포크 스루 킥,62 72 71 73 71 74 64 73,close range,근접,game,draft
+picky-054,Wall Rush,월 러시,72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+picky-055,Dead End Double Knee,데드 엔드 더블 니,64 65 73,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+picky-056,Tag Hand Wall Crush,태그 핸드 월 크러시,72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+picky-057,Back Suplex,백 수플렉스,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+picky-058,Flying Head Scissors,플라잉 헤드 시저스,62 72 71 73 71 74,"close range, in mid-air","근접, 공중",game,draft
+picky-059,Air Grab,에어 그랩,64 72 71 73 71 74,both in mid-air,양쪽 모두 공중,game,draft
+picky-060,Flying Dolphin Attack,플라잉 돌핀 어택,67 71 72,opponent down,상대 다운 중,game,draft
+picky-061,Maul Bash,몰 배시,62 72,opponent down,상대 다운 중,game,draft
+picky-062,Foot Stomp,풋 스톰프,62 73,opponent down,상대 다운 중,game,draft
+picky-063,Double Stomp,더블 스톰프,62 73 73,opponent down,상대 다운 중,game,draft
+picky-064,Triple Stomp,트리플 스톰프,62 73 73 73,opponent down,상대 다운 중,game,draft
+picky-065,Turn Punch,턴 펀치,72,opponent behind,상대가 등 뒤,game,draft
+picky-066,Turn Double Punch,턴 더블 펀치,72 72,opponent behind,상대가 등 뒤,game,draft
+picky-067,Turn Kick,턴 킥,73,opponent behind,상대가 등 뒤,game,draft
+picky-068,Spin Kick Turn,스핀 킥 턴,67 71 73,opponent behind,상대가 등 뒤,game,draft
+picky-069,Low Turn Punch,로 턴 펀치,62 72,opponent behind,상대가 등 뒤,game,draft
+picky-070,Low Spin Kick Turn,로 스핀 킥 턴,62 73,opponent behind,상대가 등 뒤,game,draft
+picky-071,Running Board Slap,러닝 보드 슬랩,72,while running,달리는 중,game,draft
+picky-072,Running Knee,러닝 니,73,while running,달리는 중,game,draft
+picky-073,Sliding Kick,슬라이딩 킥,62 73,while running,달리는 중,game,draft
+picky-074,Flip Kick 1,플립 킥 1,62 73 73,while running,달리는 중,game,draft
+picky-075,Flip Low Kick,플립 로 킥,62 73 62 73,while running,달리는 중,game,draft
+picky-076,Dash Air,대시 에어,72 71 73 71 74,while running,달리는 중,game,draft
+picky-077,Flip Kick 2,플립 킥 2,72 71 73 71 74 73,while running,달리는 중,game,draft
+picky-078,Climb Wall,클라임 월,6f 71 72,jump & touch wall,점프로 벽에 닿은 상태,game,draft
+picky-079,Wall Dive,월 다이브,6f 71 72,while climbing wall,벽 오르는 중,game,draft
+picky-080,Shell Break Elbow,셸 브레이크 엘보,72 71 74,close range to side,상대 측면 근접,game,draft

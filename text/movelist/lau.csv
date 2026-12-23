@@ -1,0 +1,76 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+lau-000,Chuusui,추스이,72,,,game,draft
+lau-001,Souchuuken,소추켄,6a 72,,,game,draft
+lau-002,Katsumentai,카츠멘타이,73,,,game,draft
+lau-003,Senchuutai,센추타이,63 73,,,game,draft
+lau-004,Sensaitai,센사이타이,6a 73,,,game,draft
+lau-005,Hien Tenshinshou,히엔 텐신쇼,64 64 72,,,game,draft
+lau-006,Hien Senpuukyaku,히엔 센푸캬쿠,64 64 72 73 71 74,,,game,draft
+lau-007,Enjin Senpuukyaku,엔진 센푸캬쿠,64 64 73 71 74,,,game,draft
+lau-008,Haichuuken,하이추켄,72,opponent behind,상대가 등 뒤,game,draft
+lau-009,Haihakushuu,하이하쿠슈,62 72,opponent behind,상대가 등 뒤,game,draft
+lau-010,Haichutai,하이추타이,73,opponent behind,상대가 등 뒤,game,draft
+lau-011,Zakasentai,자카센타이,62 73,opponent behind,상대가 등 뒤,game,draft
+lau-012,Kokyaku Haiten,코캬쿠 하이텐,66 73,opponent behind,상대가 등 뒤,game,draft
+lau-013,Toukuu Haishou,토쿠 하이쇼,67 73 71 74,opponent behind,상대가 등 뒤,game,draft
+lau-014,Toushuugeki,토슈게키,63 73,opponent down,상대 다운 중,game,draft
+lau-015,Kousou Raishuu,코소 라이슈,67 72,opponent down,상대 다운 중,game,draft
+lau-016,Kousou Renshuu,코소 렌슈,6f 72,opponent down,상대 다운 중,game,draft
+lau-017,Toukuu Shasou,토쿠 샤소,67 71 72,,,game,draft
+lau-018,Toukuu Chuuken,토쿠 추켄,67 72,,,game,draft
+lau-019,Rekka Kosenkyaku,렛카 코센캬쿠,67 71 73,,,game,draft
+lau-020,Toukuu Chuukyaku,토쿠 추캬쿠,67 73,before landing,착지 직전,game,draft
+lau-021,Tenshin Soutai,텐신 소타이,67 62 73,before landing,착지 직전,game,draft
+lau-022,Hishuutai,히슈타이,6f 71 73,,,game,draft
+lau-023,Toukuu Tankyaku,토쿠 탄캬쿠,6f 73,,,game,draft
+lau-024,Touraku Sousuiken,토라쿠 소스이켄,6f 65 72,,,game,draft
+lau-025,Toukuu Soutai,토쿠 소타이,6f 65 73,,,game,draft
+lau-026,Kokyaku Haishou,코캬쿠 하이쇼,6f 64 73,,,game,draft
+lau-027,Toukuu Fujinkyaku,토쿠 후진캬쿠,6f 73,in mid-air,공중,game,draft
+lau-028,Renkentai,렌켄타이,72 73,,,game,draft
+lau-029,Renshou,렌쇼,72 72,,,game,draft
+lau-030,Haisen Renshou,하이센 렌쇼,72 64 72,,,game,draft
+lau-031,Tenshin Soukoushou,텐신 소코쇼,72 64 72 65 72,,,game,draft
+lau-032,Souken Senpuutai,소켄 센푸타이,72 72 73,,,game,draft
+lau-033,Raigeki,라이게키,72 72 72,,,game,draft
+lau-034,Renkan Tenshinkyaku,렌칸 텐신캬쿠,72 72 72 73,,,game,draft
+lau-035,Renkan Tenshin Soukyaku,렌칸 텐신 소캬쿠,72 72 72 6a 73,,,game,draft
+lau-036,Renkan Haitenkyaku,렌칸 하이텐캬쿠,72 72 72 66 73,,,game,draft
+lau-037,Shakashou,샤카쇼,63 72,,,game,draft
+lau-038,Renshou,렌쇼,63 72 72,,,game,draft
+lau-039,Renshou Senpuutai,렌쇼 센푸타이,63 72 72 73,,,game,draft
+lau-040,Renkanshou,렌칸쇼,63 72 72 72,,,game,draft
+lau-041,Renshou Tenshinkyaku,렌쇼 텐신캬쿠,63 72 72 72 73,,,game,draft
+lau-042,Renshou Tenshin Soukyaku,렌쇼 텐신 소캬쿠,63 72 72 72 62 73,,,game,draft
+lau-043,Renshou Haitenkyaku,렌쇼 하이텐캬쿠,63 72 72 72 66 73,,,game,draft
+lau-044,Shajoushou,샤조쇼,6b 72,,,game,draft
+lau-045,Renkan,렌칸,6b 72 63 72 71 73,,,game,draft
+lau-046,Chuugeki,추게키,65 72,,,game,draft
+lau-047,Hou Ousoushou,호 오소쇼,65 72 64 65 72,,,game,draft
+lau-048,Souko Reppa,소코 렛파,63 72 71 73,,,game,draft
+lau-049,Kosoushou,코소쇼,64 65 72,,,game,draft
+lau-050,Junpo Chuushou,준포 추쇼,63 63 72,,,game,draft
+lau-051,Enshishou,엔시쇼,64 65 65 72,,,game,draft
+lau-052,Renshuu Senpuu,렌슈 센푸,73 73,,,game,draft
+lau-053,Kuukyaku Chuushou,쿠캬쿠 추쇼,63 73 65 72,,,game,draft
+lau-054,Kyuukyaku Renkan Koshou,큐캬쿠 렌칸 코쇼,63 73 65 72 64 65 72,,,game,draft
+lau-055,Tenshin Risenkyaku,텐신 리센캬쿠,62 73 73,,,game,draft
+lau-056,Rensen Saitai,렌센 사이타이,6a 73 73,,,game,draft
+lau-057,Renkan Sensaitai,렌칸 센사이타이,6a 73 73 62 73,,,game,draft
+lau-058,Rensen Tenshin Soukyaku,렌센 텐신 소캬쿠,6a 73 73 62 73 73 71 74,,,game,draft
+lau-059,Taitou Risenkyaku,타이토 리센캬쿠,73,rising from crouch,앉았다 일어서는 중,game,draft
+lau-060,Kokyaku Haiten,코캬쿠 하이텐,66 73,,,game,draft
+lau-061,Toukuu Kokyuukyaku,토쿠 코큐캬쿠,68 73,,,game,draft
+lau-062,Chisoutai,치소타이,65 62 73,,,game,draft
+lau-063,Senpuuga,센푸가,73 71 74,,,game,draft
+lau-064,Ensenshuu,엔센슈,6a 73 71 74,,,game,draft
+lau-065,Kuukoukyaku,쿠코캬쿠,68 73 71 74,,,game,draft
+lau-066,Koryuu Tenshinkyaku,코류 텐신캬쿠,64 61 62 63 65 73 71 74,,,game,draft
+lau-067,Kensha Touraku,켄샤 토라쿠,72 71 74,close range,근접,game,draft
+lau-068,Tenshin Souhashou,텐신 소하쇼,72 71 74,close range to side,상대 측면 근접,game,draft
+lau-069,Kohai,코하이,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+lau-070,Raiden Nyuurin,라이덴 뉴린,65 72 71 74,close range,근접,game,draft
+lau-071,Ryuusha Senten,류샤 센텐,64 72 71 74,close range,근접,game,draft
+lau-072,Tenshin Hainshou,텐신 하인쇼,64 65 72 71 74,close range,근접,game,draft
+lau-073,Daichi Toushou,다이치 토쇼,63 63 72 71 74,close range,근접,game,draft
+lau-074,Ryuushu Keitou,류슈 케이토,64 62 72 71 74,close range,근접,game,draft

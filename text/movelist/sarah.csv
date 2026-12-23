@@ -1,0 +1,82 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+sarah-000,Straight Lead,스트레이트 리드,72,,,game,draft
+sarah-001,Squat Straight,스쾃 스트레이트,6a 72,,,game,draft
+sarah-002,Vertical Hook Kick,버티컬 훅 킥,73,,,game,draft
+sarah-003,Middle Kick,미들 킥,63 73,,,game,draft
+sarah-004,Low Kick,로 킥,6a 73,,,game,draft
+sarah-005,Back Knuckle,백 너클,64 64 72,,,game,draft
+sarah-006,Back Kick Spin Turn,백 킥 스핀 턴,64 64 73,,,game,draft
+sarah-007,Spin Turn Kick,스핀 턴 킥,6a 64 73,,,game,draft
+sarah-008,Double Spin Kick,더블 스핀 킥,6a 64 73 73,,,game,draft
+sarah-009,Turn Knuckle,턴 너클,72,opponent behind,상대가 등 뒤,game,draft
+sarah-010,Turn Low Straight,턴 로 스트레이트,62 72,opponent behind,상대가 등 뒤,game,draft
+sarah-011,Turn Kick,턴 킥,73,opponent behind,상대가 등 뒤,game,draft
+sarah-012,Dragon Kick,드래곤 킥,65 73,opponent behind,상대가 등 뒤,game,draft
+sarah-013,Turn Rising Kick,턴 라이징 킥,63 73,opponent behind,상대가 등 뒤,game,draft
+sarah-014,Turn Low Spin Kick,턴 로 스핀 킥,62 73,opponent behind,상대가 등 뒤,game,draft
+sarah-015,Running Knee,러닝 니,73 71 74,while running,달리는 중,game,draft
+sarah-016,Soccer Ball Kick,사커 볼 킥,63 73,opponent down,상대 다운 중,game,draft
+sarah-017,Jumping Knee Stomp,점핑 니 스톰프,67 72,opponent down,상대 다운 중,game,draft
+sarah-018,Jumping Knee Stomp,점핑 니 스톰프,6f 72,opponent down,상대 다운 중,game,draft
+sarah-019,Step Straight,스텝 스트레이트,67 72,before landing,착지 직전,game,draft
+sarah-020,Step Hook Kick,스텝 훅 킥,67 73,,,game,draft
+sarah-021,Step Round Kick,스텝 라운드 킥,65 73 71 74,,,game,draft
+sarah-022,Round Kick,라운드 킥,67 73 71 74,,,game,draft
+sarah-023,Step Heel Kick,스텝 힐 킥,67 73,before landing,착지 직전,game,draft
+sarah-024,High Jump Middle Kick,하이 점프 미들 킥,6f 71 73,,,game,draft
+sarah-025,High Jump Kick,하이 점프 킥,6f 73,,,game,draft
+sarah-026,Jumping Hook Knuckle,점핑 훅 너클,6f 65 72,,,game,draft
+sarah-027,Dragon Kick,드래곤 킥,6f 65 73,,,game,draft
+sarah-028,Jump Over Kick,점프 오버 킥,6f 64 73,,,game,draft
+sarah-029,High Jump Heel Kick,하이 점프 힐 킥,6f 73,in mid-air,공중,game,draft
+sarah-030,Punch High Kick,펀치 하이 킥,72 73,,,game,draft
+sarah-031,Punch Side Kick,펀치 사이드 킥,72 62 73,,,game,draft
+sarah-032,Jab Straight,잽 스트레이트,72 72,,,game,draft
+sarah-033,Double Punch Snap Kick,더블 펀치 스냅 킥,72 72 73,,,game,draft
+sarah-034,Flash Piston Punch,플래시 피스톤 펀치,72 72 72,,,game,draft
+sarah-035,Combo Rising Knee,콤보 라이징 니,72 72 72 73,,,game,draft
+sarah-036,Combo Rising Kick,콤보 라이징 킥,72 72 72 67 73,,,game,draft
+sarah-037,Combo Somersault Kick,콤보 서머솔트 킥,72 72 72 66 73,,,game,draft
+sarah-038,Rising Elbow,라이징 엘보,65 72,,,game,draft
+sarah-039,Elbow Side Chop,엘보 사이드 촙,65 72 6b 72,,,game,draft
+sarah-040,Double Joint Butt,더블 조인트 벗,65 72 73,,,game,draft
+sarah-041,Elbow Heel Sword,엘보 힐 소드,65 72 64 73,,,game,draft
+sarah-042,Snap Side Chop,스냅 사이드 촙,63 72,,,game,draft
+sarah-043,High Kick Straight,하이 킥 스트레이트,73 72,,,game,draft
+sarah-044,Double Thrust Kick,더블 스러스트 킥,73 73,,,game,draft
+sarah-045,Illusion Kick,일루전 킥,6b 73 73,,,game,draft
+sarah-046,Mirage Kick,미라지 킥,6b 73 73 73,,,game,draft
+sarah-047,Illusion Jack-Knife,일루전 잭나이프,63 73 73 65 73,,,game,draft
+sarah-048,Illusion Low Kick,일루전 로 킥,63 73 73 64 73,,,game,draft
+sarah-049,Jack-Knife Kick,잭나이프 킥,62 73,,,game,draft
+sarah-050,Jack-Knife Side Kick,잭나이프 사이드 킥,62 73 73,,,game,draft
+sarah-051,Double Low Kick,더블 로 킥,6a 73 73,,,game,draft
+sarah-052,Knee Kick,니 킥,65 73,,,game,draft
+sarah-053,Double Step Knee,더블 스텝 니,65 73 63 73,,,game,draft
+sarah-054,Dash Knee,대시 니,65 65 73,,,game,draft
+sarah-055,Double Kick,더블 킥,64 73,,,game,draft
+sarah-056,Dragon Smash Cannon,드래곤 스매시 캐넌,61 73,,,game,draft
+sarah-057,Full Spin Heel Kick,풀 스핀 힐 킥,67 71 73,,,game,draft
+sarah-058,Rising Knee,라이징 니,6a 65 73,,,game,draft
+sarah-059,Rising Knee Combo,라이징 니 콤보,6a 65 73 73,,,game,draft
+sarah-060,Somersault Kick,서머솔트 킥,66 73,,,game,draft
+sarah-061,Toe Kick,토 킥,62 72 71 73,,,game,draft
+sarah-062,Toe Kick Jack-Knife,토 킥 잭나이프,62 72 71 73 73,,,game,draft
+sarah-063,Spin Kick,스핀 킥,73 71 74,,,game,draft
+sarah-064,Spin Edge Kick,스핀 에지 킥,64 73 71 74,,,game,draft
+sarah-065,Leg Slicer,레그 슬라이서,62 73 71 74,,,game,draft
+sarah-066,Low Spin Kick,로 스핀 킥,63 73 71 74,,,game,draft
+sarah-067,Side Hook Kick,사이드 훅 킥,61 73 71 74,,,game,draft
+sarah-068,Tornado Kick,토네이도 킥,68 73 71 74,,,game,draft
+sarah-069,Spin Heel Sword,스핀 힐 소드,66 73 71 74,,,game,draft
+sarah-070,Front Suplex,프런트 수플렉스,72 71 74,close range,근접,game,draft
+sarah-071,Shellbreak Elbow,셸브레이크 엘보,72 71 74,close range to side,상대 측면 근접,game,draft
+sarah-072,Back Drop,백 드롭,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+sarah-073,Back Drop,백 드롭,72 71 73 71 74,"close behind opp., opp. crouching","상대 등 뒤 근접, 상대 앉은 상태",game,draft
+sarah-074,Neckbreaker Drop,넥브레이커 드롭,65 65 72 71 74,close range,근접,game,draft
+sarah-075,Lightning Knee Smash,라이트닝 니 스매시,64 72 71 74,close range,근접,game,draft
+sarah-076,Lightning Knee Smash,라이트닝 니 스매시,64 72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+sarah-077,Leg Hold Throw,레그 홀드 스로,64 65 72 71 74,close range,근접,game,draft
+sarah-078,Rolling Face Crush,롤링 페이스 크러시,68 72 71 74,close range,근접,game,draft
+sarah-079,Moonsault,문설트,68 72,,,game,draft
+sarah-080,Heel Kick Moonsault,힐 킥 문설트,67 73 67 72,,,game,draft

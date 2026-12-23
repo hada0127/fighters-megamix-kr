@@ -1,0 +1,74 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+mahler-000,Strong Fist,스트롱 피스트,72,,,game,draft
+mahler-001,Extreme Blow,익스트림 블로,72 72,,,game,draft
+mahler-002,Blow Combo•Upper,블로 콤보•어퍼,72 72 72,,,game,draft
+mahler-003,Blow Combo•High Kick,블로 콤보•하이 킥,72 72 73,,,game,draft
+mahler-004,Blow Combo•Low Spin,블로 콤보•로 스핀,72 72 62 73,,,game,draft
+mahler-005,Fist & High Kick,피스트 & 하이 킥,72 73,,,game,draft
+mahler-006,Combo•Switch Upper,콤보•스위치 어퍼,72 73 72,,,game,draft
+mahler-007,Low Fist,로 피스트,6a 72,,,game,draft
+mahler-008,Low Fist Spin,로 피스트 스핀,6a 72 73,,,game,draft
+mahler-009,Blow Combo•Straight,블로 콤보•스트레이트,72 72 65 72,,,game,draft
+mahler-010,Extreme•Death Prelude,익스트림•데스 프렐류드,72 72 65 73,,,game,draft
+mahler-011,Extreme•Death Symphony,익스트림•데스 심포니,72 72 65 73 72,,,game,draft
+mahler-012,Blow Combo•Double High Kick,블로 콤보•더블 하이 킥,72 72 65 73 73,,,game,draft
+mahler-013,Extreme•Death Requiem,익스트림•데스 레퀴엠,72 72 65 73 72 65 72,,,game,draft
+mahler-014,Extreme•Death Finale,익스트림•데스 피날레,72 72 65 73 72 65 72 64 62 65 72,,,game,draft
+mahler-015,Strong Upper,스트롱 어퍼,63 72,,,game,draft
+mahler-016,Stomach Blow,스터먹 블로,65 72,,,game,draft
+mahler-017,Blow & Fist,블로 & 피스트,65 72 72,,,game,draft
+mahler-018,Gust of Rage,거스트 오브 레이지,64 65 65 72,,,game,draft
+mahler-019,Hurricane Punch,허리케인 펀치,64 61 62 63 65 72,,,game,draft
+mahler-020,Strong High Kick,스트롱 하이 킥,73,,,game,draft
+mahler-021,High & Side Kick,하이 & 사이드 킥,73 73,,,game,draft
+mahler-022,High Kick & Fist,하이 킥 & 피스트,73 72,,,game,draft
+mahler-023,Axel Roll,악셀 롤,63 73,,,game,draft
+mahler-024,Revolution One,레벌루션 원,62 73,,,game,draft
+mahler-025,High & Double Axel,하이 & 더블 악셀,63 73 73,,,game,draft
+mahler-026,Middle & Double Axel,미들 & 더블 악셀,63 73 65 73,,,game,draft
+mahler-027,Low Double Axel,로 더블 악셀,63 73 62 73,,,game,draft
+mahler-028,Strong Knee,스트롱 니,65 73,,,game,draft
+mahler-029,Low Shot,로 샷,61 73,,,game,draft
+mahler-030,Low Shot•Axel,로 샷•악셀,61 73 73,,,game,draft
+mahler-031,Low Shot•Blow,로 샷•블로,61 73 73 72,,,game,draft
+mahler-032,Low Shot•Dark Prelude,로 샷•다크 프렐류드,61 73 73 72 72,,,game,draft
+mahler-033,Revolution,레벌루션,62 73 71 74,,,game,draft
+mahler-034,High•Double Revolution,하이•더블 레벌루션,62 73 71 74 73,,,game,draft
+mahler-035,Low•Double Revolution,로•더블 레벌루션,62 73 71 74 62 73,,,game,draft
+mahler-036,Thrust Punch Air,스러스트 펀치 에어,6f 71 72,,,game,draft
+mahler-037,Jump Hammer,점프 해머,6f 72,,,game,draft
+mahler-038,Jump Toe,점프 토,6f 71 73,,,game,draft
+mahler-039,Front Jump Toe,프런트 점프 토,70 71 73,,,game,draft
+mahler-040,Air Rolling Sawbutt,에어 롤링 소벗,6f 73,,,game,draft
+mahler-041,Front Air Kick,프런트 에어 킥,6f 65 73,,,game,draft
+mahler-042,Air Dive,에어 다이브,6f 62 73,,,game,draft
+mahler-043,Back Air Kick,백 에어 킥,6f 64 73,,,game,draft
+mahler-044,Flare Toe,플레어 토,6f 73,before landing,착지 직전,game,draft
+mahler-045,Jump Hammer,점프 해머,67 71 72,,,game,draft
+mahler-046,Flare Kick,플레어 킥,6f 62 73,before landing,착지 직전,game,draft
+mahler-047,Rolling Sawbutt,롤링 소벗,67 71 73,,,game,draft
+mahler-048,Hopping Kick,호핑 킥,67 73,before landing,착지 직전,game,draft
+mahler-049,Low Cut Kick,로 컷 킥,67 62 73,before landing,착지 직전,game,draft
+mahler-050,Wall Throw,월 스로,72 71 74,close range,근접,game,draft
+mahler-051,Brainbuster,브레인버스터,62 72 71 74,close range,근접,game,draft
+mahler-052,Black Rainbow,블랙 레인보,64 65 64 72 71 74,close range,근접,game,draft
+mahler-053,Wall Blaster,월 블래스터,72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+mahler-054,Wall Axel,월 악셀,72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+mahler-055,German Suplex,저먼 수플렉스,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+mahler-056,Black Hole,블랙 홀,64 72 71 73 71 74,both in mid-air,양쪽 모두 공중,game,draft
+mahler-057,Wrecking Dive,레킹 다이브,67 71 72,opponent down,상대 다운 중,game,draft
+mahler-058,Strike Stomp,스트라이크 스톰프,62 73,opponent down,상대 다운 중,game,draft
+mahler-059,Turn Fist,턴 피스트,72,opponent behind,상대가 등 뒤,game,draft
+mahler-060,Turn Double Fist,턴 더블 피스트,72 72,opponent behind,상대가 등 뒤,game,draft
+mahler-061,Turn High Kick,턴 하이 킥,73,opponent behind,상대가 등 뒤,game,draft
+mahler-062,Low Turn Fist,로 턴 피스트,62 72,opponent behind,상대가 등 뒤,game,draft
+mahler-063,Spin Kick Turn,스핀 킥 턴,67 71 73,opponent behind,상대가 등 뒤,game,draft
+mahler-064,Low Spin Kick Turn,로 스핀 킥 턴,62 73,opponent behind,상대가 등 뒤,game,draft
+mahler-065,Running Straight,러닝 스트레이트,72,while running,달리는 중,game,draft
+mahler-066,Running Tackle,러닝 태클,72 71 74,while running,달리는 중,game,draft
+mahler-067,Running Knee,러닝 니,73,while running,달리는 중,game,draft
+mahler-068,Sliding Kick,슬라이딩 킥,62 73,while running,달리는 중,game,draft
+mahler-069,Running Jump Kick,러닝 점프 킥,68 71 73,while running,달리는 중,game,draft
+mahler-070,Climb Wall,클라임 월,6f 71 72,jump & touch wall,점프로 벽에 닿은 상태,game,draft
+mahler-071,Wall Dive,월 다이브,6f 71 72,while climbing wall,벽 오르는 중,game,draft
+mahler-072,Distortable Blow,디스토터블 블로,72 71 74,close range to side,상대 측면 근접,game,draft

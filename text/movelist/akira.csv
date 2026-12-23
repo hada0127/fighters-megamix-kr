@@ -1,0 +1,63 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+akira-000,Chuusui,추스이,72,,,game,draft
+akira-001,Housui,호스이,6a 72,,,game,draft
+akira-002,Shoutai,쇼타이,73,,,game,draft
+akira-003,Sokutai,소쿠타이,63 73,,,game,draft
+akira-004,Youzentai,요젠타이,6a 73,,,game,draft
+akira-005,Kenhaisui,켄하이스이,72,opponent behind,상대가 등 뒤,game,draft
+akira-006,Hairakuheki,하이라쿠헤키,62 72,opponent behind,상대가 등 뒤,game,draft
+akira-007,Kenhaisui,켄하이스이,6a 72,opponent behind,상대가 등 뒤,game,draft
+akira-008,Haitai,하이타이,73,opponent behind,상대가 등 뒤,game,draft
+akira-009,Hashitsutai,하시츠타이,62 73,opponent behind,상대가 등 뒤,game,draft
+akira-010,Chisentai,치센타이,6a 73,opponent behind,상대가 등 뒤,game,draft
+akira-011,Soukahou,소카호,63 72,opponent down,상대 다운 중,game,draft
+akira-012,Gekihousui,게키호스이,67 72,opponent down,상대 다운 중,game,draft
+akira-013,Rakuho Shasui,라쿠호 샤스이,67 71 72,,,game,draft
+akira-014,Rakuhosui,라쿠호스이,67 72,,,game,draft
+akira-015,Choushitai,초시타이,67 73,,,game,draft
+akira-016,Toukyaku,토캬쿠,6f 71 73,,,game,draft
+akira-017,Rakugeki Sousui,라쿠게키 소스이,6f 65 72,,,game,draft
+akira-018,Hidantai,히단타이,6f 65 73,,,game,draft
+akira-019,Fuumon Toukai,후몬 토카이,6f 64 73,,,game,draft
+akira-020,Fujintai,후진타이,6f 73,in mid-air,공중,game,draft
+akira-021,Kansuitai,칸스이타이,72 73,,,game,draft
+akira-022,Hachimon Kaida,하치몬 카이다,72 72,,,game,draft
+akira-023,Jouho Chouchuu,조호 초추,65 72,,,game,draft
+akira-024,Rimon Chouchuu,리몬 초추,65 65 72,,,game,draft
+akira-025,Yakuho Chouchuu,야쿠호 초추,65 65 65 72,,,game,draft
+akira-026,Jouho Shoushou,조호 쇼쇼,64 65 72,,,game,draft
+akira-027,Chozan Housui,초잔 호스이,64 65 72 71 73,,,game,draft
+akira-028,Tenzankou,텐잔코,64 65 72 71 73 71 74,,,game,draft
+akira-029,Tetsuzankou,테츠잔코,64 65 65 72 71 73,,,game,draft
+akira-030,Mouko Kouhazan,모코 코하잔,6a 65 72,,,game,draft
+akira-031,Baho Shoukou,바호 쇼코,6a 65 72 71 73,,,game,draft
+akira-032,Byakko Soushouda,뱟코 소쇼다,6a 64 65 72,,,game,draft
+akira-033,Souka Hasui,소카 하스이,63 72 71 73,,,game,draft
+akira-034,Youhou,요호,63 63 72,,,game,draft
+akira-035,Renkantai,렌칸타이,65 65 73 73,,,game,draft
+akira-036,Ryuusoushiki,류소시키,63 73 71 74,,,game,draft
+akira-037,Baho Chouchuu,바호 초추,63 73 71 74 65 72,,,game,draft
+akira-038,Shuuraha Oukou Kazan,슈라하 오코 카잔,63 73 71 74 65 72 64 65 65 72 71 73,,,game,draft
+akira-039,Bonken,본켄,72 71 73 71 74,,,game,draft
+akira-040,Hageki Unshin Soukohou,하게키 운신 소코호,72 71 73 71 74 64 63 72 71 73 62 64 76 65 72,close range,근접,game,draft
+akira-041,Doppo Choushitsu,돗포 초시츠,73 71 74 74 77,,,game,draft
+akira-042,Kaiko,카이코,65 72 71 74,,,game,draft
+akira-043,Gekiho Honko,게키호 혼코,62 72 71 74,,,game,draft
+akira-044,Toushin Soutai,토신 소타이,72 71 74,close range,근접,game,draft
+akira-045,Kyuuho Chouchuu,큐호 초추,72 71 74,close range to side,상대 측면 근접,game,draft
+akira-046,Taisetsukou,타이세츠코,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+akira-047,Shishi Hougetsu,시시 호게츠,63 72 71 74,close range,근접,game,draft
+akira-048,Shishi Hougetsu,시시 호게츠,63 72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+akira-049,Shinpo Riko,신포 리코,61 72 71 74,close range,근접,game,draft
+akira-050,Daiden Housui,다이덴 호스이,64 65 72 71 74,close range,근접,game,draft
+akira-051,Shin Iha,신 이하,61 65 72 71 74,close range,근접,game,draft
+akira-052,Youshi Senrin,요시 센린,64 63 72 71 74,close range,근접,game,draft
+akira-053,Junho Honko,준호 혼코,64 62 72 71 74,close range,근접,game,draft
+akira-054,Gaimon Chouchuu,가이몬 초추,64 72 71 73,vs. mid-body P,상대 중단 P에 대응,game,draft
+akira-055,Tanyokuchou,탄요쿠초,64 72 71 73,vs. high K,상대 상단 K에 대응,game,draft
+akira-056,Gaimon Chouchuu,가이몬 초추,61 72 71 73,elbow counter,팔꿈치 공격 반격,game,draft
+akira-057,Jouho Shoukou,조호 쇼코,61 72 71 73,vs. mid-body K,상대 중단 K에 대응,game,draft
+akira-058,Senpuu Soudou,센푸 소도,61 72 71 73,knee counter,무릎 공격 반격,game,draft
+akira-059,Shoutenkou,쇼텐코,66 72 71 73,somersault counter,서머솔트 반격,game,draft
+akira-060,Honshin Tanda,혼신 탄다,62 72 71 73,vs. low P,상대 하단 P에 대응,game,draft
+akira-061,Souhakushu,소하쿠슈,62 72 71 73,vs. low K,상대 하단 K에 대응,game,draft

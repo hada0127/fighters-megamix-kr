@@ -1,0 +1,78 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+sanman-000,Sanman Punch,샌맨 펀치,72,,,game,draft
+sanman-001,One-Two Punch,원투 펀치,72 72,,,game,draft
+sanman-002,Sanman Punch Kick,샌맨 펀치 킥,72 73,,,game,draft
+sanman-003,One-Two Hammer,원투 해머,72 72 72,,,game,draft
+sanman-004,One-Two Crush,원투 크러시,72 72 72,near wall,벽 근처,game,draft
+sanman-005,One-Two Hip,원투 힙,72 72 73,,,game,draft
+sanman-006,Sanman Punch Upper,샌맨 펀치 어퍼,72 63 72,,,game,draft
+sanman-007,Boost Kick,부스트 킥,72 63 72 73,,,game,draft
+sanman-008,Low Punch,로 펀치,62 72,,,game,draft
+sanman-009,Elbow Smash,엘보 스매시,65 65 72,,,game,draft
+sanman-010,Power Knock,파워 노크,64 65 72,,,game,draft
+sanman-011,Double Power Knock,더블 파워 노크,64 65 72 72,,,game,draft
+sanman-012,Triple Power Knock,트리플 파워 노크,64 65 72 72 72,,,game,draft
+sanman-013,Sanman Upper,샌맨 어퍼,63 72,,,game,draft
+sanman-014,Double Upper,더블 어퍼,63 72 72,,,game,draft
+sanman-015,Double Upper Hip,더블 어퍼 힙,63 72 72 73,,,game,draft
+sanman-016,Jack-Knife Throw,잭나이프 스로,63 72 71 74,,,game,draft
+sanman-017,Ignition Punch,이그니션 펀치,65 72,,,game,draft
+sanman-018,Generator Punch,제너레이터 펀치,65 72 72,,,game,draft
+sanman-019,Fire Generator Punch,파이어 제너레이터 펀치,65 72 72 72,,,game,draft
+sanman-020,Atomic Generator Punch,어토믹 제너레이터 펀치,65 72 72 72 72,,,game,draft
+sanman-021,Fusion Generator Punch,퓨전 제너레이터 펀치,65 72 72 72 72 72,,,game,draft
+sanman-022,Power Hammer,파워 해머,62 72 71 73 71 74,,,game,draft
+sanman-023,Round Trip Hammer Throw,라운드 트립 해머 스로,62 72 71 73 71 74 72 71 74,,,game,draft
+sanman-024,Double Power Hammer,더블 파워 해머,62 72 71 73 71 74 62 72,,,game,draft
+sanman-025,Sanman Kick,샌맨 킥,73,,,game,draft
+sanman-026,Low Sanman Kick,로 샌맨 킥,62 73,,,game,draft
+sanman-027,Blockbuster,블록버스터,64 73,,,game,draft
+sanman-028,Middle Sanman Kick,미들 샌맨 킥,63 73,,,game,draft
+sanman-029,Leg Throw,레그 스로,62 73 71 74,,,game,draft
+sanman-030,Hip Bomber,힙 봄버,72 71 73 71 74,,,game,draft
+sanman-031,Double Hip Bomber,더블 힙 봄버,72 71 73 71 74 72 71 73 71 74,,,game,draft
+sanman-032,Sky Burner,스카이 버너,6f 72,,,game,draft
+sanman-033,Knuckle Hammer,너클 해머,6f 65 72,,,game,draft
+sanman-034,Jump Toe,점프 토,6f 71 73,,,game,draft
+sanman-035,Front Jump Toe,프런트 점프 토,70 71 73,,,game,draft
+sanman-036,Hip Four,힙 포,6f 73,,,game,draft
+sanman-037,Front Air Kick,프런트 에어 킥,6f 65 73,,,game,draft
+sanman-038,Back Air Kick,백 에어 킥,6f 64 73,,,game,draft
+sanman-039,Rider Kick,라이더 킥,6f 62 73,before landing,착지 직전,game,draft
+sanman-040,Rider Toe,라이더 토,6f 73,before landing,착지 직전,game,draft
+sanman-041,Air Dive,에어 다이브,6f 62 73,,,game,draft
+sanman-042,Sanman Hammer,샌맨 해머,67 71 72,,,game,draft
+sanman-043,Rolling Sawbutt,롤링 소벗,67 71 73,,,game,draft
+sanman-044,Hopping Kick,호핑 킥,67 73,,,game,draft
+sanman-045,Leg Breaker,레그 브레이커,67 62 73,before landing,착지 직전,game,draft
+sanman-046,Middle Rolling Sawbutt,미들 롤링 소벗,68 71 73,,,game,draft
+sanman-047,Sanman Ten Pin,샌맨 텐 핀,72 71 74,close range,근접,game,draft
+sanman-048,Backbone Crack,백본 크랙,65 64 72 71 73 71 74,close range,근접,game,draft
+sanman-049,Overdrive,오버드라이브,65 63 62 61 64 72 71 74,close range,근접,game,draft
+sanman-050,Full Overdrive,풀 오버드라이브,65 63 62 61 64 72 71 74 65 64 72 71 74,close range,근접,game,draft
+sanman-051,Final Overdrive,파이널 오버드라이브,65 63 62 61 64 72 71 74 65 64 72 71 74 64 62 65 67 64 72 71 74,close range,근접,game,draft
+sanman-052,Bear Hug,베어 허그,65 64 72 71 74,close range,근접,game,draft
+sanman-053,Elephant Hug,엘리펀트 허그,65 64 72 71 74 64 64 72 71 74,close range,근접,game,draft
+sanman-054,Giant Swing,자이언트 스윙,64 61 62 63 65 72,close range,근접,game,draft
+sanman-055,Pile Driver,파일 드라이버,63 63 72 71 74,"close range, opponent crouching","근접, 상대 앉은 상태",game,draft
+sanman-056,Spark Scratch,스파크 스크래치,72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+sanman-057,Sanman Bomb,샌맨 봄,64 65 72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+sanman-058,Power Hunting,파워 헌팅,62 72 71 74,"c. range, opp. crouching, facing wall","근접, 상대 앉은 상태, 벽을 향한 상태",game,draft
+sanman-059,Tag Hand Wall Crush,태그 핸드 월 크러시,72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+sanman-060,Willy Drop,윌리 드롭,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+sanman-061,Max Trip,맥스 트립,62 64 65 72,"opponent down, near opp. head","상대 다운 중, 머리 쪽",game,draft
+sanman-062,Giant Swing 2,자이언트 스윙 2,64 61 62 63 65 72,"opponent down, near opp. feet","상대 다운 중, 발 쪽",game,draft
+sanman-063,Sitting Slam,시팅 슬램,67 71 72,opponent down,상대 다운 중,game,draft
+sanman-064,Megaton Stomp,메가톤 스톰프,62 73,opponent down,상대 다운 중,game,draft
+sanman-065,Turn Knuckle,턴 너클,72,opponent behind,상대가 등 뒤,game,draft
+sanman-066,Turn Knuckle Punch,턴 너클 펀치,72 72,opponent behind,상대가 등 뒤,game,draft
+sanman-067,Turn Kick,턴 킥,73,opponent behind,상대가 등 뒤,game,draft
+sanman-068,Spin Kick Turn,스핀 킥 턴,67 71 73,opponent behind,상대가 등 뒤,game,draft
+sanman-069,Low Turn Punch,로 턴 펀치,62 72,opponent behind,상대가 등 뒤,game,draft
+sanman-070,Low Spin Kick Turn,로 스핀 킥 턴,62 73,opponent behind,상대가 등 뒤,game,draft
+sanman-071,Sanman Attack,샌맨 어택,72,while running,달리는 중,game,draft
+sanman-072,Running Hip Bomber,러닝 힙 봄버,73,while running,달리는 중,game,draft
+sanman-073,Sliding Kick,슬라이딩 킥,62 73,while running,달리는 중,game,draft
+sanman-074,Hop Spin Kick,홉 스핀 킥,67 71 73,while running,달리는 중,game,draft
+sanman-075,Running Jump Kick,러닝 점프 킥,68 71 73,while running,달리는 중,game,draft
+sanman-076,Full Face Crush,풀 페이스 크러시,72 71 74,close range to side,상대 측면 근접,game,draft

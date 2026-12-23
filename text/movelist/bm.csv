@@ -1,0 +1,77 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+bm-000,Strong Fist,스트롱 피스트,72,,,game,draft
+bm-001,Extreme Blow,익스트림 블로,72 72,,,game,draft
+bm-002,Blow Combo•Upper,블로 콤보•어퍼,72 72 72,,,game,draft
+bm-003,Blow Combo•High Kick,블로 콤보•하이 킥,72 72 73,,,game,draft
+bm-004,Fist & High Kick,피스트 & 하이 킥,72 73,,,game,draft
+bm-005,Combo•Switch Upper,콤보•스위치 어퍼,72 73 72,,,game,draft
+bm-006,Blow Combo•Straight,블로 콤보•스트레이트,72 72 65 72,,,game,draft
+bm-007,Extreme•Death Prelude,익스트림•데스 프렐류드,72 72 65 73,,,game,draft
+bm-008,Blow Combo•Double High Kick,블로 콤보•더블 하이 킥,72 72 65 73 73,,,game,draft
+bm-009,Extreme•Death Symphony,익스트림•데스 심포니,72 72 65 73 72,,,game,draft
+bm-010,Extreme•Death Requiem,익스트림•데스 레퀴엠,72 72 65 73 72 65 72,,,game,draft
+bm-011,Extreme•Death Finale,익스트림•데스 피날레,72 72 65 73 72 65 72 64 61 62 63 65 72,,,game,draft
+bm-012,Blow Combo•Low Spin,블로 콤보•로 스핀,72 72 62 73,,,game,draft
+bm-013,Low Fist,로 피스트,6a 72,,,game,draft
+bm-014,Low Fist Spin,로 피스트 스핀,6a 72 73,,,game,draft
+bm-015,Strong High Kick,스트롱 하이 킥,73,,,game,draft
+bm-016,High Kick & Fist,하이 킥 & 피스트,73 72,,,game,draft
+bm-017,High & Side Kick,하이 & 사이드 킥,73 73,,,game,draft
+bm-018,Revolution One,레벌루션 원,62 73,,,game,draft
+bm-019,Stomach Blow,스터먹 블로,65 72,,,game,draft
+bm-020,Blow & Fist,블로 & 피스트,65 72 72,,,game,draft
+bm-021,Block Straight,블록 스트레이트,64 72,,,game,draft
+bm-022,Gust of Rage,거스트 오브 레이지,64 65 65 72,,,game,draft
+bm-023,Hurricane Punch,허리케인 펀치,64 61 62 63 65 72,,,game,draft
+bm-024,Strong Knee,스트롱 니,65 73,,,game,draft
+bm-025,Axel Roll,악셀 롤,63 73,,,game,draft
+bm-026,Blockbuster,블록버스터,64 73,,,game,draft
+bm-027,Block Knee,블록 니,64 73 71 74,,,game,draft
+bm-028,Ankle Fall,앵클 폴,67 71 74 62 73,,,game,draft
+bm-029,Ankle Cross,앵클 크로스,67 71 74 62 73 73,,,game,draft
+bm-030,Cross Destruction,크로스 디스트럭션,67 71 74 62 73 73 72,,,game,draft
+bm-031,Revolution,레벌루션,62 73 71 74,,,game,draft
+bm-032,High•Double Revolution,하이•더블 레벌루션,62 73 71 74 73,,,game,draft
+bm-033,Low•Double Revolution,로•더블 레벌루션,62 73 71 74 62 73,,,game,draft
+bm-034,Low Shot,로 샷,61 73,,,game,draft
+bm-035,Low Shot•Axel,로 샷•악셀,61 73 73,,,game,draft
+bm-036,Low Shot•Blow,로 샷•블로,61 73 73 72,,,game,draft
+bm-037,Low Shot•Dark Prelude,로 샷•다크 프렐류드,61 73 73 72 72,,,game,draft
+bm-038,Jump Hammer,점프 해머,67 71 72,,,game,draft
+bm-039,Air Rolling Sawbutt,에어 롤링 소벗,67 71 73,,,game,draft
+bm-040,Hopping Kick,호핑 킥,67 73,,,game,draft
+bm-041,Low Cut Kick,로 컷 킥,67 62 73,,,game,draft
+bm-042,Thrust Punch Air,스러스트 펀치 에어,6f 71 72,,,game,draft
+bm-043,Jump Toe,점프 토,6f 71 73,,,game,draft
+bm-044,Front Jump Toe,프런트 점프 토,68 73,,,game,draft
+bm-045,Rolling Sawbutt,롤링 소벗,6f 73,,,game,draft
+bm-046,Air Dive,에어 다이브,6f 62 73,,,game,draft
+bm-047,Jump Hammer,점프 해머,6f 72,,,game,draft
+bm-048,Front Air Kick,프런트 에어 킥,6f 65 73,,,game,draft
+bm-049,Back Air Kick,백 에어 킥,6f 64 73,,,game,draft
+bm-050,Flare Toe,플레어 토,6f 73,before landing,착지 직전,game,draft
+bm-051,Flare Kick,플레어 킥,6f 62 73,before landing,착지 직전,game,draft
+bm-052,Wall Throw,월 스로,72 71 74,close range,근접,game,draft
+bm-053,German Suplex,저먼 수플렉스,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+bm-054,Wall Axel,월 악셀,72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+bm-055,Wall Blaster,월 블래스터,72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+bm-056,Brainbuster,브레인버스터,62 72 71 74,close range,근접,game,draft
+bm-057,Black Rainbow,블랙 레인보,64 65 64 72 71 74,close range,근접,game,draft
+bm-058,Spit Kick,스핏 킥,62 73,opponent down,상대 다운 중,game,draft
+bm-059,Wrecking Dive,레킹 다이브,67 72,opponent down,상대 다운 중,game,draft
+bm-060,Turn Fist,턴 피스트,72,opponent behind,상대가 등 뒤,game,draft
+bm-061,Turn Double Fist,턴 더블 피스트,72 72,opponent behind,상대가 등 뒤,game,draft
+bm-062,Turn High Kick,턴 하이 킥,73,opponent behind,상대가 등 뒤,game,draft
+bm-063,Low Turn Fist,로 턴 피스트,62 72,opponent behind,상대가 등 뒤,game,draft
+bm-064,Low Turn Fist Spin,로 턴 피스트 스핀,62 72 73,opponent behind,상대가 등 뒤,game,draft
+bm-065,Low Spin Kick Turn,로 스핀 킥 턴,62 73,opponent behind,상대가 등 뒤,game,draft
+bm-066,Spin Kick Turn,스핀 킥 턴,67 73,opponent behind,상대가 등 뒤,game,draft
+bm-067,Running Straight,러닝 스트레이트,72,while running,달리는 중,game,draft
+bm-068,Running Tackle,러닝 태클,72 71 74,while running,달리는 중,game,draft
+bm-069,Running Knee,러닝 니,73,while running,달리는 중,game,draft
+bm-070,Sliding Kick,슬라이딩 킥,62 73,while running,달리는 중,game,draft
+bm-071,Running Sawbutt,러닝 소벗,67 73,while running,달리는 중,game,draft
+bm-072,Running Jump Kick,러닝 점프 킥,68 73,while running,달리는 중,game,draft
+bm-073,Climb Wall,클라임 월,67 72,jump & touch wall,점프로 벽에 닿은 상태,game,draft
+bm-074,Wall Dive,월 다이브,67 72,while climbing wall,벽 오르는 중,game,draft
+bm-075,Distortable Blow,디스토터블 블로,72 71 74,close range to side,상대 측면 근접,game,draft

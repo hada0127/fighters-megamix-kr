@@ -1,0 +1,90 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+candy-000,Cat Snap,캣 스냅,72,,,game,draft
+candy-001,Cat Pat,캣 팻,72 72,,,game,draft
+candy-002,Cat Scratch,캣 스크래치,72 72 72,,,game,draft
+candy-003,Combo Cat Kick,콤보 캣 킥,72 72 72 73,,,game,draft
+candy-004,Combo Low Kick,콤보 로 킥,72 72 72 62 73,,,game,draft
+candy-005,Chain Reaction,체인 리액션,72 72 72 65 73,,,game,draft
+candy-006,Wall Zap,월 잽,72 72 72,near wall,벽 근처,game,draft
+candy-007,Snap High Kick,스냅 하이 킥,72 73,,,game,draft
+candy-008,Low Snap,로 스냅,6a 72,,,game,draft
+candy-009,Low Punch Low Kick,로 펀치 로 킥,6a 72 73,,,game,draft
+candy-010,Block Snap,블록 스냅,64 72,,,game,draft
+candy-011,Candy Swing,캔디 스윙,65 72,,,game,draft
+candy-012,Candy One-Two,캔디 원투,65 72 72,,,game,draft
+candy-013,Candy Triple,캔디 트리플,65 72 72 72,,,game,draft
+candy-014,Cat Slap,캣 슬랩,65 65 72,,,game,draft
+candy-015,Cat Upper,캣 어퍼,63 72,,,game,draft
+candy-016,Cat Upper,캣 어퍼,6b 72,,,game,draft
+candy-017,Rising Cat Upper,라이징 캣 어퍼,65 62 63 72,,,game,draft
+candy-018,Cat Paw Sweep,캣 포 스위프,63 63 72,,,game,draft
+candy-019,High Kick,하이 킥,73,,,game,draft
+candy-020,Low Kick,로 킥,6a 73,,,game,draft
+candy-021,Double Low Kick,더블 로 킥,6a 73 73,,,game,draft
+candy-022,Leg Beat,레그 비트,6a 73 73 73,,,game,draft
+candy-023,Double Low Kick & Tip,더블 로 킥 & 팁,6a 73 73 62 72,,,game,draft
+candy-024,Low Leg Beat,로 레그 비트,6a 73 73 62 73,,,game,draft
+candy-025,Toe Kick,토 킥,73,rising from crouch,앉았다 일어서는 중,game,draft
+candy-026,Toe Kick Scorpion,토 킥 스코피언,73 73,rising from crouch,앉았다 일어서는 중,game,draft
+candy-027,Toe Kick Cat Heel,토 킥 캣 힐,73 73 71 74,rising from crouch,앉았다 일어서는 중,game,draft
+candy-028,Toe Kick Cat Somersault,토 킥 캣 서머솔트,73 66 73,rising from crouch,앉았다 일어서는 중,game,draft
+candy-029,Block Bomber,블록 봄버,64 73,,,game,draft
+candy-030,Scorpion Attack,스코피언 어택,63 73,,,game,draft
+candy-031,Cat Tail,캣 테일,62 73,,,game,draft
+candy-032,Cat Tail High,캣 테일 하이,62 73 73,,,game,draft
+candy-033,Jack-Knife Kick,잭나이프 킥,73 71 74,,,game,draft
+candy-034,Cat Barrow,캣 배로,65 65 73 71 74,,,game,draft
+candy-035,Bootie Bop,부티 봅,72 71 73 71 74,,,game,draft
+candy-036,Double Bootie Bop,더블 부티 봅,72 71 73 71 74 72 71 73 71 74,,,game,draft
+candy-037,Cat Hammer,캣 해머,6f 71 72,,,game,draft
+candy-038,Cat Hammer,캣 해머,6f 72,,,game,draft
+candy-039,Jump Toe,점프 토,6f 71 73,,,game,draft
+candy-040,Front Jump Toe,프런트 점프 토,70 71 73,,,game,draft
+candy-041,Air Rolling Sawbutt,에어 롤링 소벗,6f 73,,,game,draft
+candy-042,Air Dive,에어 다이브,6f 62 73,,,game,draft
+candy-043,Front Air Kick,프런트 에어 킥,6f 65 73,,,game,draft
+candy-044,Back Air Kick,백 에어 킥,6f 64 73,,,game,draft
+candy-045,Flare Toe,플레어 토,6f 73,before landing,착지 직전,game,draft
+candy-046,Flare Kick,플레어 킥,6f 62 73,before landing,착지 직전,game,draft
+candy-047,Knuckle Hammer,너클 해머,67 71 72,,,game,draft
+candy-048,Cat Somersault Kick,캣 서머솔트 킥,66 73,,,game,draft
+candy-049,Rolling Sawbutt,롤링 소벗,67 71 73,,,game,draft
+candy-050,Hopping Kick,호핑 킥,67 73,,,game,draft
+candy-051,Low Cut Kick,로 컷 킥,67 62 73,before landing,착지 직전,game,draft
+candy-052,Middle Rolling Sawbutt,미들 롤링 소벗,68 71 73,,,game,draft
+candy-053,Wall Throw,월 스로,72 71 74,close range,근접,game,draft
+candy-054,Back Wall Throw,백 월 스로,64 72 71 74,close range,근접,game,draft
+candy-055,Cat Wheel,캣 휠,62 64 72 71 74,close range,근접,game,draft
+candy-056,Face Crusher,페이스 크러셔,61 65 72 71 74,close range,근접,game,draft
+candy-057,Swallow Twister,스왈로 트위스터,64 65 72 71 74,close range,근접,game,draft
+candy-058,Candy DDT,캔디 디디티,65 62 72 71 74,close range,근접,game,draft
+candy-059,Vaulting Horse,볼팅 호스,68 71 72,close range,근접,game,draft
+candy-060,Back Wall Rush,백 월 러시,72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+candy-061,Fork Through,포크 스루,62 72 71 73 71 74,close range,근접,game,draft
+candy-062,Tag Hand Wall Crush,태그 핸드 월 크러시,72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+candy-063,Back Suplex,백 수플렉스,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+candy-064,Tickle Tickle,티클 티클,72 71 73 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+candy-065,Candy Aerial,캔디 에어리얼,64 72 71 73 71 74,both in mid-air,양쪽 모두 공중,game,draft
+candy-066,Spin Landing,스핀 랜딩,67 71 72,opponent down,상대 다운 중,game,draft
+candy-067,Ei,에이,62 72,opponent down,상대 다운 중,game,draft
+candy-068,Ei Ei,에이 에이,62 72 72,opponent down,상대 다운 중,game,draft
+candy-069,Ei Ei Ei,에이 에이 에이,62 72 72 72,opponent down,상대 다운 중,game,draft
+candy-070,Ei Ei Ei Ei,에이 에이 에이 에이,62 72 72 72 72,opponent down,상대 다운 중,game,draft
+candy-071,Ei Ei Ei Ei Ei,에이 에이 에이 에이 에이,62 72 72 72 72 72,opponent down,상대 다운 중,game,draft
+candy-072,Spit Kick,스핏 킥,62 73,opponent down,상대 다운 중,game,draft
+candy-073,Turn Snap,턴 스냅,72,opponent behind,상대가 등 뒤,game,draft
+candy-074,Turn Double Snap,턴 더블 스냅,72 72,opponent behind,상대가 등 뒤,game,draft
+candy-075,Turn Kick,턴 킥,73,opponent behind,상대가 등 뒤,game,draft
+candy-076,Spin Kick Turn,스핀 킥 턴,67 71 73,opponent behind,상대가 등 뒤,game,draft
+candy-077,Low Turn Snap,로 턴 스냅,62 72,opponent behind,상대가 등 뒤,game,draft
+candy-078,Low Spin Kick Turn,로 스핀 킥 턴,62 73,opponent behind,상대가 등 뒤,game,draft
+candy-079,Running Straight,러닝 스트레이트,72,while running,달리는 중,game,draft
+candy-080,Running Tackle,러닝 태클,72 71 74,while running,달리는 중,game,draft
+candy-081,Running Bootie Bop,러닝 부티 봅,72 71 73 71 74,while running,달리는 중,game,draft
+candy-082,Sliding Kick,슬라이딩 킥,62 73,while running,달리는 중,game,draft
+candy-083,Running Cat Somersault,러닝 캣 서머솔트,66 73,while running,달리는 중,game,draft
+candy-084,Hop Spin Kick,홉 스핀 킥,67 71 73,while running,달리는 중,game,draft
+candy-085,Running Jump Kick,러닝 점프 킥,68 71 73,while running,달리는 중,game,draft
+candy-086,Climb Wall,클라임 월,6f 71 72,jump & touch wall,점프로 벽에 닿은 상태,game,draft
+candy-087,Wall Dive,월 다이브,6f 71 72,while climbing wall,벽 오르는 중,game,draft
+candy-088,Cat Thrust Throw,캣 스러스트 스로,72 71 74,close range to side,상대 측면 근접,game,draft

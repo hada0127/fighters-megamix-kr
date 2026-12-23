@@ -1,0 +1,77 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+grace-000,Single Beat,싱글 비트,72,,,game,draft
+grace-001,Dual Beat,듀얼 비트,72 72,,,game,draft
+grace-002,Triple Beat,트리플 비트,72 72 72,,,game,draft
+grace-003,Quad Beat,쿼드 비트,72 72 72 72,,,game,draft
+grace-004,Vulcan Beat,벌컨 비트,72 72 72 72 72,,,game,draft
+grace-005,Wall Zap,월 잽,72 72 72,near wall,벽 근처,game,draft
+grace-006,Beat Blockbuster,비트 블록버스터,72 72 73,,,game,draft
+grace-007,Beat High Kick,비트 하이 킥,72 73,,,game,draft
+grace-008,Beat Turn Leg,비트 턴 레그,72 73 73,,,game,draft
+grace-009,Beat Low Spin,비트 로 스핀,72 62 73,,,game,draft
+grace-010,Sit Beat,싯 비트,6a 72,,,game,draft
+grace-011,Sit Beat Spin,싯 비트 스핀,6a 72 73,,,game,draft
+grace-012,Block Slap,블록 슬랩,64 72,,,game,draft
+grace-013,Tip Slap,팁 슬랩,65 65 72,,,game,draft
+grace-014,Ice Leg,아이스 레그,73,,,game,draft
+grace-015,Leg Beat,레그 비트,73 72,,,game,draft
+grace-016,Turn Leg,턴 레그,73 73,,,game,draft
+grace-017,Vulcan Leg,벌컨 레그,73 73 73,,,game,draft
+grace-018,Sit Camel,싯 캐멀,6a 73,,,game,draft
+grace-019,Blockbuster,블록버스터,64 73,,,game,draft
+grace-020,Blade Slash,블레이드 슬래시,6f 71 74 6a 73,,,game,draft
+grace-021,Leg Launch,레그 론치,63 63 73,,,game,draft
+grace-022,Camel Kick,캐멀 킥,63 73,,,game,draft
+grace-023,Camel Spin,캐멀 스핀,63 73 73,,,game,draft
+grace-024,Camel Spin Cutter,캐멀 스핀 커터,63 73 73 73,,,game,draft
+grace-025,Camel Spin High,캐멀 스핀 하이,63 73 65 65 73,,,game,draft
+grace-026,Black Ice,블랙 아이스,72 71 73,,,game,draft
+grace-027,Cross Kick,크로스 킥,73 71 74,,,game,draft
+grace-028,Cross Step,크로스 스텝,73 71 74 73,,,game,draft
+grace-029,Cross Step Launch,크로스 스텝 론치,73 71 74 73 73,,,game,draft
+grace-030,Cross Blade,크로스 블레이드,73 71 74 63 73,,,game,draft
+grace-031,Cross Blade Launch,크로스 블레이드 론치,73 71 74 63 73 73,,,game,draft
+grace-032,Long Axis,롱 액시스,65 73 71 74,,,game,draft
+grace-033,Long Axis Turn,롱 액시스 턴,65 73 71 74 73,,,game,draft
+grace-034,Sit Spin,싯 스핀,62 73 71 74,,,game,draft
+grace-035,Sit Spin 2,싯 스핀 2,62 73 71 74 73,,,game,draft
+grace-036,Sit Spin 3,싯 스핀 3,62 73 71 74 73 73,,,game,draft
+grace-037,Sit Spin 4,싯 스핀 4,62 73 71 74 73 73 73,,,game,draft
+grace-038,Sit Spin 5,싯 스핀 5,62 73 71 74 73 73 73 73,,,game,draft
+grace-039,Knuckle Hammer,너클 해머,6f 71 72,,,game,draft
+grace-040,Knuckle Hammer,너클 해머,6f 72,,,game,draft
+grace-041,Jump Toe,점프 토,6f 71 73,,,game,draft
+grace-042,Front Jump Toe,프런트 점프 토,70 71 73,,,game,draft
+grace-043,Air Rolling Sawbutt,에어 롤링 소벗,6f 73,,,game,draft
+grace-044,Air Dive,에어 다이브,6f 62 73,,,game,draft
+grace-045,Front Air Kick,프런트 에어 킥,6f 65 73,,,game,draft
+grace-046,Back Air Kick,백 에어 킥,6f 64 73,,,game,draft
+grace-047,Flare Toe,플레어 토,6f 73,before landing,착지 직전,game,draft
+grace-048,Flare Kick,플레어 킥,6f 62 73,before landing,착지 직전,game,draft
+grace-049,Knuckle Hammer,너클 해머,67 71 72,,,game,draft
+grace-050,Somersault Kick,서머솔트 킥,66 73,,,game,draft
+grace-051,Coin,코인,67 71 73,,,game,draft
+grace-052,Hopping Kick,호핑 킥,67 73,,,game,draft
+grace-053,Blade Cutter,블레이드 커터,67 62 73,before landing,착지 직전,game,draft
+grace-054,Wall Throw,월 스로,72 71 74,close range,근접,game,draft
+grace-055,Scratch Heart,스크래치 하트,72 71 74,"close range, facing wall","근접, 벽을 향한 상태",game,draft
+grace-056,Shoulder Through,숄더 스루,62 64 72 71 74,close range,근접,game,draft
+grace-057,Ice Nemesis,아이스 네메시스,65 64 72 71 73 71 74,close range,근접,game,draft
+grace-058,Tag Hand Wall Crush,태그 핸드 월 크러시,72 71 74,"close range, back to wall","근접, 벽을 등진 상태",game,draft
+grace-059,Back Suplex,백 수플렉스,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+grace-060,Frankensteiner,프랑켄스타이너,62 72 71 73 71 74,"close range, in mid-air","근접, 공중",game,draft
+grace-061,Smart Dive,스마트 다이브,67 71 72,opponent down,상대 다운 중,game,draft
+grace-062,Spit Kick,스핏 킥,62 73,opponent down,상대 다운 중,game,draft
+grace-063,Turn Beat,턴 비트,72,opponent behind,상대가 등 뒤,game,draft
+grace-064,Turn Double Beat,턴 더블 비트,72 72,opponent behind,상대가 등 뒤,game,draft
+grace-065,Turn Kick,턴 킥,73,opponent behind,상대가 등 뒤,game,draft
+grace-066,Spin Kick Turn,스핀 킥 턴,67 71 73,opponent behind,상대가 등 뒤,game,draft
+grace-067,Low Turn Beat,로 턴 비트,62 72,opponent behind,상대가 등 뒤,game,draft
+grace-068,Low Spin Kick Turn,로 스핀 킥 턴,62 73,opponent behind,상대가 등 뒤,game,draft
+grace-069,Running Beat,러닝 비트,72,while running,달리는 중,game,draft
+grace-070,Dash Blade,대시 블레이드,73,while running,달리는 중,game,draft
+grace-071,Running Tackle,러닝 태클,72 71 74,while running,달리는 중,game,draft
+grace-072,Dash Coin,대시 코인,73 71 74,while running,달리는 중,game,draft
+grace-073,Sliding Kick,슬라이딩 킥,62 73,while running,달리는 중,game,draft
+grace-074,Somersault Kick,서머솔트 킥,66 73,while running,달리는 중,game,draft
+grace-075,Shell Break Elbow,셸 브레이크 엘보,72 71 74,close range to side,상대 측면 근접,game,draft

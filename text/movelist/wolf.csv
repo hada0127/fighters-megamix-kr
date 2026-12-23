@@ -1,0 +1,77 @@
+move_id,source_name,ko_name,input,condition,condition_ko,source,state
+wolf-000,Straight Hammer,스트레이트 해머,72,,,game,draft
+wolf-001,Low Hammer,로 해머,6a 72,,,game,draft
+wolf-002,High Kick,하이 킥,73,,,game,draft
+wolf-003,Facelift Kick,페이스리프트 킥,63 73,,,game,draft
+wolf-004,Low Smash,로 스매시,6a 73,,,game,draft
+wolf-005,Rolling Hammer,롤링 해머,72,opponent behind,상대가 등 뒤,game,draft
+wolf-006,Back Low Hammer,백 로 해머,62 72,opponent behind,상대가 등 뒤,game,draft
+wolf-007,Rolling Hammer,롤링 해머,6a 72,opponent behind,상대가 등 뒤,game,draft
+wolf-008,Back Kick,백 킥,73,opponent behind,상대가 등 뒤,game,draft
+wolf-009,Back Drop Kick,백 드롭 킥,6a 73,opponent behind,상대가 등 뒤,game,draft
+wolf-010,Elbow Drop,엘보 드롭,63 72,opponent down,상대 다운 중,game,draft
+wolf-011,Elbow,엘보,67 72,opponent down,상대 다운 중,game,draft
+wolf-012,High Elbow,하이 엘보,6f 72,opponent down,상대 다운 중,game,draft
+wolf-013,Somersault Drop,서머솔트 드롭,67 73,opponent down,상대 다운 중,game,draft
+wolf-014,Sliding Shoulder,슬라이딩 숄더,72 71 73,while running,달리는 중,game,draft
+wolf-015,Step Hammer,스텝 해머,67 71 72,,,game,draft
+wolf-016,Toe Crush,토 크러시,67 71 73,,,game,draft
+wolf-017,Toe Crush,토 크러시,67 73,,,game,draft
+wolf-018,Hammer Edge,해머 에지,67 73,before landing,착지 직전,game,draft
+wolf-019,Rising Toe,라이징 토,6f 71 73,,,game,draft
+wolf-020,Hammer Kick,해머 킥,6f 73,,,game,draft
+wolf-021,Jumping Lariat,점핑 래리어트,6f 65 72,,,game,draft
+wolf-022,Missile Kick,미사일 킥,6f 65 73,,,game,draft
+wolf-023,Back Side Kick,백 사이드 킥,6f 64 73,,,game,draft
+wolf-024,Heel Crush,힐 크러시,6f 73,in mid-air,공중,game,draft
+wolf-025,Hammer Kick,해머 킥,72 73,,,game,draft
+wolf-026,Jab Straight,잽 스트레이트,72 72,,,game,draft
+wolf-027,One-Two Upper,원투 어퍼,72 72 72,,,game,draft
+wolf-028,Elbow Smash,엘보 스매시,72 72 65 72,,,game,draft
+wolf-029,Combo Elbow Butt,콤보 엘보 벗,72 72 65 72 64 72,,,game,draft
+wolf-030,Combo Double Arm Suplex,콤보 더블 암 수플렉스,72 72 65 72 61 72 71 73 71 74,close range,근접,game,draft
+wolf-031,Body Blow,보디 블로,65 72,,,game,draft
+wolf-032,Dragonfish Blow,드래곤피시 블로,65 72 72,,,game,draft
+wolf-033,Sonic Upper,소닉 어퍼,63 72,,,game,draft
+wolf-034,Vertical Upper,버티컬 어퍼,6b 72,,,game,draft
+wolf-035,Elbow Butt,엘보 벗,64 72,,,game,draft
+wolf-036,Comet Hook,코멧 훅,61 72,,,game,draft
+wolf-037,Tomahawk Chop,토마호크 촙,68 72,,,game,draft
+wolf-038,Neck Rolling Throw,넥 롤링 스로,68 72 65 72 71 74,close range,근접,game,draft
+wolf-039,Shoulder Attack,숄더 어택,64 65 72,,,game,draft
+wolf-040,Reverse Sledgehammer,리버스 슬레지해머,6a 65 72,,,game,draft
+wolf-041,Back Chop,백 촙,72 71 73,,,game,draft
+wolf-042,Tomahawk Flash,토마호크 플래시,65 72 71 73,,,game,draft
+wolf-043,Grizzly Lariat,그리즐리 래리어트,63 72 71 73,,,game,draft
+wolf-044,Arrow Knuckle,애로 너클,62 72 71 73,,,game,draft
+wolf-045,Short Shoulder,쇼트 숄더,64 65 72 71 73,,,game,draft
+wolf-046,Double High Kick,더블 하이 킥,73 73,,,game,draft
+wolf-047,Knee Blast,니 블래스트,65 73,,,game,draft
+wolf-048,Drop Kick,드롭 킥,68 73,,,game,draft
+wolf-049,Low Drop Kick,로 드롭 킥,65 62 73,,,game,draft
+wolf-050,Neck Cut Kick,넥 컷 킥,73 71 74,,,game,draft
+wolf-051,Sawbutt,소벗,65 73 71 74,,,game,draft
+wolf-052,Flying Knee Kick,플라잉 니 킥,65 65 73 71 74,,,game,draft
+wolf-053,Front Roll Kick,프런트 롤 킥,64 65 73 71 74,,,game,draft
+wolf-054,Brain Buster,브레인 버스터,72 71 74,close range,근접,game,draft
+wolf-055,Cyclone Whip,사이클론 휩,72 71 74,close range to side,상대 측면 근접,game,draft
+wolf-056,Cross Arm Breaker,크로스 암 브레이커,72 71 73 71 74,"close range to side, opponent crouching","상대 측면 근접, 상대 앉은 상태",game,draft
+wolf-057,German Suplex,저먼 수플렉스,72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+wolf-058,Dragon Suplex,드래곤 수플렉스,64 72 71 74,close behind opp.,상대 등 뒤 근접,game,draft
+wolf-059,German Suplex,저먼 수플렉스,72 71 73 71 74,"close behind opp., opponent crouching","상대 등 뒤 근접, 상대 앉은 상태",game,draft
+wolf-060,Frankensteiner,프랑켄스타이너,68 72 71 74,close range,근접,game,draft
+wolf-061,Arm Whip,암 휩,65 65 72 71 74,close range,근접,game,draft
+wolf-062,Steiner's Screwdriver,스타이너스 스크루드라이버,63 63 72 71 74,close range,근접,game,draft
+wolf-063,Giant Swing,자이언트 스윙,64 61 62 63 65 72 71 74,close range,근접,game,draft
+wolf-064,Catch,캐치,65 72 71 74,close range,근접,game,draft
+wolf-065,Push,푸시,65 72 71 74 63 72 71 74,close range,근접,game,draft
+wolf-066,Front Neck Chancery,프런트 넥 챈서리,65 72 71 74 72 71 74,close range,근접,game,draft
+wolf-067,Slingshot Front Suplex,슬링샷 프런트 수플렉스,65 72 71 74 64 72 71 74,close range,근접,game,draft
+wolf-068,Change,체인지,65 72 71 74 65 72 71 74,close range,근접,game,draft
+wolf-069,German Suplex,저먼 수플렉스,65 72 71 74 65 72 71 74 72 71 74,close range,근접,game,draft
+wolf-070,Push,푸시,65 72 71 74 65 72 71 74 65 72 71 74,close range,근접,game,draft
+wolf-071,Tiger Suplex,타이거 수플렉스,65 72 71 74 65 72 71 74 64 72 71 74,close range,근접,game,draft
+wolf-072,Side Suplex,사이드 수플렉스,62 72 71 73 71 74,close range,근접,game,draft
+wolf-073,Double Arm Suplex,더블 암 수플렉스,61 72 71 73 71 74,close range,근접,game,draft
+wolf-074,Captured,캡처드,64 72 71 73,vs. high K,상대 상단 K에 대응,game,draft
+wolf-075,Dragon Screw,드래곤 스크루,61 72 71 73,vs. mid-body K,상대 중단 K에 대응,game,draft
