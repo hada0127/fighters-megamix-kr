@@ -48,13 +48,22 @@ def added_text(old, new):
 
 
 def inserted_maps(files):
-    """[(name, old cells, new cells)] of every map the component changes."""
+    """[(name, old cells, new cells)] of every map the component changes; of a glyph table only the changed rows."""
     out = []
     for block, images in insert.changed_blocks(blocks.Disc(files), insert.load_screens()):
         cels, maps = insert.to_cells(block, images)
-        old = cell_maps(block.cels.raw, {o: s.raw for o, s in block.maps.items() if o not in block.tables})
-        new = cell_maps(cels, {o: raw for o, raw in maps.items() if o not in block.tables})
-        out += [(f'{block.id}/{o}', *added_text(old[o], new[o])) for o, (_, changed) in images.items() if changed]
+
+        def headed(offset, raw):
+            width = block.widths.get(offset)
+            return struct.pack('>2H', width, len(raw) // 2 // width) + raw if width else raw
+        old = cell_maps(block.cels.raw, {o: headed(o, s.raw) for o, s in block.maps.items()})
+        new = cell_maps(cels, {o: headed(o, raw) for o, raw in maps.items()})
+        for o, (_, changed) in images.items():
+            if changed and o in block.widths:
+                rows = [y for y, row in enumerate(new[o]) if row != old[o][y]]
+                out.append((f'{block.id}/{o}', [old[o][y] for y in rows], [new[o][y] for y in rows]))
+            elif changed:
+                out.append((f'{block.id}/{o}', *added_text(old[o], new[o])))
     return out
 
 
