@@ -1,0 +1,16 @@
+# Style spec "result_lo", written by hand: the large slanted words of the result screens (704x224): RESULT of 340:106256
+# and 344:126084. Row gradient 1..6, outline 7 and shadow 8 are read from the original letters.
+family = "result_lo"
+height = 15
+xscale = 2
+stroke = [5, 2]
+slant = 0.5
+spacing = 5
+word_gap = 14
+fill_rows = [1, 1, 1, 1, 2, 3, 3, 4, 5, 5, 6, 6, 6, 6, 6]
+outline = 7
+outline_size = [1, 1]
+shadow = 8
+shadow_offset = [1, 1]
+font = "Galmuri14.bdf"
+body = 15

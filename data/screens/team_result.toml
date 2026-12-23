@@ -6,3 +6,28 @@ blocks = [
   "G-344-126084",
   "G-344-140828",
 ]
+
+# Layout of the Korean text (tools/text/insert.py).
+[insert]
+align = "center"
+
+[insert.block."G-344-126084"]
+tables = {"140210" = 120}       # the digits before WINS: 10 of 4x3 cells
+colours = {"1" = 2, "2" = 2, "3" = 2, "4" = 2, "5" = 2, "6" = 2, "7" = 3, "8" = 11}      # 1P TEAM: fill 2, outline 3, shadow 11
+
+[insert.map."344:137060"]
+colours = {}
+
+[insert.map."344:139204"]       # WINNER: gradient 4..9, outline 10
+y = 1
+colours = {"1" = 4, "2" = 5, "4" = 6, "6" = 7, "8" = 8, "11" = 9, "13" = 9, "14" = 10}
+
+[insert.map."344:140082"]       # WIN, WINS: gradient 2..8, outline 9
+align = "left"
+y = 4
+colours = {"1" = 2, "2" = 3, "3" = 4, "4" = 5, "5" = 6, "6" = 8, "7" = 9, "8" = 0}
+
+[insert.map."344:140146"]
+align = "left"
+y = 4
+colours = {"1" = 2, "2" = 3, "3" = 4, "4" = 5, "5" = 6, "6" = 8, "7" = 9, "8" = 0}

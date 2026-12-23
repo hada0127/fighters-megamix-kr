@@ -1,6 +1,6 @@
 block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
-G-344-0,344:1316,TEAM BATTLE MODE,팀 배틀 모드,draft,56,1,2,56x3,1,heading_box,
-G-344-0,344:1672,PRESS START FOR OPTIONS,스타트로 옵션 설정,draft,30,1,2,30x1,1,records_item,LAYOUT: 원본 1행(8줄) 맵. 한글은 2행 필요
+G-344-0,344:1316,TEAM BATTLE MODE,팀 배틀 모드,draft,56,1,2,56x3,1,title_lo,
+G-344-0,344:1672,PRESS START FOR OPTIONS,스타트로 옵션 설정,draft,30,1,1,30x1,1,tiny_flat,1행 유지. Galmuri7
 G-344-1938,344:2886,GAME TYPE,게임 타입,draft,21,1,2,21x2,1,heading_box,
 G-344-1938,344:2984,1P VS 2P,1P VS 2P,draft,,,,,,keep,1P/2P/CPU/VS 표기 유지
 G-344-1938,344:3070,1P VS 2P,1P VS 2P,draft,,,,,,keep,1P/2P/CPU/VS 표기 유지
@@ -8,46 +8,46 @@ G-344-1938,344:3156,1P VS CPU,1P VS CPU,draft,,,,,,keep,1P/2P/CPU/VS 표기 유�
 G-344-1938,344:3256,1P VS CPU,1P VS CPU,draft,,,,,,keep,1P/2P/CPU/VS 표기 유지
 G-344-1938,344:3356,CPU VS 2P,CPU VS 2P,draft,,,,,,keep,1P/2P/CPU/VS 표기 유지
 G-344-1938,344:3454,CPU VS 2P,CPU VS 2P,draft,,,,,,keep,1P/2P/CPU/VS 표기 유지
-G-344-3764,344:8282,CPU TEAM,CPU 팀,draft,13,1,2,13x1,1,records_item,LAYOUT: 원본 1행. 틀 윗변에 걸친 제목이라 2행으로 키움
-G-344-3764,344:8312,1P TEAM,1P 팀,draft,11,1,2,11x1,1,records_item,LAYOUT: 원본 1행. 틀 윗변에 걸친 제목이라 2행으로 키움
-G-344-3764,344:8338,2P TEAM,2P 팀,draft,11,1,2,11x1,1,records_item,LAYOUT: 원본 1행. 틀 윗변에 걸친 제목이라 2행으로 키움
+G-344-3764,344:8282,CPU TEAM,CPU 팀,draft,13,1,1,13x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-3764,344:8312,1P TEAM,1P 팀,draft,11,1,1,11x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-3764,344:8338,2P TEAM,2P 팀,draft,11,1,1,11x1,1,tiny_flat,1행 유지. Galmuri7
 G-344-3764,344:8364,1: 2: 3: 4: 5: 6: 7: 8:,1: 2: 3: 4: 5: 6: 7: 8:,draft,,,,,,keep,
 G-344-3764,344:8464,OK,확인,draft,7,1,2,7x2,1,records_item,
 G-344-3764,344:8496,CPU,CPU,draft,,,,,,keep,1P/2P/CPU 표기 유지
 G-344-3764,344:8508,1P,1P,draft,,,,,,keep,1P/2P/CPU 표기 유지
 G-344-3764,344:8520,2P,2P,draft,,,,,,keep,1P/2P/CPU 표기 유지
-G-344-8810,344:14282,GRACE,그레이스,draft,17,1,2,8x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14302,BAHN,반,draft,17,1,2,7x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14320,RAXEL,락셀,draft,17,1,2,8x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14340,TOKIO,토키오,draft,17,1,2,8x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14360,SANMAN,산만,draft,17,1,2,10x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14384,JANE,제인,draft,17,1,2,7x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14402,CANDY,캔디,draft,17,1,2,8x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14422,PICKY,피키,draft,17,1,2,8x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14442,MAHLER,말러,draft,17,1,2,10x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14466,DEKU,데쿠,draft,17,1,2,7x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14484,KUMACHAN,쿠마짱,draft,17,1,2,14x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14516,BEAN,빈,draft,17,1,2,7x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14534,BARK,바크,draft,17,1,2,7x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14552,URABAHN,우라반,draft,17,1,2,12x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14580,HORNET,호넷,draft,17,1,2,10x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14604,B.M.,비엠,draft,17,1,2,5x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14618,AKIRA,아키라,draft,17,1,2,8x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14638,PAI,파이,draft,17,1,2,4x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14650,LAU,라우,draft,17,1,2,5x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14664,WOLF,울프,draft,17,1,2,7x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14682,JEFFRY,제프리,draft,17,1,2,10x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14706,KAGE,카게,draft,17,1,2,7x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14724,SARAH,사라,draft,17,1,2,8x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14744,JACKY,재키,draft,17,1,2,8x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14764,SHUN,슌,draft,17,1,2,7x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14782,LION,리온,draft,17,1,2,6x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14798,DURAL,듀랄,draft,17,1,2,8x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14818,kids AKIRA,키즈 아키라,draft,17,1,2,13x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14848,kids SARAH,키즈 사라,draft,17,1,2,14x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14880,SIBA,시바,draft,17,1,2,6x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14896,RENTAHERO,렌타히어로,draft,17,1,2,14x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
-G-344-8810,344:14928,JANET,재닛,draft,17,1,2,8x1,1,records_item,LAYOUT: 8줄 간격 16행 2열 목록. 2행 한글은 세로로 안 들어감 -> 8줄 한글 글꼴 필요. 폭은 열 간격 17셀
+G-344-8810,344:14282,GRACE,그레이스,draft,9,1,1,8x1,1,tiny_flat,LAYOUT: 1행 유지. Galmuri7. 8셀 맵에서 오른쪽 외곽선 1점만 잘림
+G-344-8810,344:14302,BAHN,반,draft,7,1,1,7x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14320,RAXEL,락셀,draft,8,1,1,8x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14340,TOKIO,토키오,draft,8,1,1,8x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14360,SANMAN,산만,draft,10,1,1,10x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14384,JANE,제인,draft,7,1,1,7x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14402,CANDY,캔디,draft,8,1,1,8x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14422,PICKY,피키,draft,8,1,1,8x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14442,MAHLER,말러,draft,10,1,1,10x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14466,DEKU,데쿠,draft,7,1,1,7x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14484,KUMACHAN,쿠마짱,draft,14,1,1,14x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14516,BEAN,빈,draft,7,1,1,7x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14534,BARK,바크,draft,7,1,1,7x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14552,URABAHN,우라반,draft,12,1,1,12x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14580,HORNET,호넷,draft,10,1,1,10x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14604,B.M.,비엠,draft,5,1,1,5x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14618,AKIRA,아키라,draft,8,1,1,8x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14638,PAI,파이,draft,4,1,1,4x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14650,LAU,라우,draft,5,1,1,5x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14664,WOLF,울프,draft,7,1,1,7x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14682,JEFFRY,제프리,draft,10,1,1,10x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14706,KAGE,카게,draft,7,1,1,7x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14724,SARAH,사라,draft,8,1,1,8x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14744,JACKY,재키,draft,8,1,1,8x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14764,SHUN,슌,draft,7,1,1,7x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14782,LION,리온,draft,6,1,1,6x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14798,DURAL,듀랄,draft,8,1,1,8x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14818,kids AKIRA,키즈 아키라,draft,13,1,1,13x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14848,kids SARAH,키즈 사라,draft,14,1,1,14x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14880,SIBA,시바,draft,6,1,1,6x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14896,RENTAHERO,렌타히어로,draft,14,1,1,14x1,1,tiny_flat,1행 유지. Galmuri7
+G-344-8810,344:14928,JANET,재닛,draft,8,1,1,8x1,1,tiny_flat,1행 유지. Galmuri7
 G-344-8810,344:14948,?,?,draft,,,,,,keep,
 G-344-15110,344:29254,GRACE,그레이스,draft,12,1,2,12x2,1,records_item,
 G-344-15110,344:29306,BAHN,반,draft,10,1,2,10x2,1,records_item,

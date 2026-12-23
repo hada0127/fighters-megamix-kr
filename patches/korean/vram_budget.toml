@@ -49,3 +49,9 @@ screen = "pause (162 cels free in the pause state, shared with the HUD name plat
 table = "06085fa8"
 bank = 2
 cells = 100
+
+[[bank]]
+screen = "survival result (1171 cels free in the result state)"
+table = "060865b0"
+bank = 3
+cells = 1000

@@ -14,3 +14,39 @@ blocks = [
   "G-344-124346",
   "F-exe-names",
 ]
+
+# Layout of the Korean text (tools/text/insert.py).
+[insert]
+align = "center"
+
+[insert.map."344:1316"]         # title bar
+erase = "row"
+
+[insert.map."344:1672"]         # one row of cells
+y = 1
+colours = {"2" = 1}
+
+[insert.block."G-344-1938"]
+colours = {"8" = 0}
+
+[insert.block."G-344-120004"]
+colours = {"8" = 0}
+
+[insert.block."G-344-3764"]     # 1P TEAM, 2P TEAM, CPU TEAM
+y = 1
+
+[insert.map."344:8464"]         # OK: highlight 1, fill 2, edge 3
+y = 3
+colours = {"3" = 2, "4" = 2, "6" = 2, "7" = 2, "8" = 3}
+
+[insert.block."G-344-8810"]     # the 16 x 2 name list, one row of cells per name
+align = "left"
+x = 1
+y = 1
+
+[insert.block."G-344-15110"]    # chosen team: gradient 1..6, outline 7
+align = "left"
+colours = {"6" = 5, "7" = 6, "8" = 7}
+
+[insert.block."G-344-124346"]
+align = "left"
