@@ -2,8 +2,8 @@
 """Product build: original disc + patches/<component>/writes.toml -> $FMM_OUT/disc/.
 
 usage: build.py [--rom DIR] [--work DIR] [--out DIR] [--components NAME ...]
-  --components  component folders under patches/ (default: every one with writes.toml;
-                give the flag with no names for an empty build = original disc)
+  --components  component folders under patches/ (default: the names listed in
+                patches/release.txt; give the flag with no names for an empty build = original disc)
 
 Every change is an Expected Write {writer, file, offset, expect_sha256, data}. The whole set is
 checked against the unmodified source first, then applied once. Overlapping writes, an expectation
@@ -227,8 +227,8 @@ def main():
     ap.add_argument('--components', nargs='*')
     a = ap.parse_args()
     patches = os.path.join(ROOT, 'patches')
-    comps = a.components if a.components is not None else sorted(
-        d for d in os.listdir(patches) if os.path.isfile(os.path.join(patches, d, 'writes.toml')))
+    comps = a.components if a.components is not None else open(
+        os.path.join(patches, 'release.txt')).read().split()
     m = build(a.rom, a.work, a.out, comps)
     print(f"components {m['components']} writes {len(m['writes'])} sha256 {m['result_sha256']}")
     if m['cold_boot_required']:

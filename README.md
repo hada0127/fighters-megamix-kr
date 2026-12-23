@@ -22,7 +22,7 @@ Fighters Megamix (USA, Sega Saturn) 한글화·개조 프로젝트.
 
 ```sh
 python3 tools/disc/verify_source.py                 # 원본 43파일 sha256 확인
-python3 build.py                                     # patches/*/writes.toml 전부 → out/disc/ (Track 01 + cue + 오디오 링크, build.json)
+python3 build.py                                     # patches/release.txt 에 적힌 구성요소 → out/disc/ (Track 01 + cue + 오디오 링크, build.json)
 python3 build.py --components                        # 변경 0 빌드 (결과 = 원본)
 python3 tools/patch/make_patch.py                    # out/patch/fighters-megamix-kr.xdelta + .json, literal 구간 검사
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
