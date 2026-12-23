@@ -3,14 +3,15 @@
 
 usage: make_patch.py [--rom DIR] [--out DIR] [--name NAME]
   reads  <out>/disc/<Track 01> and <out>/disc/build.json (written by build.py)
-  writes <out>/patch/<name>.xdelta and <name>.json {track, source_sha256, result_sha256}
+  writes <out>/patch/<name>.xdelta and <name>.json {track, source_sha256, result_sha256, companions: {the other 42
+         disc files: sha256, from docs/INPUT-SHA256SUMS}}
 
 The patch is written by vcdiff.py: unchanged bytes and everything the source holds elsewhere are copies.
 Payload check (plan D7), on the finished file as xdelta3 reads it: every literal (ADD/RUN) must lie inside a
 registered write range of build.json or inside the EDC/ECC field of a sector holding one, and no literal may hold
-8 bytes in a row that occur anywhere in the source track. Otherwise the run fails and no patch is left behind."""
+8 bytes in a row that occur anywhere in the source track; the instructions must add up to the whole target. Otherwise
+the run fails and keeps the patch and JSON of an earlier run."""
 import argparse
-import hashlib
 import json
 import os
 import re
@@ -18,35 +19,35 @@ import shutil
 import subprocess
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, '..', 'disc')]
 import vcdiff  # noqa: E402
+import verify_source  # noqa: E402
+from apply_patch import TRACK01, check_separate, sha256, staged  # noqa: E402
 
 SEC, EDC = 2352, 2064  # EDC, zero field and P/Q ECC: bytes 2064..2351 of a MODE1 sector
-TRACK01 = 'Fighters Megamix (USA)/Fighters Megamix (USA) (Track 01).bin'
-INST = re.compile(r'\b(ADD|RUN|CPY_\d+)\s+(\d+)')
+INST = re.compile(r'\b(ADD|RUN|CPY_\d+) +(\d+)( +[ST]@\d+)?')
+ROW = re.compile(rf' +(\d{{6,}}) \d{{3}} +{INST.pattern}( \+ {INST.pattern})? *')
+HEAD = re.compile(r'(VCDIFF .*| +Offset Code .*|)')
 
 
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, 'rb') as f:
-        while chunk := f.read(1 << 20):
-            h.update(chunk)
-    return h.hexdigest()
-
-
-def literals(printdelta):
-    """[(target offset, size, 'ADD'|'RUN')] from `xdelta3 printdelta` output."""
+def literals(printdelta, size):
+    """[(target offset, size, 'ADD'|'RUN')] from the `xdelta3 printdelta` output of a target of `size` bytes."""
     out, pos = [], 0
     for line in printdelta.splitlines():
-        m = re.match(r'\s+(\d{6,})\s', line)
-        if not m:
+        if HEAD.fullmatch(line):
             continue
+        m = ROW.fullmatch(line)
+        if not m:
+            raise ValueError(f'printdelta row not understood: {line.strip()}')
         if int(m.group(1)) != pos:  # the offset column is the absolute target offset
             raise ValueError(f'printdelta offset mismatch: {line.strip()}')
-        for kind, size in INST.findall(line):
+        for kind, length, _ in INST.findall(line):
             if not kind.startswith('CPY'):
-                out.append((pos, int(size), kind))
-            pos += int(size)
+                out.append((pos, int(length), kind))
+            pos += int(length)
+    if pos != size:
+        raise ValueError(f'printdelta covers {pos} of {size} target bytes')
     return out
 
 
@@ -70,7 +71,7 @@ def outside(lits, allowed):
 def check_payload(patch, source, target, track_ranges):
     """Fail if a literal lies outside the allowed ranges or carries bytes of the source; print the totals."""
     pd = subprocess.run(['xdelta3', 'printdelta', patch], check=True, capture_output=True, text=True).stdout
-    lits = literals(pd)
+    lits = literals(pd, len(target))
     bad = outside(lits, allowed_ranges(track_ranges))
     if bad:
         raise ValueError(f'literal outside registered ranges at track+{bad[0][0]:#x} size {bad[0][1]}')
@@ -89,23 +90,23 @@ def make_patch(rom, out, name):
     tgt = os.path.join(out, 'disc', os.path.basename(TRACK01))
     with open(os.path.join(out, 'disc', 'build.json')) as f:
         manifest = json.load(f)
-    meta = {'track': os.path.basename(TRACK01), 'source_sha256': sha256(src), 'result_sha256': sha256(tgt)}
+    folder = os.path.join(out, 'patch')
+    check_separate(os.path.dirname(src), folder)
+    meta = {'track': os.path.basename(TRACK01), 'source_sha256': sha256(src), 'result_sha256': sha256(tgt),
+            'companions': {os.path.basename(n): digest for digest, n in verify_source.load_sums(verify_source.SUMS)
+                           if n != TRACK01}}
     if (meta['source_sha256'], meta['result_sha256']) != (manifest['source_sha256'], manifest['result_sha256']):
         raise ValueError('source or product sha256 differs from build.json')
-    os.makedirs(os.path.join(out, 'patch'), exist_ok=True)
-    patch = os.path.join(out, 'patch', name + '.xdelta')
     with open(src, 'rb') as f, open(tgt, 'rb') as g:
         source, target = f.read(), g.read()
-    with open(patch, 'wb') as f:
-        f.write(vcdiff.encode(source, target, SEC, allowed_ranges(manifest['track_ranges'])))
-    try:
+    with staged(folder) as new:
+        patch = os.path.join(new, name + '.xdelta')
+        with open(patch, 'wb') as f:
+            f.write(vcdiff.encode(source, target, SEC, allowed_ranges(manifest['track_ranges'])))
         check_payload(patch, source, target, manifest['track_ranges'])
-    except BaseException:
-        os.remove(patch)
-        raise
-    with open(os.path.join(out, 'patch', name + '.json'), 'w') as f:
-        json.dump(meta, f, indent=1)
-    return patch
+        with open(os.path.join(new, name + '.json'), 'w') as f:
+            json.dump(meta, f, indent=1)
+    return os.path.join(folder, name + '.xdelta')
 
 
 if __name__ == '__main__':
