@@ -1,0 +1,5 @@
+block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
+G-341-0,font,(8x8 font: 0-9 A-Z marks),(8x8 font: 0-9 A-Z marks),draft,,,,,,keep,글꼴. 옵션 값·사운드 테스트 문자열을 그린다. 한글은 F-exe-soundtest / F-exe-bgmnames 의 사전 렌더 단어로 대체
+G-341-6178,font,"(small font: 0-9 A-F, A-Z, marks)","(small font: 0-9 A-F, A-Z, marks)",draft,,,,,,keep,글꼴. 화면에서 관측 안 됨
+G-342-73266,342:74258,This game does not support\nthe connected controller.,지원하지 않는\n컨트롤러입니다.,draft,32,2,2,32x4,1,records_item,
+G-342-73266,342:74460,This game does not support\nthe connected controller.,지원하지 않는\n컨트롤러입니다.,draft,32,2,2,32x4,1,records_item,

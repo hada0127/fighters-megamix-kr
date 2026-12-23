@@ -1,0 +1,4 @@
+block_id,map,source_text,ko,state,max_cells,lines,rows,orig,zoom,style,note
+G-340-59114,340:68836,Return to the game.,게임으로 돌아가기,draft,38,1,4,38x4,1,pause_line,
+G-340-59114,340:69144,Exit to the select screen.,선택 화면으로 나가기,draft,38,1,4,38x4,1,pause_line,
+G-340-59114,340:69452,Exit to the title screen.,타이틀 화면으로 나가기,draft,38,1,4,38x4,1,pause_line,
