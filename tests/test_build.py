@@ -143,6 +143,16 @@ class OutputTests(unittest.TestCase):
     def build(self, out='product', work='work'):
         return build.build(self.root / 'rom', self.root / work, self.root / out, ['c'], self.root / 'patches')
 
+    def test_links_in_the_work_folder_are_not_written_through(self):
+        files = self.root / 'work' / 'build' / 'files'
+        for link in (os.symlink, os.link):
+            files.mkdir(parents=True, exist_ok=True)
+            path = files / 'FILE1.DAT'
+            path.unlink(missing_ok=True)
+            link(self.disc.src / self.disc.track, path)
+            self.build()
+            self.assertEqual(tree(self.disc.src), self.before)
+
     def test_build_and_repeat(self):
         disc = self.root / 'product' / 'disc'
         self.disc.src.joinpath('notes.txt').write_text('not part of the disc')

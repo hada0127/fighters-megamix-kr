@@ -50,7 +50,7 @@ python3 -m venv .venv
 ```
 
 - 변경 0 빌드(결과 = 원본)로 도구를 확인하려면 출력 폴더를 따로 준다: `.venv/bin/python build.py --components --out out/empty`
-- `build.py`·`make_patch.py`·`apply_patch.py` 는 원본 폴더를 출력으로 받지 않는다. 결과는 끝까지 성공했을 때만 한꺼번에 바뀌고, 실패하면 앞서 만든 결과가 그대로 남는다.
+- `build.py`·`make_patch.py`·`apply_patch.py` 는 원본 폴더를 출력으로 받지 않는다. 결과는 끝까지 성공했을 때만 한꺼번에 바뀌고, 실패하면 앞서 만든 결과가 그대로 남는다. 되돌리기까지 실패하면 이전 파일을 지우지 않고 그 위치를 알려준다.
 - 모든 변경은 `patches/<구성요소>/writes.toml` 의 Expected Write(`writer, file, offset, expect_sha256, data`)로만 넣는다. 원본 대조 불일치·쓰기 겹침·등록 안 된 변경이 있으면 빌드가 실패한다.
 - `FMM:<chunk>:<stream offset>` 쓰기(압축 스트림 내용 교체)는 `data/fmm_pointers.csv`·`data/fmm_limits.toml` 이 있어야 한다. 없으면 빌드가 실패한다.
 - `make_patch.py` 는 자체 VCDIFF 인코더(`tools/patch/vcdiff.py`, 표준 `xdelta3` 로 적용)로 안 바뀐 바이트와 원본 어딘가에 있는 8바이트 이상 문자열을 모두 COPY 로 적는다. 완성된 패치를 `xdelta3` 로 다시 읽어, literal(ADD/RUN)이 등록된 쓰기 범위·그 섹터의 EDC/ECC 밖에 있거나 원본에 있는 8바이트 문자열을 담고 있거나 명령이 결과 전체를 덮지 않으면 실패한다.
